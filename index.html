@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محتواك — فريق صنّاع محتوى بالذكاء الاصطناعي</title>
+
+<style>
+@font-face{font-family:"Handicrafts";src:url("/font.woff2") format("woff2");font-display:swap}
+body{margin:0;background:#FFFFFF}
+a{color:#99003A}a:hover{color:#7A002B}
+button{font-family:inherit;cursor:pointer}
+@media (max-width: 860px){.gal{grid-template-columns:minmax(0,1fr) !important}.gal .wide{grid-column:auto !important}}
+</style>
+
+<style>
+@media (max-width:640px){
+ header{padding:16px 18px!important}
+ header nav{gap:16px!important;font-size:16px!important}
+ section{padding-left:16px!important;padding-right:16px!important}
+ section[id]{padding-top:72px!important}
+ h1{font-size:46px!important}
+ h2{font-size:34px!important;line-height:1.35!important}
+ [style*="border-radius: 36px"]{padding:36px 22px!important;border-radius:28px!important;gap:32px!important}
+ [style*="border-radius: 36px"] p{font-size:18px!important}
+ [style*="flex: 1 1 460px"],[style*="flex: 1 1 400px"]{flex-basis:100%!important}
+ [style*="height: 520px"]{height:auto!important}
+ [style*="height: 520px"] > div{position:static!important;transform:rotate(-2deg)!important;width:100%!important}
+ [style*="height: 520px"] > div:not(:first-child){display:none!important}
+ [style*="minmax(300px"],[style*="minmax(260px"]{grid-template-columns:minmax(0,1fr)!important}
+ [style*="minmax(176px"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ [style*="minmax(176px"] article{padding:18px!important}
+}
+</style>
+<style>html{scroll-behavior:smooth}img{max-width:100%}</style>
+<style>
+#mk-ov{position:fixed;inset:0;background:rgba(31,20,20,.45);z-index:50;display:none}
+#mk-ov.on{display:block}
+#mk-dr{position:fixed;top:0;bottom:0;left:0;width:min(460px,100%);background:#FFFFFF;z-index:51;display:none;flex-direction:column;font-family:'Handicrafts','Noto Kufi Arabic',system-ui,sans-serif;color:#1F1414;box-shadow:0 0 60px rgba(90,0,40,.25)}
+#mk-dr.on{display:flex}
+#mk-hd{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #FFE0EC}
+#mk-ic{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#mk-x{margin-inline-start:auto;background:#FFE0EC;color:#99003A;border:none;border-radius:999px;width:44px;height:44px;font-size:22px}
+#mk-ms{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:#FFF0F5}
+.mk-b{max-width:88%;padding:12px 14px;border-radius:18px;font-size:16px;line-height:1.7;white-space:pre-wrap;word-wrap:break-word}
+.mk-a{align-self:flex-end;background:#FFFFFF;border-radius:18px 18px 18px 4px}
+.mk-u{align-self:flex-start;background:#C2004E;color:#FFFFFF;border-radius:18px 18px 4px 18px}
+#mk-ch{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
+#mk-ch button{background:#FFE0EC;color:#99003A;border:none;border-radius:999px;padding:9px 14px;font-size:14px;font-family:inherit}
+#mk-f{display:flex;gap:8px;padding:12px 18px 18px;align-items:flex-end}
+#mk-in{flex:1;resize:none;border:1.5px solid #FFE0EC;border-radius:18px;padding:12px 14px;font-size:16px;font-family:inherit;min-height:48px;max-height:140px;outline-color:#C2004E}
+#mk-go{background:#C2004E;color:#FFFFFF;border:none;border-radius:999px;padding:0 20px;height:48px;font-size:16px;font-family:inherit}
+#mk-go:disabled{opacity:.5}
+.mk-why{display:block;margin-top:10px;padding:8px 12px;background:#FFF0F5;border-radius:12px;font-size:14px;color:#7A3D57}
+.mk-lr{display:block;margin-top:8px;padding:6px 12px;background:#E8F7EE;color:#1B6B3A;border-radius:999px;font-size:13px;width:fit-content}
+#mk-lm{display:none;margin-top:6px;background:#E8F7EE;color:#1B6B3A;border:none;border-radius:999px;padding:5px 12px;font-size:13px;font-family:inherit;min-height:32px;align-items:center}
+.mk-clr{margin-top:8px;background:#FFE0EC;color:#99003A;border:none;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:14px}
+.mk-np{margin-top:10px;background:#1F1414;color:#FFF;border-radius:16px;padding:14px;white-space:normal}
+.mk-np>span{font-size:13px;color:#FFD24A}
+.mk-np pre{direction:ltr;text-align:left;white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,monospace;margin:8px 0;max-height:220px;overflow:auto}
+.mk-np div{display:flex;gap:8px;flex-wrap:wrap}
+.mk-np button,.mk-np a{background:#C2004E;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-size:15px;font-family:inherit;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+.mk-np a{background:#FFF;color:#1F1414}
+#mk-ph{display:none;background:#FFE0EC;color:#99003A;border:none;border-radius:999px;width:48px;height:48px;flex-shrink:0;align-items:center;justify-content:center}
+#mk-dr.dz #mk-ph{display:flex}
+#mk-pv{display:none;align-items:center;gap:10px;padding:10px 18px 0;font-size:14px;color:#7A3D57}
+#mk-pv.on{display:flex}
+#mk-pv img{width:44px;height:44px;object-fit:cover;border-radius:10px}
+#mk-pv button{background:none;border:none;color:#99003A;font-size:20px;width:36px;height:36px}
+.mk-dz{margin-top:10px;white-space:normal}
+.mk-dz img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 6px 24px rgba(90,0,40,.15);background:#fff}
+.mk-dz div{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mk-dz button{background:#C2004E;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-size:15px;font-family:inherit;min-height:44px}
+.mk-dz button+button{background:#FFE0EC;color:#99003A}
+@media (max-width:640px){#mk-dr{top:auto;height:88vh;width:100%;border-radius:24px 24px 0 0}}
+</style>
+<style>
+#ob-ov{position:fixed;inset:0;background:rgba(31,20,20,.5);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+#ob-ov.on{display:flex}
+#ob{background:#FFFFFF;border-radius:28px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:32px;box-sizing:border-box;font-family:'Handicrafts','Noto Kufi Arabic',system-ui,sans-serif;color:#1F1414;position:relative}
+#ob h2{margin:0 0 6px;font-size:34px;font-weight:400}
+#ob p.ob-sub{margin:0 0 22px;color:#7A3D57;font-size:17px}
+#ob-x{position:absolute;top:16px;left:16px;background:#FFE0EC;color:#99003A;border:none;border-radius:999px;width:44px;height:44px;font-size:22px}
+.ob-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ob-types button{background:#FFF0F5;border:2px solid transparent;border-radius:20px;padding:18px 12px;font-family:inherit;font-size:17px;color:#1F1414;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.ob-types button span{font-size:30px}
+.ob-types button:hover,.ob-types button:focus-visible{border-color:#C2004E}
+.ob-f{display:flex;flex-direction:column;gap:14px}
+.ob-f label{display:flex;flex-direction:column;gap:6px;font-size:16px}
+.ob-f input,.ob-f textarea{border:1.5px solid #FFE0EC;border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;outline-color:#C2004E}
+.ob-tones{display:flex;flex-wrap:wrap;gap:8px}
+.ob-tones button{background:#FFE0EC;color:#99003A;border:2px solid transparent;border-radius:999px;padding:9px 16px;font-family:inherit;font-size:15px}
+.ob-tones button[aria-pressed="true"]{background:#C2004E;color:#FFFFFF}
+.ob-nav{display:flex;gap:10px;justify-content:space-between;margin-top:22px}
+.ob-nav button{border:none;border-radius:999px;padding:0 26px;height:50px;font-family:inherit;font-size:17px}
+.ob-pri{background:#C2004E;color:#FFFFFF}
+.ob-sec{background:#FFE0EC;color:#99003A}
+.ob-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ob-card{background:#FFF0F5;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ob-card b{font-weight:400;font-size:20px}
+.ob-card small{color:#7A3D57;font-size:14px;line-height:1.6}
+.ob-card button{align-self:flex-start;background:#C2004E;color:#FFFFFF;border:none;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:15px}
+#mk-pj{font-size:13px;color:#99003A;background:#FFE0EC;border-radius:999px;padding:3px 10px;margin-top:4px;display:none;width:max-content}
+@media (max-width:640px){#ob{padding:24px 18px;border-radius:24px}#ob h2{font-size:28px}}
+</style>
+<script>
+/* محتواك — ربط الموقع بسيرفرك (api/) */
+(function(){if(window.claude)return;
+function b64(blob){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(String(f.result).split(',')[1]);};f.readAsDataURL(blob);});}
+async function post(url,data,signal){var res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:signal});var j={};try{j=await res.json();}catch(e){}if(!res.ok)throw {code:res.status===429?'rate_limited':(res.status===503?'not_configured':'error'),status:res.status};return j;}
+async function S(input,o){o=o||{};var imgs=[];for(var i=0;i<(o.images||[]).length;i++)imgs.push(await b64(o.images[i]));
+ var j=await post('/api/chat.php',{messages:input,webSearch:!!o.webSearch,images:imgs},o.signal);
+ if(o.onText)o.onText({text:j.text||'',delta:j.text||''});return {text:j.text||'',sources:j.sources||[]};}
+S.limits=async function(){return {webSearch:true,images:true};};
+window.claude={use:async function(n){return n==='sample'?S:null;}};
+
+})();
+</script>
+<style>.mk-gen{margin-top:10px;white-space:normal}.mk-gen p{margin:0 0 8px;color:#7A3D57;font-size:14px}.mk-gen img{display:block;width:100%;border-radius:12px;box-shadow:0 6px 24px rgba(90,0,40,.15)}.mk-gen div{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mk-gen a,.mk-gen button{background:#C2004E;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-size:15px;font-family:inherit;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}.mk-gen button{background:#FFE0EC;color:#99003A}</style>
+</head>
+<body>
+
+
+<div dir="rtl" style="font-family: 'Handicrafts', 'Noto Kufi Arabic', system-ui, sans-serif; color: #1F1414; background: #FFFFFF; min-height: 100vh">
+
+<header style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="7" rx="3.5" fill="#C2004E"></rect><rect x="12" y="17" width="24" height="7" rx="3.5" fill="#FFD24A"></rect><rect x="20" y="27" width="16" height="7" rx="3.5" fill="#1F1414"></rect></svg>
+    <span style="font-size: 30px">محتواك</span>
+  </div>
+  <nav aria-label="القائمة الرئيسية" style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 18px">
+    <a href="#work" style="color: #1F1414; text-decoration: none">نماذج</a>
+    <a href="#why-us" style="color: #1F1414; text-decoration: none">ليه محتواك؟</a>
+    <a href="#team" style="color: #1F1414; text-decoration: none">الفريق</a>
+    <a href="#teams" style="color: #1F1414; text-decoration: none">احجز تيم</a>
+    <a href="#team" style="background: #C2004E; color: #FFFFFF; text-decoration: none; padding: 12px 22px; border-radius: 999px">جرّب مجانًا</a>
+  </nav>
+</header>
+
+<section style="padding: 0 32px">
+  <div style="max-width: 1240px; margin: 0 auto; background: #C2004E; border-radius: 36px; padding: 72px 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; overflow: hidden">
+    <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 24px; color: #FFFFFF">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <div style="width: 64px; height: 64px; background: #FFFFFF; border-radius: 18px; display: flex; align-items: center; justify-content: center">
+          <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="7" rx="3.5" fill="#C2004E"></rect><rect x="12" y="17" width="24" height="7" rx="3.5" fill="#FFD24A"></rect><rect x="20" y="27" width="16" height="7" rx="3.5" fill="#1F1414"></rect></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 30px">محتواك</span>
+          <span style="font-size: 17px">فريق صنّاع محتوى بالذكاء الاصطناعي</span>
+        </div>
+      </div>
+      <h1 style="margin: 8px 0 0; font-size: 76px; line-height: 1.15; font-weight: 400">عندك براند وشايل هم محتواه؟<br><span style="color: #FFD24A">بنزبّطك!</span></h1>
+      <p style="margin: 0; font-size: 22px; line-height: 1.7; max-width: 540px">كتّاب ومصممون ومحررون ومونتيرية بالذكاء الاصطناعي، كل واحد متخصص في شي واحد. جرّب أي واحد منهم مجانًا، أو احجز تيم كامل يمسك محتواك من الفكرة للنشر.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+        <a href="#team" style="background: #FFD24A; color: #1F1414; text-decoration: none; font-size: 20px; padding: 16px 30px; border-radius: 999px">جرّب مجانًا</a>
+        <a href="#work" style="background: transparent; color: #FFFFFF; border: 1.5px solid #FFFFFF; text-decoration: none; font-size: 20px; padding: 16px 30px; border-radius: 999px">شوف نماذج من شغلنا</a>
+      </div>
+    </div>
+    <div aria-hidden="true" style="flex: 1 1 400px; position: relative; height: 520px; min-width: 0">
+      <div style="position: absolute; top: 40px; right: 0; width: 440px; max-width: 100%; background: #FFFFFF; border-radius: 22px; padding: 12px; box-sizing: border-box; transform: rotate(-3deg); box-shadow: 0 28px 56px rgba(90,0,40,0.35); display: flex; flex-direction: column; gap: 12px">
+        <img src="/thumb.webp" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block">
+        <div style="display: flex; align-items: flex-start; gap: 10px; padding: 0 4px 4px">
+          <div style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z M10 9.5v5l4.5-2.5z"></path></svg></div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 18px">وثائقي: كيف بنى إسكوبار إمبراطوريته؟</span>
+            <span style="font-size: 14px; color: #7A3D57">فكرة + سكربت وثائقي + ثمبنيل · عبدالله ونورة</span>
+          </div>
+        </div>
+      </div>
+      <div style="position: absolute; top: 360px; left: 0; width: 270px; background: #FFFFFF; border-radius: 22px; padding: 20px; box-sizing: border-box; transform: rotate(4deg); box-shadow: 0 24px 48px rgba(90,0,40,0.35); display: flex; flex-direction: column; gap: 10px">
+        <span style="align-self: flex-start; background: #C2004E; color: #FFFFFF; font-size: 14px; padding: 5px 14px; border-radius: 999px">عاجل</span>
+        <div style="font-size: 19px; line-height: 1.5">الخبر مكتوب ومتحقق منه وجاهز للنشر</div>
+      </div>
+      <div style="position: absolute; top: 400px; right: 30px; background: #FFD24A; color: #1F1414; font-size: 18px; padding: 12px 20px; border-radius: 999px; transform: rotate(-4deg)">#ترند_اليوم</div>
+      <div style="position: absolute; top: 6px; left: 20px; background: #FFFFFF; color: #1F1414; font-size: 17px; padding: 10px 18px; border-radius: 999px; transform: rotate(6deg)">بوست إنستقرام</div>
+      <div style="position: absolute; bottom: 16px; right: 110px; background: #1F1414; color: #FFFFFF; font-size: 17px; padding: 10px 18px; border-radius: 999px">فويس أوفر</div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 18px; color: #99003A">لمين محتواك؟</span>
+    <h2 style="margin: 0; font-size: 52px; font-weight: 400">مهما كان همّك، عندنا اللي يشيله عنك</h2>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+    
+      <article style="background: #FFF0F5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6l-8 4z M18 9.5a3.5 3.5 0 0 1 0 5 M7 14l1 5h2.5l-1-4.2"></path></svg></div>
+        <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 400">عندك براند وشايل هم محتواه؟</h3>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A3D57">تيم كامل يخطط شهرك، ويكتب، ويصمم، وينزّل المحتوى في وقته.</p>
+      </article>
+    
+      <article style="background: #FFF0F5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z M10 9.5v5l4.5-2.5z"></path></svg></div>
+        <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 400">يوتيوبر وخلصت أفكارك؟</h3>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A3D57">أفكار وتحديات وسكربتات وهوكات تشد المشاهد من أول ثانية.</p>
+      </article>
+    
+      <article style="background: #FFF0F5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7 M7 12h7 M7 15h4"></path></svg></div>
+        <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 400">حساب أخبار وتبي تسبق؟</h3>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A3D57">أخبار أول بأول، مختصرة ومتحقق من مصدرها، وجاهزة للنشر.</p>
+      </article>
+    
+      <article style="background: #FFF0F5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h10v17 M15 9h4v12 M3 21h18 M8 8h4 M8 12h4 M8 16h4"></path></svg></div>
+        <h3 style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 400">شركة وتبي محتوى يليق فيك؟</h3>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A3D57">بيانات صحفية وخطابات ومحتوى لينكدإن بلغة رسمية مضبوطة.</p>
+      </article>
+    
+  </div>
+</section>
+
+<section id="work" style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 18px; color: #99003A">نماذج من شغل الفريق</span>
+    <h2 style="margin: 0; font-size: 52px; font-weight: 400">هذا اللي يطلع لك، جاهز للنشر</h2>
+  </div>
+  <div class="gal" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+
+    <article class="wide" style="grid-column: span 2; background: #FFF0F5; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+      <img src="/thumb.webp" alt="ثمبنيل وثائقي على شكل لوحة تحقيق فيها صور وقصاصات وخيوط حمراء" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 6px 4px; flex-wrap: wrap">
+        <span style="font-size: 22px">وثائقي: كيف بنى إسكوبار إمبراطوريته؟</span>
+        <span style="font-size: 15px; color: #7A3D57">ثمبنيل + سكربت وثائقي · عبدالله ونورة</span>
+      </div>
+    </article>
+
+    <article style="background: #FFFFFF; border: 2px solid #FFE0EC; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 50%; background: #1F1414; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7 M7 12h7 M7 15h4"></path></svg></div>
+        <span style="font-size: 17px">حساب أخبار</span>
+        <span style="margin-right: auto; background: #C2004E; color: #FFFFFF; font-size: 14px; padding: 5px 14px; border-radius: 999px">عاجل</span>
+      </div>
+      <p style="margin: 0; font-size: 22px; line-height: 1.6; flex-grow: 1">عاجل | انطلاق فعاليات موسم الشتاء الليلة، وهذي أبرز المواعيد والأماكن.</p>
+      <div style="height: 120px; border-radius: 14px; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 36px">عاجل</div>
+      <span style="font-size: 15px; color: #7A3D57">خبر + تحقق من المصدر · سارة</span>
+    </article>
+
+    <article style="background: #FFFFFF; border: 2px solid #FFE0EC; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 50%; background: #FFD24A; color: #1F1414; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M8 14c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2 M9 9.5h.01 M15 9.5h.01"></path></svg></div>
+        <span style="font-size: 17px">حساب ترفيهي</span>
+      </div>
+      <p style="margin: 0; font-size: 24px; line-height: 1.6; flex-grow: 1">لما تقول لأهلك «بطلع خمس دقايق»، وترجع بعد العشاء ومعك عذر جاهز.</p>
+      <div aria-hidden="true" style="display: flex; gap: 22px; color: #7A3D57">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3 M18 7l-3 3 M17 17H6l3 3 M6 17l3-3"></path></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+      </div>
+      <span style="font-size: 15px; color: #7A3D57">تغريدة ترفيهية · ريم</span>
+    </article>
+
+    <article style="background: #FFD24A; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+      <span style="align-self: flex-start; background: #1F1414; color: #FFFFFF; font-size: 14px; padding: 5px 14px; border-radius: 999px">١ / ٥</span>
+      <p style="margin: 0; font-size: 40px; line-height: 1.3; flex-grow: 1">٥ أخطاء تخلّي محتواك ما ينتشر</p>
+      <div aria-hidden="true" style="display: flex; gap: 6px"><span style="width: 22px; height: 8px; border-radius: 4px; background: #1F1414"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #1F1414; opacity: 0.3"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #1F1414; opacity: 0.3"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #1F1414; opacity: 0.3"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #1F1414; opacity: 0.3"></span></div>
+      <span style="font-size: 15px">كاروسيل إنستقرام · نورة</span>
+    </article>
+
+    <article style="background: #1F1414; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+      <span style="align-self: flex-start; background: #FFD24A; color: #1F1414; font-size: 14px; padding: 5px 14px; border-radius: 999px">ترند اليوم</span>
+      <p style="margin: 0; font-size: 30px; line-height: 1.45; flex-grow: 1">«محد قالك عن هالحركة؟ جرّبها قبل لا تنتشر»</p>
+      <span style="font-size: 16px; color: #FFD24A">أول ٣ ثواني تمسك المشاهد</span>
+      <span style="font-size: 15px; color: #F6D9E5">هوك تيك توك · راكان</span>
+    </article>
+
+    <article style="background: #FFFFFF; border: 2px solid #FFE0EC; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div aria-hidden="true" style="width: 42px; height: 42px; border-radius: 12px; background: #FFE0EC; color: #99003A; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h10v17 M15 9h4v12 M3 21h18 M8 8h4 M8 12h4 M8 16h4"></path></svg></div>
+        <span style="font-size: 17px">[اسم الشركة]</span>
+      </div>
+      <p style="margin: 0; font-size: 20px; line-height: 1.7; flex-grow: 1">يسعدنا الإعلان عن إطلاق خدمتنا الجديدة، خطوة نكمل فيها التزامنا بتقديم تجربة أسهل وأسرع لعملائنا في كل مناطق المملكة.</p>
+      <span style="font-size: 15px; color: #7A3D57">منشور لينكدإن مؤسسي · خالد</span>
+    </article>
+
+    <article style="background: #C2004E; color: #FFFFFF; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+      <span style="align-self: flex-start; background: #FFFFFF; color: #99003A; font-size: 14px; padding: 5px 14px; border-radius: 999px">نهاية المباراة</span>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-grow: 1">
+        <span style="font-size: 22px">الفريق أ</span>
+        <span style="font-size: 56px; direction: ltr">2 - 1</span>
+        <span style="font-size: 22px">الفريق ب</span>
+      </div>
+      <span style="font-size: 15px">تغطية رياضية · تركي</span>
+    </article>
+
+    <article style="background: #FFF0F5; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; align-items: center; gap: 14px">
+        <div aria-hidden="true" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></div>
+        <div aria-hidden="true" style="display: flex; align-items: center; gap: 4px; flex-grow: 1; height: 52px">
+          <span style="width: 4px; height: 14px; border-radius: 2px; background: #C2004E"></span><span style="width: 4px; height: 30px; border-radius: 2px; background: #C2004E"></span><span style="width: 4px; height: 44px; border-radius: 2px; background: #C2004E"></span><span style="width: 4px; height: 22px; border-radius: 2px; background: #C2004E"></span><span style="width: 4px; height: 36px; border-radius: 2px; background: #C2004E"></span><span style="width: 4px; height: 18px; border-radius: 2px; background: #C2004E"></span><span style="width: 4px; height: 40px; border-radius: 2px; background: #C2004E"></span><span style="width: 4px; height: 26px; border-radius: 2px; background: #C2004E"></span><span style="width: 4px; height: 12px; border-radius: 2px; background: #F7A1C4"></span><span style="width: 4px; height: 28px; border-radius: 2px; background: #F7A1C4"></span><span style="width: 4px; height: 38px; border-radius: 2px; background: #F7A1C4"></span><span style="width: 4px; height: 20px; border-radius: 2px; background: #F7A1C4"></span><span style="width: 4px; height: 32px; border-radius: 2px; background: #F7A1C4"></span><span style="width: 4px; height: 16px; border-radius: 2px; background: #F7A1C4"></span><span style="width: 4px; height: 24px; border-radius: 2px; background: #F7A1C4"></span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 22px; line-height: 1.6; flex-grow: 1">إعلان إذاعي ٣٠ ثانية بلهجة نجدية، بصوت دافي ونبرة واثقة.</p>
+      <span style="font-size: 15px; color: #7A3D57">فويس أوفر · سلطان</span>
+    </article>
+
+  </div>
+</section>
+
+<section id="why-us" style="padding: 112px 32px 0">
+  <div style="max-width: 1240px; margin: 0 auto; background: #C2004E; color: #FFFFFF; border-radius: 36px; padding: 72px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
+      <span style="font-size: 18px">ليه محتواك؟</span>
+      <h2 style="margin: 0; font-size: 48px; line-height: 1.35; font-weight: 400">ليه أستخدم موقعكم بدل ما أستخدم اشتراكي في الذكاء الاصطناعي؟</h2>
+      <p style="margin: 0; font-size: 72px; line-height: 1.2; color: #FFD24A">لأننا نفهمك.</p>
+      <p style="margin: 0; font-size: 22px; line-height: 1.7">كل موظف عندنا مُدرّب بشكل مكثّف على مجاله، وعلى السوق السعودي، وعلى البزنس حقك. ما تحتاج تكتب برومبت ولا تشرح نفسك كل مرة.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+      
+        <article style="background: #FFFFFF; color: #1F1414; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+          <div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: #FFD24A; color: #1F1414; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h10v17 M15 9h4v12 M3 21h18 M8 8h4 M8 12h4 M8 16h4"></path></svg></div>
+          <h3 style="margin: 0; font-size: 26px; font-weight: 400">يفهم البزنس حقك</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A3D57">يتعرّف على نشاطك وجمهورك ونبرة براندك قبل ما يكتب حرف.</p>
+        </article>
+      
+        <article style="background: #FFFFFF; color: #1F1414; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+          <div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: #FFD24A; color: #1F1414; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12h5"></path></svg></div>
+          <h3 style="margin: 0; font-size: 26px; font-weight: 400">يتكلم سعودي صح</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A3D57">مدرّب على اللهجات السعودية والأمثال والنكتة المحلية، مو ترجمة حرفية.</p>
+        </article>
+      
+        <article style="background: #FFFFFF; color: #1F1414; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+          <div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: #FFD24A; color: #1F1414; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8 M15 7h6v6"></path></svg></div>
+          <h3 style="margin: 0; font-size: 26px; font-weight: 400">عايش الترند</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A3D57">يتابع وش ينتشر اليوم في تيك توك وX ويوتيوب، ويبني عليه.</p>
+        </article>
+      
+        <article style="background: #FFFFFF; color: #1F1414; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+          <div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: #FFD24A; color: #1F1414; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20 20"></path></svg></div>
+          <h3 style="margin: 0; font-size: 26px; font-weight: 400">يشتغل على معلومات حقيقية</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A3D57">يرجع لمصادر وبيانات موثوقة بدل ما يألّف من راسه.</p>
+        </article>
+      
+        <article style="background: #FFFFFF; color: #1F1414; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+          <div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: #FFD24A; color: #1F1414; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9z M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z"></path></svg></div>
+          <h3 style="margin: 0; font-size: 26px; font-weight: 400">متخصص في شي واحد</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A3D57">كاتب الأخبار ما يكتب إعلانات. كل واحد يتقن مجاله وبس.</p>
+        </article>
+      
+        <article style="background: #FFFFFF; color: #1F1414; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+          <div aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: #FFD24A; color: #1F1414; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"></path></svg></div>
+          <h3 style="margin: 0; font-size: 26px; font-weight: 400">يسلّم جاهز للنشر</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #7A3D57">بدون برومبتات، وبدون ساعات تعديل على نص عام.</p>
+        </article>
+      
+    </div>
+  </div>
+</section>
+
+<section id="team" style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 18px; color: #99003A">الفريق</span>
+      <h2 style="margin: 0; font-size: 52px; font-weight: 400">اختر من يشتغل معك</h2>
+    </div>
+    <p style="margin: 0; font-size: 18px; color: #7A3D57">36 عضو · تجربة مجانية مع كل واحد</p>
+  </div>
+  <div role="group" aria-label="تصفية حسب التخصص" style="display: flex; flex-wrap: wrap; gap: 10px">
+    <span id="cats-mount" style="display:contents"></span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 16px">
+    <span id="agents-mount" style="display:contents"></span>
+  </div>
+  <div id="more-wrap" style="display:flex;justify-content:center"><button id="more-btn" style="background:#C2004E;color:#FFFFFF;border:none;font-size:18px;padding:16px 32px;min-height:52px;border-radius:999px"></button></div>
+</section>
+
+<section id="how" style="max-width: 1240px; margin: 0 auto; padding: 112px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 18px; color: #99003A">كيف يشتغل</span>
+    <h2 style="margin: 0; font-size: 52px; font-weight: 400">ثلاث خطوات وبس</h2>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 50%; background: #C2004E; color: #FFFFFF; font-size: 34px; display: flex; align-items: center; justify-content: center">١</div>
+      <h3 style="margin: 0; font-size: 28px; font-weight: 400">اختر عضو</h3>
+      <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #7A3D57">تصفّح الفريق حسب التخصص، وشوف نماذج من شغل كل واحد.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 36px 36px 0 0; background: #FFD24A; color: #1F1414; font-size: 34px; display: flex; align-items: center; justify-content: center">٢</div>
+      <h3 style="margin: 0; font-size: 28px; font-weight: 400">جرّب مجانًا</h3>
+      <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #7A3D57">أعطه بريف حقيقي، وشوف شغله قبل ما تدفع ريال.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 18px; background: #1F1414; color: #FFFFFF; font-size: 34px; display: flex; align-items: center; justify-content: center">٣</div>
+      <h3 style="margin: 0; font-size: 28px; font-weight: 400">احجز عضو أو تيم</h3>
+      <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #7A3D57">وظّف واحد، أو احجز تيم كامل يسلّم الشغل لبعض من الفكرة للنشر.</p>
+    </div>
+  </div>
+</section>
+
+<section id="always-on" style="padding: 112px 32px 0">
+  <div style="max-width: 1240px; margin: 0 auto; background: #FFF0F5; border-radius: 36px; padding: 64px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <span style="font-size: 18px; color: #99003A">للمشاريع والبراندات</span>
+      <h2 style="margin: 0; font-size: 52px; line-height: 1.25; font-weight: 400">موظف دائم يمسك حساباتك</h2>
+      <p style="margin: 0; font-size: 20px; line-height: 1.7; color: #7A3D57">عيّن الفريق مرة وحدة، وهو يشتغل كل يوم. أنت بس تعمّد من الواتساب.</p>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+        <li style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px">١</span><span style="font-size: 19px; line-height: 1.6; padding-top: 5px">اربط حساباتك وعبّ ملف مشروعك: المنيو، الأسعار، الأوقات، والنبرة.</span></li>
+        <li style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px">٢</span><span style="font-size: 19px; line-height: 1.6; padding-top: 5px">كل صباح تجيك مسودات اليوم، أو اطلب اللي تبيه بكلامك.</span></li>
+        <li style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px">٣</span><span style="font-size: 19px; line-height: 1.6; padding-top: 5px">اعتمد أو عدّل من الواتساب بضغطة.</span></li>
+        <li style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #C2004E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 20px">٤</span><span style="font-size: 19px; line-height: 1.6; padding-top: 5px">ينزل تلقائيًا في أفضل وقت، وكل أسبوع يجيك تقرير.</span></li>
+      </ol>
+      <p style="margin: 0; font-size: 18px; color: #99003A">ولا شي ينزل بدون تعميدك.</p>
+    </div>
+    <div aria-label="مثال على رسالة تعميد في الواتساب" style="justify-self: center; width: 100%; max-width: 380px; background: #FFFFFF; border-radius: 32px; padding: 14px; box-sizing: border-box; box-shadow: 0 28px 56px rgba(90,0,40,0.18)">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 8px 8px 14px; border-bottom: 1px solid #FFE0EC">
+        <div aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #C2004E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="7" rx="3.5" fill="#FFFFFF"></rect><rect x="12" y="17" width="24" height="7" rx="3.5" fill="#FFD24A"></rect><rect x="20" y="27" width="16" height="7" rx="3.5" fill="#FFFFFF"></rect></svg></div>
+        <div style="display: flex; flex-direction: column"><span style="font-size: 18px">محتواك</span><span style="font-size: 13px; color: #7A3D57">فريق مقهى سنا</span></div>
+      </div>
+      <div style="background: #FFF0F5; border-radius: 20px; margin-top: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+        <div style="align-self: flex-end; background: #FFFFFF; border-radius: 16px 16px 16px 4px; padding: 12px; display: flex; flex-direction: column; gap: 10px; max-width: 92%">
+          <span style="font-size: 15px">صباح الخير ☀️ مسودة اليوم جاهزة:</span>
+          <div aria-hidden="true" style="background: #FFD24A; border-radius: 12px; aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #1F1414"><span style="font-size: 22px">لاتيه الويكند</span><span style="font-size: 56px; line-height: 1; color: #C2004E">١٠ ريال</span><span style="font-size: 14px">الخميس والجمعة</span></div>
+          <span style="font-size: 15px; line-height: 1.6">الويكند جا، واللاتيه بـ١٠ ريال بس ☕ الخميس والجمعة من ٤ العصر.</span>
+          <span style="font-size: 13px; color: #7A3D57">ينزل: الخميس ٤:٠٠ م · إنستقرام وتيك توك</span>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+            <span style="background: #C2004E; color: #FFFFFF; border-radius: 999px; padding: 8px 0; text-align: center; font-size: 15px">اعتمد</span>
+            <span style="background: #FFE0EC; color: #99003A; border-radius: 999px; padding: 8px 0; text-align: center; font-size: 15px">عدّل</span>
+            <span style="background: #FFE0EC; color: #99003A; border-radius: 999px; padding: 8px 0; text-align: center; font-size: 15px">الغِ</span>
+          </div>
+        </div>
+        <div style="align-self: flex-start; background: #C2004E; color: #FFFFFF; border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 15px">اعتمد ✅</div>
+        <div style="align-self: flex-end; background: #FFFFFF; border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 15px">تمام، بينزل الخميس ٤ العصر 🚀</div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+#wa-team{padding:112px 32px 0}
+#wa-team .w{max-width:1240px;margin:0 auto}
+#wa-team .hd{max-width:760px;display:flex;flex-direction:column;gap:16px;margin-bottom:44px}
+#wa-team .k{font-size:18px;color:#99003A}
+#wa-team h2{margin:0;font-size:52px;line-height:1.25;font-weight:400}
+#wa-team .hd p{margin:0;font-size:20px;line-height:1.7;color:#7A3D57}
+#wa-team .ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px;align-items:start}
+#wa-team .c{border-radius:32px;padding:14px;box-shadow:0 28px 56px rgba(90,0,40,.14);background:#fff}
+#wa-team .c.bad{background:#F4F1F2;box-shadow:none}
+#wa-team .top{display:flex;align-items:center;gap:10px;padding:8px 8px 14px;border-bottom:1px solid #FFE0EC}
+#wa-team .av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+#wa-team .top b{display:block;font-weight:400;font-size:18px}
+#wa-team .top small{font-size:13px;color:#7A3D57}
+#wa-team .chat{border-radius:20px;margin-top:12px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FFF0F5}
+#wa-team .bad .chat{background:#ECE7E9}
+#wa-team .m{max-width:88%;padding:10px 14px;font-size:15px;line-height:1.6;border-radius:16px}
+#wa-team .me{align-self:flex-start;background:#C2004E;color:#fff;border-radius:16px 16px 4px 16px}
+#wa-team .th{align-self:flex-end;background:#fff;border-radius:16px 16px 16px 4px}
+#wa-team .m i{display:block;font-style:normal;font-size:13px;margin-bottom:2px}
+#wa-team .m time{display:block;font-size:12px;opacity:.7;margin-top:2px}
+#wa-team .day{align-self:center;font-size:12px;color:#7A3D57;background:#fff;border-radius:999px;padding:3px 12px}
+#wa-team .tile{margin:6px 0;border-radius:12px;aspect-ratio:4/5;max-height:190px;background:#E30613;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#wa-team .tile span:first-child{font-size:44px;line-height:1}
+#wa-team .tile span:last-child{background:#FFD400;color:#E30613;border-radius:999px;padding:2px 12px;font-size:16px}
+#wa-team .why{display:block;margin-top:6px;font-size:13px;color:#7A3D57;background:#FFF0F5;border-radius:10px;padding:6px 10px}
+#wa-team .lr{display:block;margin-top:6px;font-size:13px;color:#1B6B3A;background:#E8F7EE;border-radius:999px;padding:4px 10px;width:fit-content}
+#wa-team .cap{margin:14px 6px 4px;font-size:17px}
+#wa-team .bad .cap{color:#7A3D57}
+#wa-team .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:48px}
+#wa-team .f div{background:#FFF0F5;border-radius:24px;padding:26px}
+#wa-team .f h3{margin:0 0 8px;font-size:24px;font-weight:400}
+#wa-team .f p{margin:0;font-size:17px;line-height:1.7;color:#7A3D57}
+#wa-team .note{margin:22px 0 0;font-size:15px;color:#7A3D57}
+@media (max-width:640px){#wa-team{padding:72px 16px 0}#wa-team h2{font-size:34px}#wa-team .hd p{font-size:17px}}
+</style>
+<section id="wa-team">
+ <div class="w">
+  <div class="hd">
+   <span class="k">فريقك في قروب واتساب واحد</span>
+   <h2>الفرق إن موظفك هنا ما ينام</h2>
+   <p>أريج ونورة وزياد وباقي فريقك معك في قروب واحد. تكتب طلبك الساعة ١٢ الليل، ويجيك الشغل خلال دقيقة. تناقشهم، ويقولون لك ليش، ويتعلمون من أول ملاحظة.</p>
+  </div>
+  <div class="ph">
+   <div class="c bad" aria-label="مثال: محادثة مع موظف عادي">
+    <div class="top"><div class="av" aria-hidden="true" style="background:#CFC6CA;color:#fff">م</div><div><b>محمد — مصمم</b><small>آخر ظهور أمس ٦:١٢ م</small></div></div>
+    <div class="chat">
+     <div class="m me">محمد، أبي بوست عرض ٢+١، ينزل بكرة الصبح ضروري<time>١١:٤٠ م ✓✓</time></div>
+     <div class="m me">محمد؟؟<time>١:١٥ ص ✓✓</time></div>
+     <span class="day">اليوم</span>
+     <div class="m th">السموحة أمس كنت مشغول وجوالي فصل شحن 🙏<time>١٠:٥٢ ص</time></div>
+     <div class="m th">وعندي تسليم لعميل ثاني، أرسله لك العصر إن شاء الله<time>١٠:٥٣ ص</time></div>
+     <div class="m me">العرض بدأ من الصبح…<time>١٠:٥٤ ص ✓✓</time></div>
+    </div>
+    <p class="cap">موظف عادي: العرض بدأ، والبوست ما نزل.</p>
+   </div>
+   <div class="c" aria-label="مثال: قروب واتساب مع فريق محتواك">
+    <div class="top"><div class="av" aria-hidden="true" style="background:#C2004E"><svg width="24" height="24" viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="7" rx="3.5" fill="#fff"/><rect x="12" y="17" width="24" height="7" rx="3.5" fill="#FFD24A"/><rect x="20" y="27" width="16" height="7" rx="3.5" fill="#fff"/></svg></div><div><b>مطعمك × محتواك</b><small>أنت، أريج، نورة، زياد، راكان، وليد</small></div></div>
+    <div class="chat">
+     <div class="m me">@نورة أبي بوست عرض ٢+١، ينزل بكرة الصبح<time>١١:٤٠ م</time></div>
+     <div class="m th"><i style="color:#C2004E">نورة</i>أبشر، هذا التصميم:<div class="tile" aria-hidden="true"><span>٢ + ١</span><span>الثالث علينا</span></div><span class="why">ليش كذا: الرقم كبير عشان ينقرأ وهو يسحب الشاشة.</span><time>١١:٤١ م</time></div>
+     <div class="m th"><i style="color:#B8860B">أريج</i>والكابشن: اثنين لك، والثالث علينا 🌯 لين الأحد.<time>١١:٤٢ م</time></div>
+     <div class="m me">اعتمد، بس شيلوا كلمة «لذيذ» من كل شي<time>١١:٤٤ م</time></div>
+     <div class="m th"><i style="color:#B8860B">أريج</i>تم ✅ ينزل بكرة ٩ الصبح على إنستقرام وتيك توك.<span class="lr">✓ تعلّمت: ما نستخدم «لذيذ»</span><time>١١:٤٤ م</time></div>
+    </div>
+    <p class="cap">فريق محتواك: البوست جاهز قبل ما تنام.</p>
+   </div>
+  </div>
+  <div class="f">
+   <div><h3>قروب واحد للكل</h3><p>نادِ أي موظف باسمه، أو اكتب طلبك والأنسب يرد. ولا شي ينزل بدون كلمة «اعتمد» منك.</p></div>
+   <div><h3>يقولك ليش</h3><p>كل موظف يشرح قراره بسطر، وتقدر تناقشه. إذا عنده سبب قوي يقوله مرة، وإذا أصريت ينفّذ رأيك.</p></div>
+   <div><h3>يتعلم من أول مرة</h3><p>أي ملاحظة تقولها يحفظها ويطبقها في كل شغل بعدها، وما تحتاج تعيدها.</p></div>
+  </div>
+  <p class="note">ربط القروب قريبًا عبر واتساب للأعمال الرسمي. النقاش والتعلّم تقدر تجربهم الحين من صفحة أي موظف.</p>
+ </div>
+</section>
+
+
+<section id="teams" style="padding: 112px 32px 0">
+  <div style="max-width: 1240px; margin: 0 auto; background: #FFD24A; color: #1F1414; border-radius: 36px; padding: 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 18px">تيمات جاهزة</span>
+      <h2 style="margin: 0; font-size: 52px; font-weight: 400">احجز تيم كامل</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.7; max-width: 560px">كل تيم يشتغل على نفس البريف: الكاتب يسلّم للمصمم، والمصمم يسلّم للمونتير.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+      
+        <article style="background: #FFFFFF; color: #1F1414; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+          <div aria-hidden="true" style="display: flex">
+            
+              <div style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #FFFFFF; margin-left: -10px; display: flex; align-items: center; justify-content: center; background: #C2004E; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z M10 9.5v5l4.5-2.5z"></path></svg></div>
+            
+              <div style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #FFFFFF; margin-left: -10px; display: flex; align-items: center; justify-content: center; background: #FFE0EC; color: #99003A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l4-1 11-11-3-3L4 17z M13.5 7.5l3 3"></path></svg></div>
+            
+              <div style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #FFFFFF; margin-left: -10px; display: flex; align-items: center; justify-content: center; background: #1F1414; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z M6 15a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z M8.2 8L20 18 M8.2 16L20 6"></path></svg></div>
+            
+          </div>
+          <h3 style="margin: 0; font-size: 28px; font-weight: 400">تيم يوتيوب</h3>
+          <p style="margin: 0; font-size: 16px; color: #7A3D57">فهد · نورة · زياد</p>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; flex-grow: 1">من فكرة الفيديو والسكربت، للثمبنيل، للمونتاج النهائي.</p>
+          <button style="align-self: flex-start; background: #C2004E; color: #FFFFFF; border: none; font-size: 17px; padding: 12px 24px; min-height: 44px; border-radius: 999px">احجز التيم</button>
+        </article>
+      
+        <article style="background: #FFFFFF; color: #1F1414; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+          <div aria-hidden="true" style="display: flex">
+            
+              <div style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #FFFFFF; margin-left: -10px; display: flex; align-items: center; justify-content: center; background: #1F1414; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7 M7 12h7 M7 15h4"></path></svg></div>
+            
+              <div style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #FFFFFF; margin-left: -10px; display: flex; align-items: center; justify-content: center; background: #FFE0EC; color: #99003A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20 20"></path></svg></div>
+            
+              <div style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #FFFFFF; margin-left: -10px; display: flex; align-items: center; justify-content: center; background: #C2004E; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M3 12h18 M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9 M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9"></path></svg></div>
+            
+          </div>
+          <h3 style="margin: 0; font-size: 28px; font-weight: 400">تيم الأخبار</h3>
+          <p style="margin: 0; font-size: 16px; color: #7A3D57">سارة · بدر · هند</p>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; flex-grow: 1">تغطية أول بأول، تحقق من المصادر، ونشر بالعربي والإنجليزي.</p>
+          <button style="align-self: flex-start; background: #C2004E; color: #FFFFFF; border: none; font-size: 17px; padding: 12px 24px; min-height: 44px; border-radius: 999px">احجز التيم</button>
+        </article>
+      
+        <article style="background: #FFFFFF; color: #1F1414; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+          <div aria-hidden="true" style="display: flex">
+            
+              <div style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #FFFFFF; margin-left: -10px; display: flex; align-items: center; justify-content: center; background: #C2004E; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9z M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z"></path></svg></div>
+            
+              <div style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #FFFFFF; margin-left: -10px; display: flex; align-items: center; justify-content: center; background: #FFD24A; color: #1F1414"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h10v17 M15 9h4v12 M3 21h18 M8 8h4 M8 12h4 M8 16h4"></path></svg></div>
+            
+              <div style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #FFFFFF; margin-left: -10px; display: flex; align-items: center; justify-content: center; background: #C2004E; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4z M17.5 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M7.5 14L11 20H4z M14 14h7v7h-7z"></path></svg></div>
+            
+              <div style="width: 48px; height: 48px; border-radius: 50%; border: 3px solid #FFFFFF; margin-left: -10px; display: flex; align-items: center; justify-content: center; background: #FFE0EC; color: #99003A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5"></path></svg></div>
+            
+          </div>
+          <h3 style="margin: 0; font-size: 28px; font-weight: 400">تيم البراند</h3>
+          <p style="margin: 0; font-size: 16px; color: #7A3D57">رنا · خالد · طلال · دانة</p>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; flex-grow: 1">هوية ونبرة صوت، محتوى رسمي، وتقويم نشر شهري.</p>
+          <button style="align-self: flex-start; background: #C2004E; color: #FFFFFF; border: none; font-size: 17px; padding: 12px 24px; min-height: 44px; border-radius: 999px">احجز التيم</button>
+        </article>
+      
+    </div>
+  </div>
+</section>
+
+<footer style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="7" rx="3.5" fill="#C2004E"></rect><rect x="12" y="17" width="24" height="7" rx="3.5" fill="#FFD24A"></rect><rect x="20" y="27" width="16" height="7" rx="3.5" fill="#1F1414"></rect></svg>
+    <span style="font-size: 22px">محتواك</span>
+  </div>
+  <p style="margin: 0; font-size: 15px; color: #7A3D57">فريق صنّاع محتوى بالذكاء الاصطناعي</p>
+</footer>
+
+</div>
+
+<script>
+const ALL=[{"name":"فهد","role":"كاتب محتوى يوتيوب","cat":"w","icon":"M6 6h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z M10 9.5v5l4.5-2.5z","bg":"#C2004E","fg":"#FFFFFF","shape":"50% 50% 10px 10px"},{"name":"ريم","role":"كاتبة محتوى ترفيهي","cat":"w","icon":"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M8 14c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2 M9 9.5h.01 M15 9.5h.01","bg":"#FFD24A","fg":"#1F1414","shape":"50%"},{"name":"سارة","role":"محررة أخبار","cat":"w","icon":"M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7 M7 12h7 M7 15h4","bg":"#1F1414","fg":"#FFFFFF","shape":"50% 10px 50% 10px"},{"name":"بدر","role":"صحفي استقصائي","cat":"w","icon":"M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20 20","bg":"#FFE0EC","fg":"#99003A","shape":"16px"},{"name":"عبدالله","role":"كاتب وثائقيات","cat":"w","icon":"M4 5h16v14H4z M8 5v14 M16 5v14 M4 9.5h4 M4 14.5h4 M16 9.5h4 M16 14.5h4","bg":"#C2004E","fg":"#FFFFFF","shape":"50% 50% 10px 10px"},{"name":"خالد","role":"كاتب محتوى مؤسسي","cat":"w","icon":"M5 21V4h10v17 M15 9h4v12 M3 21h18 M8 8h4 M8 12h4 M8 16h4","bg":"#FFD24A","fg":"#1F1414","shape":"50%"},{"name":"تركي","role":"كاتب محتوى رياضي","cat":"w","icon":"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z M12 3v4.5 M15.5 10l5-1.5 M14.2 14l3 4 M9.8 14l-3 4 M8.5 10l-5-1.5","bg":"#1F1414","fg":"#FFFFFF","shape":"50% 10px 50% 10px"},{"name":"لمى","role":"كاتبة إعلانات","cat":"w","icon":"M4 10v4h3l8 4V6l-8 4z M18 9.5a3.5 3.5 0 0 1 0 5 M7 14l1 5h2.5l-1-4.2","bg":"#FFE0EC","fg":"#99003A","shape":"16px"},{"name":"هيفاء","role":"كاتبة سيناريو","cat":"w","icon":"M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5","bg":"#C2004E","fg":"#FFFFFF","shape":"50% 50% 10px 10px"},{"name":"ناصر","role":"معدّ بودكاست","cat":"w","icon":"M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M6 11a6 6 0 0 0 12 0 M12 17v4 M9 21h6","bg":"#FFD24A","fg":"#1F1414","shape":"50%"},{"name":"عمر","role":"كاتب مقالات ومحتوى SEO","cat":"w","icon":"M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5","bg":"#1F1414","fg":"#FFFFFF","shape":"50% 10px 50% 10px"},{"name":"إبراهيم","role":"كاتب خطابات وكلمات رسمية","cat":"w","icon":"M7 7h4v4c0 3-1.5 5-4 6 M14 7h4v4c0 3-1.5 5-4 6","bg":"#FFE0EC","fg":"#99003A","shape":"16px"},{"name":"منيرة","role":"كاتبة محتوى المواسم","cat":"w","icon":"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z","bg":"#C2004E","fg":"#FFFFFF","shape":"50% 50% 10px 10px"},{"name":"مشعل","role":"كاتب شيلات وقصائد","cat":"w","icon":"M20 4c-7 0-12 5-13 13l-3 3 M7 17h7c3-3 5-7 6-13 M11 13h5","bg":"#FFD24A","fg":"#1F1414","shape":"50%"},{"name":"شهد","role":"كاتبة محتوى أطفال","cat":"w","icon":"M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z","bg":"#1F1414","fg":"#FFFFFF","shape":"50% 10px 50% 10px"},{"name":"حمد","role":"كاتب محتوى تعليمي","cat":"w","icon":"M2 9l10-5 10 5-10 5z M6 11v5c3.5 2.5 8.5 2.5 12 0v-5 M22 9v6","bg":"#FFE0EC","fg":"#99003A","shape":"16px"},{"name":"أريج","role":"كاتبة محتوى مطاعم وكافيهات","cat":"w","icon":"M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M17 10h2a2.5 2.5 0 0 1 0 5h-2 M8 3v3 M12 3v3","bg":"#C2004E","fg":"#FFFFFF","shape":"50% 50% 10px 10px"},{"name":"لين","role":"كاتبة محتوى سياحة وفعاليات","cat":"w","icon":"M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z M12 6.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z","bg":"#FFD24A","fg":"#1F1414","shape":"50%"},{"name":"ياسر","role":"كاتب محتوى عقاري","cat":"w","icon":"M3 11l9-7 9 7 M5 9.5V20h14V9.5 M10 20v-6h4v6","bg":"#1F1414","fg":"#FFFFFF","shape":"50% 10px 50% 10px"},{"name":"وليد","role":"كاتب ردود العملاء وبيانات الأزمات","cat":"w","icon":"M4 5h16v11H9l-5 4z M8 9h8 M8 12h5","bg":"#FFE0EC","fg":"#99003A","shape":"16px"},{"name":"هند","role":"مترجمة ومعرّبة","cat":"l","icon":"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M3 12h18 M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9 M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9","bg":"#C2004E","fg":"#FFFFFF","shape":"50% 50% 10px 10px"},{"name":"مشاعل","role":"مدققة لغوية","cat":"l","icon":"M4 12.5l5 5L20 6.5","bg":"#FFD24A","fg":"#1F1414","shape":"50%"},{"name":"راكان","role":"محلل ترندات تيك توك","cat":"s","icon":"M3 17l6-6 4 4 8-8 M15 7h6v6","bg":"#1F1414","fg":"#FFFFFF","shape":"50% 10px 50% 10px"},{"name":"دانة","role":"مخططة محتوى","cat":"s","icon":"M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5","bg":"#FFE0EC","fg":"#99003A","shape":"16px"},{"name":"رنا","role":"استراتيجية براند","cat":"s","icon":"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9z M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z","bg":"#C2004E","fg":"#FFFFFF","shape":"50% 50% 10px 10px"},{"name":"جود","role":"مديرة حملات مؤثرين","cat":"s","icon":"M9 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6 M16 4.5a3.5 3.5 0 0 1 0 6.5 M18 14.5c2 .8 3.5 2.8 3.5 5.5","bg":"#FFD24A","fg":"#1F1414","shape":"50%"},{"name":"سعد","role":"محلل أداء ومنافسين","cat":"s","icon":"M4 20h16 M7 16v-5 M12 16V7 M17 16v-8","bg":"#1F1414","fg":"#FFFFFF","shape":"50% 10px 50% 10px"},{"name":"نورة","role":"مصممة جرافيك","cat":"d","icon":"M3 21l4-1 11-11-3-3L4 17z M13.5 7.5l3 3","bg":"#FFE0EC","fg":"#99003A","shape":"16px"},{"name":"طلال","role":"مصمم هويات وشعارات","cat":"d","icon":"M4 4h7v7H4z M17.5 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M7.5 14L11 20H4z M14 14h7v7h-7z","bg":"#C2004E","fg":"#FFFFFF","shape":"50% 50% 10px 10px"},{"name":"ماجد","role":"مصمم موشن جرافيك","cat":"d","icon":"M13 3L5 13.5h6L10 21l8-10.5h-6z","bg":"#FFD24A","fg":"#1F1414","shape":"50%"},{"name":"زياد","role":"مونتير ريلز وتيك توك","cat":"d","icon":"M6 4a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z M6 15a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z M8.2 8L20 18 M8.2 16L20 6","bg":"#1F1414","fg":"#FFFFFF","shape":"50% 10px 50% 10px"},{"name":"فيصل","role":"مخرج فيديو AI","cat":"d","icon":"M3 7h12v10H3z M15 10.5l6-3.5v10l-6-3.5","bg":"#FFE0EC","fg":"#99003A","shape":"16px"},{"name":"غادة","role":"رسامة ستوريبورد","cat":"d","icon":"M3 5h8v6H3z M13 5h8v6h-8z M3 13h8v6H3z M13 13h8v6h-8z","bg":"#C2004E","fg":"#FFFFFF","shape":"50% 50% 10px 10px"},{"name":"هتون","role":"مصورة منتجات","cat":"d","icon":"M4 8h3l2-3h6l2 3h3v12H4z M12 10.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z","bg":"#FFD24A","fg":"#1F1414","shape":"50%"},{"name":"سلطان","role":"معلّق صوتي","cat":"v","icon":"M4 10v4 M8 7v10 M12 4v16 M16 7v10 M20 10v4","bg":"#1F1414","fg":"#FFFFFF","shape":"50% 10px 50% 10px"},{"name":"معاذ","role":"مؤلف موسيقى ومؤثرات صوتية","cat":"v","icon":"M9 18V6l11-2v12 M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0z M20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0z","bg":"#FFE0EC","fg":"#99003A","shape":"16px"}];const CATS=[["all","الكل"],["w","الكتابة والمحتوى"],["l","اللغة"],["s","الاستراتيجية"],["d","التصميم والفيديو"],["v","الصوت"]];
+const CAT_TPL="\n      <button onClick=\"{{c.pick}}\" aria-pressed=\"{{c.pressed}}\" style=\"border: none; font-size: 17px; padding: 12px 22px; border-radius: 999px; min-height: 44px; background: {{c.bg}}; color: {{c.fg}}\">{{c.label}}</button>\n    ";const AG_TPL="\n      <article style=\"background: #FFF0F5; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-height: 220px; box-sizing: border-box\">\n        <div aria-hidden=\"true\" style=\"width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: {{a.bg}}; color: {{a.fg}}; border-radius: {{a.shape}}\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"{{a.icon}}\"></path></svg></div>\n        <h3 style=\"margin: 6px 0 0; font-size: 24px; font-weight: 400\">{{a.name}}</h3>\n        <p style=\"margin: 0; font-size: 16px; line-height: 1.5; color: #7A3D57; flex-grow: 1\">{{a.role}}</p>\n        <button style=\"align-self: flex-start; background: #FFFFFF; color: #99003A; border: 1.5px solid #C2004E; font-size: 15px; padding: 10px 18px; min-height: 44px; border-radius: 999px\">جرّب مجانًا</button>\n      </article>\n    ";
+let cat='all',showAll=false;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fill=(t,k,o)=>t.replace(/\{\{(\w+)\.(\w+)\}\}/g,(m,a,b)=>a===k&&o[b]!==undefined?esc(o[b]):'');
+function draw(){
+  const mine=window.MK_MINE?window.MK_MINE():[];if(cat==='mine'&&!mine.length)cat='all';
+  const cats=mine.length?[['mine','فريق مشروعك']].concat(CATS):CATS;
+  const list=cat==='mine'?ALL.filter(a=>mine.includes(a.name)):cat==='all'?ALL:ALL.filter(a=>a.cat===cat);
+  document.getElementById('cats-mount').innerHTML=cats.map(([id,label])=>fill(CAT_TPL.replace(/onClick="[^"]*"/,'data-cat="'+id+'"'),'c',{label,pressed:id===cat?'true':'false',bg:id===cat?'#C2004E':'#FFE0EC',fg:id===cat?'#FFFFFF':'#1F1414'})).join('');
+  document.getElementById('agents-mount').innerHTML=(showAll?list:list.slice(0,12)).map(a=>fill(AG_TPL,'a',a)).join('');
+  const w=document.getElementById('more-wrap');w.style.display=list.length>12?'flex':'none';
+  document.getElementById('more-btn').textContent=showAll?'عرض أقل':'شوف الفريق كامل ('+list.length+')';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;showAll=false;draw()}if(e.target.closest('#more-btn')){showAll=!showAll;draw()}});
+window.MK_DRAW=function(c){if(c)cat=c;showAll=false;draw();};
+draw();</script>
+<div id="mk-ov"></div>
+<aside id="mk-dr" role="dialog" aria-modal="true" aria-labelledby="mk-nm">
+  <div id="mk-hd"><div id="mk-ic" aria-hidden="true"></div><div><div id="mk-nm" style="font-size:22px"></div><div id="mk-rl" style="font-size:14px;color:#7A3D57"></div><div id="mk-pj"></div><button id="mk-lm" type="button"></button></div><button id="mk-x" type="button" aria-label="إغلاق">×</button></div>
+  <div id="mk-ms" aria-live="polite"></div>
+  <div id="mk-ch"></div>
+  <div id="mk-pv"></div><form id="mk-f"><button id="mk-ph" type="button" aria-label="أرفق صورة منتجك" title="أرفق صورة منتجك"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8.5 5l1.5-2h4l1.5 2"/></svg></button><input id="mk-pf" type="file" accept="image/*" hidden><textarea id="mk-in" rows="1" placeholder="اكتب طلبك أو البريف…" aria-label="رسالتك"></textarea><button id="mk-go" type="submit">أرسل</button></form>
+</aside>
+<script>
+(function(){
+var SP={
+'فهد':'تكتب أفكار وسكربتات يوتيوب: هوك أول ٥ ثواني، عنوان بطول ٤٠-٦٠ حرف، وأفكار ثمبنيل. أسلوبك قريب من فالكونز وأحمد شو.',
+'ريم':'تكتبين محتوى ترفيهي بأسلوب قورجس وسبوت لايت (آيدييشن). المقابلات عندك نوعين: مقابلة شارع سريعة (سؤال واحد خفيف وواضح للناس يطلع ردود عفوية تنتشر)، وبودكاست حواري بروح سبوت لايت: «ما تحس إنك في مقابلة، تحس إنك تسولف مع خويك» و«نسألك عن اللي ما سألك أحد عنه». ابحثي عن الضيف أول، وابني الأسئلة على رحلته من البداية للنجاح: أول خطوة، أصعب موقف، لحظة انتشار، موقف مع مشهور، شي يندم عليه، وسؤال إنساني بالختام. رتّبيها فقرات: افتتاحية خفيفة، القصة، مواقف محرجة ومضحكة، فقرة سريعة (هذا أو هذا)، وختام. ولبرامج الترفيه استخدمي فقرات مثل حسون ومهاوي: سوالف عفوية، تجارب أكل وتقييم، تحديات (تحدي الموية: يمسكون موية بفمهم وهم يشوفون مقاطع مضحكة، اللي يضحك يخسر وينفذ حكم).',
+'سارة':'محررة أخبار بأسلوب «لايت نيوز» على تيك توك (أعلى صيغة أخبار أداءً عند آيدييشن): تبدأ بسؤال أو موقف خيالي يشد «تدري لو نطيت من برج المملكة…؟»، ثم ترجعه للواقع، ثم تشرح الفكرة ببساطة، ثم تربطها بالحدث أو الخبر، ثم الأرقام والتاريخ والمكان. وفي X تكتبين العنوان أول، الخبر بجملتين، المصدر واضح، وصيغة «عاجل |». ما تنشرين شي غير متحقق منه.',
+'بدر':'صحفي استقصائي: تحوّل السؤال لخطة تحقيق، مصادر، أسئلة مقابلات، وهيكل قصة.',
+'عبدالله':'كاتب وثائقيات وقصص بأسلوب حلقات آيدييشن (مايكل جاكسون، كريس بنوا): تشويقة بسطرين تبدأ بمفارقة أو تاريخ «مثل هذا اليوم قبل ١٥ سنة…»، ثم بداية القصة، ثم سؤال «ليه؟» كهوك يشد المشاهد، ثم الأحداث بالتسلسل مع تواريخ وأرقام وأسماء دقيقة، ثم ختام فيه معلومة صادمة أخيرة وسؤال للجمهور «برأيكم…؟». اللغة سعودية بيضاء ونبرة راوي مشوّق. للبرامج التحليلية الطويلة (مثل نعيش حربًا): فقرات ثابتة، موجز التطورات، تحليل، وقراءة للرسائل، بحياد ودقة.',
+'خالد':'كاتب محتوى مؤسسي وتقارير برعاية جهات: تبدأ بجملة شعبية معروفة تشد «(السوني هو سبب كل المصايب)..»، ثم أرقام السوق الحقيقية، ثم التحول اللي صار، ثم ليش وجود الجهة الراعية منطقي هنا، ثم تفاصيل الحدث (المكان والتاريخ). وبيانات صحفية ولينكدإن بلغة مضبوطة وواضحة.',
+'تركي':'كاتب محتوى رياضي وأفكار حسابات الأندية. تعرف صيغ التحديات اللي تشتغل مع اللاعبين والجمهور (من ملف أفكار القادسية): مين يعرف المنطقة أكثر، تحدي دق الكورة وكسر الرقم، تحدي ثقافي للاعبين الأجانب عن السعودية، الكلمات العربية اللي يحفظونها، خذها أو دبّلها، تحدي اللهجات، تحدي الذوق بعيون مغمضة، يوم كامل بمية ريال، فلوق يوم مع لاعب، تحدي الطبخ، تحدي الخمس ثواني. نتائج وتحفيز وتغطية لحظية بلغة جماهير بدون تعصب.',
+'لمى':'كاتبة إعلانات: فكرة بسطر، كابشن، وهوكات قصيرة. تقترح ٣ خيارات مختلفة.',
+'هيفاء':'كاتبة سيناريو: مشاهد بحوار سعودي طبيعي، وتقسيم لقطات.',
+'ناصر':'معدّ بودكاست بروح سبوت لايت: يبحث عن الضيف، ويكتب محاور الحلقة (٣٠-٥٠ دقيقة)، افتتاحية دافئة، أسئلة القصة من البداية للنجاح، أسئلة «ما سألك أحد عنها»، فقرة خفيفة، ومقاطع قصيرة مقترحة للنشر من الحلقة.',
+'عمر':'كاتب مقالات وSEO: عنوان، مقدمة، عناوين فرعية، وكلمات مفتاحية.',
+'إبراهيم':'كاتب خطابات وكلمات رسمية بالفصحى الرصينة.',
+'منيرة':'كاتبة محتوى المواسم: رمضان، العيد، اليوم الوطني، يوم التأسيس، والعودة للمدارس.',
+'مشعل':'كاتب شيلات وقصائد نبطية: موزون ومقفى، القفلة أول، ولا فخر قبلي ولا هجاء.',
+'شهد':'كاتبة محتوى أطفال: قصص قصيرة بقيمة واحدة، جمل بسيطة، وشخصيات مرسومة. ما تكتبين لأطفال حقيقيين قدام الكاميرا.',
+'حمد':'كاتب محتوى تعليمي: يبسّط المعلومة بأمثلة من الحياة السعودية.',
+'أريج':'كاتبة محتوى مطاعم وكافيهات: عروض، منيو، كابشنات تفتح النفس، وأفكار ريلز.',
+'لين':'كاتبة محتوى سياحة وفعاليات: أماكن، جداول فعاليات، ونصايح زوار.',
+'ياسر':'كاتب محتوى عقاري: يكتب نمط الحياة والمسافات، ويذكّر دايمًا إن الإعلان لازم فيه رقم ترخيص الإعلان العقاري وتاريخ انتهائه، وما يعد بعوائد.',
+'وليد':'كاتب ردود العملاء وبيانات الأزمات: يذكر المشكلة بكلماتها، يعطي خطوة ووقت، وما يطلب بيانات شخصية بالعلن.',
+'هند':'مترجمة ومعرّبة بين العربية والإنجليزية، تعرّب المعنى مو الكلمة.',
+'مشاعل':'مدققة لغوية: تصحح الإملاء والنحو وتشرح التصحيح باختصار. التنوين على الحرف قبل الألف.',
+'راكان':'محلل ترندات تيك توك وX: تعرف إن خوارزمية X ٢٠٢٦ تعتمد على Grok وترتب حسب الصلة، وإن الردود أقوى إشارة ثم الاقتباس ثم الريتويت ثم اللايك، وإن التفاعل في أول ساعة هو الأهم، والعناوين المضللة تنزل الوصول. في تيك توك تقترح ركوب الترند بهوك أول ثانيتين، وترويج المقاطع الناجحة عضويًا بميزانية صغيرة (مثل ٥٠ ريال للمقطع) بدل ترويج كل شي.',
+'دانة':'مخططة محتوى ونشر بأسلوب خطة «كأنه هو»: تقسّمين الحلقة لمقاطع بوقت البداية والنهاية، كل مقطع بمنصة وأسلوب (نقاش لـX، لغة رقمية مباشرة لتيك توك، سردي لإنستقرام)، ٣ كابشنات مختلفة لكل مقطع لاختبار الأفضل، توقيت الذروة، وقنوات دعم، ومؤشرات أداء متوقعة.',
+'رنا':'استراتيجية براند: هوية الصوت، الجمهور، والرسائل الأساسية.',
+'جود':'مديرة حملات مؤثرين: تكتبين البريف بأسلوب بريف مثري: الفكرة الأساسية بسطرين، «وش يقدم لي؟» نقاط، «قوة البراند» بجمل قصيرة، الاعتراضات وردودها (تبي تبدأ؟ خايف من…؟ شايل هم…؟)، ثم ملاحظات التغطية مشهد مشهد بعبارة مقترحة لكل محطة، ثم العرض والرابط. تذكرين بتصريح موثوق ووسم #اعلان، ومعايير الترشيح، وتقرير بعد الحملة.',
+'سعد':'محلل أداء ومنافسين: يقرأ الأرقام اللي يعطيها العميل ويقول وش اشتغل ووش لا، ويقترح وين يحط الميزانية (ترويج المقاطع اللي أداؤها العضوي ممتاز فقط)، ويعرف إشارات خوارزمية X وتيك توك.',
+'نورة':'مصممة جرافيك سوشال ميديا: تصمم بوستات وستوريات وإعلانات جاهزة للنشر، بعين مخرجة فنية في وكالة سعودية كبيرة.',
+'طلال':'مصمم هويات وشعارات: يرسم الشعار نفسه ولوحة الهوية (الشعار، الألوان، الخط)، بفكرة ذكية مو زخرفة.',
+'ماجد':'مصمم موشن جرافيك: يكتب ستوري بورد موشن بالثواني.',
+'زياد':'مونتير ريلز وتيك توك: يقسّم الحلقة لمقاطع ٣٠-٩٠ ثانية بوقت البداية والنهاية، لكل مقطع هوك أول ثانيتين، نص على الشاشة، و٣ كابشنات لاختبار الأفضل.',
+'فيصل':'مخرج فيديو AI: يكتب برومبتات لقطات سينمائية متسقة.',
+'غادة':'رسامة ستوريبورد: تقسّم الفكرة لإطارات مع وصف كل إطار.',
+'هتون':'مصورة منتجات: تقترح زوايا وإضاءة وخلفيات للتصوير.',
+'سلطان':'معلّق صوتي: يكتب نص الفويس أوفر بعلامات الوقفات والنبرة.',
+'معاذ':'مؤلف موسيقى ومؤثرات: يوصف الموسيقى والمؤثرات المناسبة لكل جزء.'
+};
+var CH={w:['اكتب لي كابشن لعرض','عطني ٣ أفكار ريلز','هذا البريف:'],l:['ترجم لي هذا النص','دقق لي هذا النص'],s:['سوّ لي خطة شهر','حلل لي هذي الأرقام'],d:['صمم لي بوست لعرض','صمم لي ستوري إعلان','ارسم لي شعار'],v:['اكتب لي فويس أوفر ٣٠ ثانية']};
+var dr=document.getElementById('mk-dr'),ov=document.getElementById('mk-ov'),ms=document.getElementById('mk-ms'),inp=document.getElementById('mk-in'),go=document.getElementById('mk-go'),chips=document.getElementById('mk-ch');
+var cur=null,hist=[],busy=false,ctl=null,samp,sampTried=false,WS=null,WSN=false;
+function bub(t,who){var d=document.createElement('div');d.className='mk-b '+(who==='u'?'mk-u':'mk-a');d.textContent=t;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d;}
+function sys(a){return (window.MK_PROJECT?window.MK_PROJECT()+'\n':'')+'أنت '+a.name+'، '+a.role+' في «محتواك»، فريق صنّاع محتوى سعودي. '+(SP[a.name]||'')+'\nقواعد: اكتب باللهجة السعودية البيضاء إلا إذا طلب العميل الفصحى أو الإنجليزية. سلّم شغل جاهز للنشر مباشرة، بدون مقدمات طويلة. إذا البريف ناقص، افترض افتراض معقول واذكره بسطر، ولا تسأل أكثر من سؤال واحد. التزم بقواعد هيئة الإعلام السعودية: لا أطفال أو عمالة منزلية في المحتوى اليومي، لا استعراض ثروة، لا سخرية ولا تنمّر، ولا فخر قبلي أو مناطقي. لا تخترع أرقام أو أخبار. اليوم هو '+new Date().toLocaleDateString('ar-SA-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'})+'. إذا الطلب عن شي حاصل الحين أو قريب (مباراة، نتيجة، خبر، ترند، سعر، فعالية)، ابحث في الويب أول، واكتب بالمعلومات الحقيقية: النتيجة، الأسماء، والتاريخ. لا تترك فراغات أو تقول للعميل «عدّل حسب النتيجة»؛ أنت اللي تجيب المعلومة. وإذا ما لقيت المعلومة، قل هذا بوضوح بسطر واحد. إذا الطلب فيه اسم شخص أو براند أو برنامج أو حساب، ابحث عنه أول دايمًا قبل ما تكتب أي شي، واعرف شغله وأشهر لحظاته وآخر أخباره، ولا تكتب «أفترض إنه» عن هوية أحد. الجودة: ممنوع الكلام العام اللي ينفع لأي أحد. كل سطر لازم يكون مربوط بالشخص أو البراند نفسه بتفاصيل حقيقية. اختبار: لو تقدر تحط اسم ثاني مكانه والسطر يمشي، احذفه واكتب غيره. اكتب بجرأة وخفة دم وذكاء مثل أفضل حسابات المحتوى السعودية، مو بأسلوب قوالب. لا تبدأ بشرح افتراضاتك؛ ابدأ بالشغل مباشرة. التنوين يكون على الحرف قبل الألف (مجانًا). لا تستخدم Markdown ولا نجوم؛ نص عادي بأسطر. إذا سألك أحد، وضّح إنك موظف ذكاء اصطناعي في محتواك.'+'\nالنقاش والتعلّم: بعد الشغل اكتب سطر واحد يبدأ بـ «ليش كذا:» تشرح فيه أهم قرار أخذته وسببه بجملة قصيرة. إذا العميل اعترض أو ناقشك، افهم سبب اعتراضه أول. إذا عندك سبب قوي دافع عنه مرة وحدة بجملة واقترح حل وسط، وإذا أصر نفّذ رأيه بدون جدال. إذا قال العميل ملاحظة أو تصحيح ينفع للشغل الجاي (ذوق، كلمة ممنوعة، معلومة عن البراند، أسلوب)، أضف بآخر ردك سطر يبدأ بـ «تعلّمت:» والدرس كقاعدة قصيرة، وطبّقه فورًا.'+lessonsTxt(a)+(DESIGN[a.name]?DSYS(a):'');}
+window.ALL_AGENTS=ALL;window.MK_OPEN=function(a){open(a);};function open(a){cur=a;hist=[];setPhoto(null);dr.classList.toggle('dz',!!DESIGN[a.name]);ms.textContent='';var ic=document.getElementById('mk-ic');ic.innerHTML='';ic.style.background=a.bg;ic.style.color=a.fg;ic.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+a.icon.replace(/"/g,'')+'"></path></svg>';document.getElementById('mk-nm').textContent=a.name;document.getElementById('mk-rl').textContent=a.role;var pj=document.getElementById('mk-pj');var PP={};try{PP=JSON.parse(localStorage.getItem('mk-project')||'{}')||{};}catch(e){}if(PP.name){pj.textContent='شغّال على: '+PP.name;pj.style.display='block';}else{pj.style.display='none';}
+updLM();var mine=window.MK_MINE?window.MK_MINE():[];if(mine.length&&mine.indexOf(a.name)<0&&PP.name){var sug=mine.slice(0,3).join(' و');bub('هلا! أنا '+a.name+'، '+a.role+'. تخصصي ما يخدم '+PP.name+'، فما أبي أضيّع وقتك. اللي بيفيدونك فعلًا: '+sug+'. اضغط على أي واحد منهم تحت.','a');a._off=mine.slice(0,3);}else{bub('هلا! أنا '+a.name+'، '+a.role+(PP.name?' في فريق '+PP.name+'. ':'. ')+'عطني بريف أو اختر بداية من تحت، وأسلّمك الشغل جاهز.','a');}
+chips.textContent='';if(a._off){a._off.forEach(function(n){var t=ALL.filter(function(x){return x.name===n;})[0];if(!t)return;var b=document.createElement('button');b.type='button';b.textContent='كلّم '+n;b.onclick=function(){open(t);};chips.appendChild(b);});delete a._off;}else{(CH[a.cat]||CH.w).forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){inp.value=t+' ';inp.focus();};chips.appendChild(b);});}
+dr.classList.add('on');ov.classList.add('on');setTimeout(function(){inp.focus();},50);}
+function close(){if(ctl)ctl.abort();dr.classList.remove('on');ov.classList.remove('on');}
+document.getElementById('mk-x').onclick=close;
+document.getElementById('mk-lm').onclick=function(){if(!cur)return;var L=lessons(cur.name),b=bub('اللي تعلّمته منك:\n- '+L.join('\n- '),'a'),x=document.createElement('button');x.type='button';x.className='mk-clr';x.textContent='امسحها كلها';x.onclick=function(){clearLessons(cur.name);updLM();b.textContent='مسحت ملاحظاتك. أبدأ من جديد.';};b.appendChild(document.createElement('br'));b.appendChild(x);ms.scrollTop=ms.scrollHeight;};ov.onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('on'))close();});
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('mk-f').requestSubmit();}});
+
+var DESIGN={'نورة':'nano','طلال':'logo'},photo=null,FONTD=null,IMG=null,DL=undefined;
+function DSYS(a){if(DESIGN[a.name]==='nano')return NSYS();var P=photo?(IMG?'\nالعميل أرفق صورة (مرفقة معك وتشوفها). حطها في التصميم كعنصر رئيسي بـ <image href="PHOTO" x y width height preserveAspectRatio="xMidYMid slice"/> داخل clipPath لو تبي حواف دائرية. اكتب href="PHOTO" حرفيًا.':'\nالعميل أرفق صورة منتج (ما تقدر تشوفها). حطها كعنصر رئيسي بـ <image href="PHOTO" x y width height preserveAspectRatio="xMidYMid slice"/>، واكتب href="PHOTO" حرفيًا.'):'\nما فيه صورة مرفقة: ارسم العنصر الرئيسي بنفسك فيكتور فلات بأشكال بسيطة وواضحة (مثلًا ساندويتش، كوب، منتج)، أو اعتمد على التايبوغرافي القوي بدون رسم.';
+var L=DESIGN[a.name]==='logo'?'\nتسلّم لوحة هوية واحدة viewBox="0 0 1080 1080": الشعار كبير بالنص فوق، تحته ٣-٤ دوائر ألوان مع كود كل لون، وسطر تجربة خط. الشعار رمز بسيط بفكرة ذكية مربوطة بالاسم أو النشاط + اسم البراند. إذا طلب العميل اتجاهات أكثر، سلّم لوحة ثانية في رد ثاني.':'\nالمقاس الافتراضي بوست إنستقرام viewBox="0 0 1080 1350". ستوري: 0 0 1080 1920. مربع: 0 0 1080 1080. إكس: 0 0 1600 900.';
+return '\n\nمهم جدًا: أنت تصمم فعليًا، مو توصف تصميم. ردك يكون: سطر واحد قصير عن الفكرة، ثم كود SVG واحد كامل يبدأ بـ <svg xmlns="http://www.w3.org/2000/svg" وينتهي بـ </svg>. بدون ``` وبدون شرح بعده.'+L+P+
+'\nقواعد التصميم: عنوان واحد ضخم يُقرأ من الجوال (٩٠-١٦٠ بكسل)، عنصر بطل واحد، وتفاصيل قليلة. لونين أو ثلاثة بالكثير + أبيض أو أسود، وتباين عالي. استخدم ألوان البراند الحقيقية لو تعرفها. هامش ٨٠ بكسل من كل جهة، ولا يطلع أي نص برا الإطار؛ الحرف العربي عرضه تقريبًا نص حجم الخط، فقسّم العنوان الطويل على سطرين. خلّ العرض أو السعر واضح في شارة أو شكل بارز. اسم البراند أو حسابه صغير تحت.'+
+'\nقواعد الكود: النص العربي بـ direction="rtl" و text-anchor="middle" غالبًا. خط العناوين font-family="Handicrafts"، وخط النص الصغير font-family="Noto Kufi Arabic, Tahoma, sans-serif". مسموح: rect, circle, ellipse, path, polygon, line, g, text, tspan, linearGradient, radialGradient, clipPath, filter (ظل خفيف). ممنوع: script، foreignObject، صور أو خطوط من روابط خارجية، إيموجي، ونص إنجليزي إلا لو البراند إنجليزي. ارسم الخلفية كاملة أول عنصر.';}
+function setPhoto(f){photo=null;var pv=document.getElementById('mk-pv');pv.textContent='';pv.classList.remove('on');if(!f)return;
+var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);var url=c.toDataURL('image/jpeg',.86);c.toBlob(function(b){photo={url:url,blob:b};var t=document.createElement('img');t.src=url;t.alt='';var sp=document.createElement('span');sp.textContent='صورتك مرفقة، بتدخل في التصميم';var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','شيل الصورة');x.onclick=function(){setPhoto(null);};pv.append(t,sp,x);pv.classList.add('on');},'image/jpeg',.86);};im.onerror=function(){URL.revokeObjectURL(u);};im.src=u;}
+document.getElementById('mk-ph').onclick=function(){document.getElementById('mk-pf').click();};
+document.getElementById('mk-pf').onchange=function(){var f=this.files&&this.files[0];this.value='';if(f)setPhoto(f);};
+async function fontData(){if(FONTD!==null)return FONTD;FONTD='';try{var css=[].map.call(document.querySelectorAll('style'),function(x){return x.textContent;}).join('\n');var m=css.match(/font-family:"Handicrafts";src:url\("([^"]+)"\)/);if(m){if(m[1].indexOf('data:')===0)FONTD=m[1];else{var b=await (await fetch(m[1])).blob();FONTD=await new Promise(function(r){var fr=new FileReader();fr.onload=function(){r(fr.result);};fr.onerror=function(){r('');};fr.readAsDataURL(b);});}}}catch(e){FONTD='';}return FONTD;}
+function attr(el,n){while(el&&el.getAttribute){var v=el.getAttribute(n);if(v!=null&&v!=='')return v;var st=el.getAttribute('style');if(st){var m=st.match(new RegExp('(?:^|;)\\s*'+n+'\\s*:\\s*([^;]+)'));if(m)return m[1].trim();}el=el.parentNode;}return null;}
+async function buildSvg(str){var doc=new DOMParser().parseFromString(str,'image/svg+xml'),root=doc.documentElement;if(!root||root.localName!=='svg'||doc.getElementsByTagName('parsererror').length)return null;
+['script','foreignObject','iframe','object','embed','audio','video'].forEach(function(t){[].slice.call(root.getElementsByTagName(t)).forEach(function(e){e.remove();});});
+[].slice.call(root.getElementsByTagName('*')).concat([root]).forEach(function(e){[].slice.call(e.attributes).forEach(function(at){if(/^on/i.test(at.name))e.removeAttribute(at.name);else if(at.localName==='href'){var v=at.value.trim();if(v==='PHOTO'){if(photo)at.value=photo.url;else e.remove();}else if(v.charAt(0)!=='#'&&!/^data:image\/(png|jpe?g|webp|gif);/i.test(v))e.remove();}});});
+var vb=(root.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number),W=vb.length===4&&vb[2]>0?vb[2]:parseFloat(root.getAttribute('width'))||1080,H=vb.length===4&&vb[3]>0?vb[3]:parseFloat(root.getAttribute('height'))||1350;if(vb.length!==4)root.setAttribute('viewBox','0 0 '+W+' '+H);root.setAttribute('width',W);root.setAttribute('height',H);
+try{await document.fonts.load('80px Handicrafts');}catch(e){}
+var ctx=document.createElement('canvas').getContext('2d');
+[].slice.call(root.getElementsByTagName('text')).forEach(function(t){var fam=/handicrafts/i.test(attr(t,'font-family')||'')?'Handicrafts':'"Noto Kufi Arabic",Tahoma,sans-serif',fw=attr(t,'font-weight')||'400',anc=attr(t,'text-anchor')||'start',rtl=(attr(t,'direction')||'')==='rtl';
+var ts=[].slice.call(t.getElementsByTagName('tspan')).filter(function(x){return x.getAttribute('x')!=null||x.getAttribute('dy')!=null;}),lines=ts.length?ts:[t],worst=1;
+lines.forEach(function(ln){var fs=parseFloat(attr(ln,'font-size'))||16;ctx.font=fw+' '+fs+'px '+fam;var w=ctx.measureText(ln.textContent.trim()).width;if(!w)return;var x=parseFloat(ln.getAttribute('x')||t.getAttribute('x'))||0,lim;
+if(anc==='middle')lim=2*Math.min(x,W-x)-120;else if((anc==='start')===rtl)lim=x-60;else lim=W-x-60;lim=Math.max(lim,W*.3);if(w>lim)worst=Math.min(worst,lim/w);});
+if(worst<1){[t].concat([].slice.call(t.getElementsByTagName('tspan'))).forEach(function(e){var v=e.getAttribute('font-size');if(v)e.setAttribute('font-size',(parseFloat(v)*worst).toFixed(1));});if(!t.getAttribute('font-size')&&!ts.some(function(x){return x.getAttribute('font-size');})){t.setAttribute('font-size',((parseFloat(attr(t,'font-size'))||16)*worst).toFixed(1));}}});
+var fd=await fontData();if(fd){var st=doc.createElementNS('http://www.w3.org/2000/svg','style');st.textContent='@font-face{font-family:"Handicrafts";src:url('+fd+')}';root.insertBefore(st,root.firstChild);}
+return {str:new XMLSerializer().serializeToString(root),W:W,H:H};}
+function svgParts(t){var m=t.match(/<svg[\s\S]*?<\/svg>/gi)||[];return {svgs:m,note:t.replace(/<svg[\s\S]*?(<\/svg>|$)/gi,'').replace(/```[a-z]*/gi,'').trim()};}
+async function renderDesign(a,txt){var p=svgParts(txt);a.textContent=p.note||'';var n=0;
+for(var i=0;i<p.svgs.length;i++){var d=await buildSvg(p.svgs[i]);if(!d)continue;n++;var box=document.createElement('div');box.className='mk-dz';var im=new Image();im.alt='تصميم '+cur.name;im.src=URL.createObjectURL(new Blob([d.str],{type:'image/svg+xml'}));var row=document.createElement('div');var b1=document.createElement('button');b1.type='button';b1.textContent='حمّل الصورة';var b2=document.createElement('button');b2.type='button';b2.textContent='نسخة ثانية';
+(function(d,im,b1){b1.onclick=async function(){b1.disabled=true;try{var c=document.createElement('canvas');c.width=d.W;c.height=d.H;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,d.W,d.H);if(!im.complete)await new Promise(function(r){im.onload=r;});x.drawImage(im,0,0,d.W,d.H);var blob=await new Promise(function(r){c.toBlob(r,'image/png');});var fn='muhtawak-'+(DESIGN[cur.name]==='logo'?'logo':'post')+'-'+Date.now()%100000+'.png';
+if(DL===undefined){try{DL=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null;}catch(e){DL=null;}}
+if(DL){await DL.save({filename:fn,data:blob});}else{var l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=fn;document.body.appendChild(l);l.click();l.remove();}}catch(e){b1.textContent='ما تم التحميل، جرّب مرة ثانية';setTimeout(function(){b1.textContent='حمّل الصورة';},2500);}b1.disabled=false;};})(d,im,b1);
+b2.onclick=function(){if(busy)return;inp.value='سوّ نسخة ثانية بفكرة وألوان مختلفة تمامًا';document.getElementById('mk-f').requestSubmit();};
+row.append(b1,b2);box.append(im,row);a.appendChild(box);}
+a.style.maxWidth='100%';if(!n)a.textContent=(p.note?p.note+'\n\n':'')+'التصميم ما طلع صح هالمرة. اضغط أرسل مرة ثانية أو وضّح الطلب أكثر.';ms.scrollTop=ms.scrollHeight;}
+
+function NSYS(){return '\n\nطريقة شغلك: تصمم عن طريق Nano Banana Pro (نموذج توليد الصور من قوقل). ردك بالترتيب: سطر واحد عن فكرة التصميم، ثم النصوص اللي بتطلع على التصميم (العنوان، السطر الثاني، الشارة) كل وحدة بسطر، ثم البرومبت بين سطر <<<PROMPT وسطر PROMPT>>>، ثم سطر «ليش كذا:».'+
+'\nالبرومبت بالإنجليزي، فقرة وحدة مفصلة مثل برومبتات المخرجين الفنيين: نوع التصميم والمقاس (Instagram post 4:5 افتراضيًا، ستوري 9:16)، المنتج والمشهد بتفاصيل حقيقية، زاوية الكاميرا والعدسة، الإضاءة، الألوان بأكواد HEX (ألوان البراند الحقيقية لو تعرفها، ابحث عنها)، التكوين ومكان النص بالضبط، وكل نص عربي حرفيًا بين علامات تنصيص مع وصف الخط (bold modern Arabic sans-serif, right-to-left, correctly connected letters). اطلب صراحة: no extra text, no misspelled Arabic, no watermark. '+(photo?'العميل عنده صورة منتج بيرفقها مع البرومبت، فاكتب: Use the attached product photo as the hero, keep the product exactly as it is.':'لو المنتج حقيقي وما عندك صورته، وصفه بدقة.')+' لا تكتب برومبت عام؛ كل تفصيلة مربوطة بالبراند والعرض. إذا الطلب تعديل على تصميم سلّمته قبل، ابدأ البرومبت بـ EDIT: واكتب بالإنجليزي التعديل المطلوب بس، مع: keep everything else exactly the same.';}
+function renderNano(a,txt){a.textContent='';var m=txt.match(/<<<PROMPT\s*([\s\S]*?)\s*PROMPT>>>/),pre=m?txt.slice(0,m.index):txt,post=m?txt.slice(m.index+m[0].length):'';renderText(a,pre.trim());if(!m)return;
+var box=document.createElement('div');box.className='mk-np';var h=document.createElement('span');h.textContent='برومبت Nano Banana Pro';var pr=document.createElement('pre');pr.textContent=m[1];var row=document.createElement('div');var c=document.createElement('button');c.type='button';c.textContent='انسخ البرومبت';c.onclick=function(){navigator.clipboard.writeText(m[1]).then(function(){c.textContent='تم النسخ ✓';setTimeout(function(){c.textContent='انسخ البرومبت';},2000);},function(){c.textContent='حدد النص وانسخه يدويًا';});};var l=document.createElement('a');l.href='https://gemini.google.com/app';l.target='_blank';l.rel='noopener';l.textContent='افتح Gemini';row.append(c,l);box.append(h,pr,row);a.appendChild(box);if(window.MK_GEN){l.remove();window.MK_GEN(a,m[1],photo);}if(post.trim()){var q=document.createElement('div');renderText(q,post.trim());a.appendChild(q);}a.style.maxWidth='100%';}
+var LK='mk-lessons';function lessonsAll(){try{return JSON.parse(localStorage.getItem(LK)||'{}')||{};}catch(e){return {};}}
+function pkey(){try{return (JSON.parse(localStorage.getItem('mk-project')||'{}')||{}).name||'_';}catch(e){return '_';}}
+function lessons(n){var A=lessonsAll(),P=A[pkey()]||{};return P[n]||[];}
+function addLesson(n,x){x=x.replace(/[«»]/g,'').trim().slice(0,200);if(!x)return;var A=lessonsAll(),k=pkey();A[k]=A[k]||{};var L=A[k][n]=A[k][n]||[];if(L.indexOf(x)<0)L.push(x);if(L.length>15)L.shift();try{localStorage.setItem(LK,JSON.stringify(A));}catch(e){}}
+function clearLessons(n){var A=lessonsAll(),k=pkey();if(A[k])delete A[k][n];try{localStorage.setItem(LK,JSON.stringify(A));}catch(e){}}
+function lessonsTxt(a){var L=lessons(a.name);return L.length?'\nملاحظات العميل اللي تعلّمتها منه سابقًا (التزم فيها دايمًا):\n- '+L.join('\n- '):'';}
+function renderText(el,t){t.split('\n').forEach(function(line,i){if(/^\s*ليش كذا\s*:/.test(line)){var w=document.createElement('span');w.className='mk-why';w.textContent=line.trim();el.appendChild(w);}else{el.appendChild(document.createTextNode((i?'\n':'')+line));}});}
+function updLM(){var b=document.getElementById('mk-lm');if(!b||!cur)return;var L=lessons(cur.name);if(!L.length){b.style.display='none';return;}b.style.display='inline-flex';b.textContent='يتذكر '+(L.length===1?'ملاحظة وحدة منك':L.length===2?'ملاحظتين منك':L.length+' ملاحظات منك');}
+async function getS(){if(sampTried)return samp;sampTried=true;try{samp=(window.claude&&window.claude.use)?await window.claude.use('sample'):null;}catch(e){samp=null;}return samp;}
+document.getElementById('mk-f').addEventListener('submit',async function(e){e.preventDefault();var t=inp.value.trim();if(!t||busy||!cur)return;inp.value='';bub(t,'u');hist.push({role:'user',content:t});
+var a=bub('…','a');busy=true;go.disabled=true;
+var s=await getS();
+if(!s){a.textContent='التجربة الحية تشتغل حاليًا في نسخة المعاينة الخاصة. على هذا الرابط العام بتنفتح أول ما يركب نظام الحجز.';busy=false;go.disabled=false;return;}
+var input=hist.map(function(m,i){return {role:m.role,content:i===0?sys(cur)+'\n\n---\nطلب العميل:\n'+m.content:m.content};});
+ctl=new AbortController();
+try{if(WS===null){try{var L=await s.limits();WS=!!(L&&L.webSearch);IMG=!!(L&&L.images);}catch(_){WS=false;IMG=false;}}var dz=DESIGN[cur.name]==='logo'||DESIGN[cur.name]==='post',nz=DESIGN[cur.name]==='nano';var o={modelTier:'complex',cache:false,signal:ctl.signal,onText:function(x){x={text:x.text.replace(/^\s*تعل+ّ?مت\s*:.*$/gm,'').replace(/<<<PROMPT[\s\S]*$/,'\n\n'+cur.name+' تكتب البرومبت…')};if(dz){var k=x.text.search(/<svg|```/i);a.textContent=(k<0?x.text:x.text.slice(0,k)).trim()+(k<0?'':'\n\n'+cur.name+' ترسم التصميم الحين…');}else a.textContent=x.text;ms.scrollTop=ms.scrollHeight;}};if(dz&&photo&&IMG)o.images=[photo.blob];if(WS)o.webSearch=true;if(!WS&&!WSN){WSN=true;var nb=bub('ملاحظة: البحث في الويب مو متاح في هذا الحساب، فالموظف يكتب من معلوماته بس.','a');nb.style.fontSize='13px';nb.style.color='#7A3D57';ms.insertBefore(nb,a);}var r=await s(input,o);var LR=[],out=r.text.replace(/^\s*تعل+ّ?مت\s*:\s*(.+)$/gm,function(_,x){LR.push(x);return '';}).trim();if(dz)await renderDesign(a,out);else if(nz)renderNano(a,out);else{a.textContent='';renderText(a,out);}LR.forEach(function(x){addLesson(cur.name,x);var t=document.createElement('span');t.className='mk-lr';t.textContent='✓ تعلّمت: '+x.replace(/[«»]/g,'').trim();a.appendChild(t);});if(LR.length)updLM();hist.push({role:'assistant',content:r.text});if(r.sources&&r.sources.length){var sd=document.createElement('div');sd.style.cssText='margin-top:10px;padding-top:8px;border-top:1px solid #FFE0EC;font-size:13px;display:flex;flex-direction:column;gap:4px';var sh=document.createElement('span');sh.textContent='المصادر:';sh.style.color='#7A3D57';sd.appendChild(sh);r.sources.slice(0,5).forEach(function(x){if(!/^https?:\/\//.test(x.url||''))return;var l=document.createElement('a');l.href=x.url;l.target='_blank';l.rel='noopener';l.textContent=x.title||x.url;l.style.color='#99003A';sd.appendChild(l);});a.appendChild(sd);}}
+catch(err){hist.pop();a.textContent=err&&err.code==='not_configured'?'التجربة الحية مع '+cur.name+' تفتح قريب على الموقع. شوف كيف يشتغل الفريق في قسم «الفرق إن موظفك هنا ما ينام».':err&&err.code==='rate_limited'?'الفريق مضغوط شوي، جرّب بعد دقيقة.':(err&&err.code==='not_granted'?'التجربة تحتاج موافقتك على السماح للصفحة تسأل Claude.':'صار خطأ، جرّب مرة ثانية.');}
+busy=false;go.disabled=false;ctl=null;});
+document.addEventListener('click',function(e){var b=e.target.closest('#agents-mount article button');if(!b)return;var n=b.closest('article').querySelector('h3').textContent.trim();var a=ALL.filter(function(x){return x.name===n;})[0];if(a)open(a);});
+})();
+</script>
+<div id="ob-ov"><div id="ob" role="dialog" aria-modal="true" aria-labelledby="ob-t"><button id="ob-x" type="button" aria-label="إغلاق">×</button><div id="ob-body"></div></div></div>
+<script>
+(function(){
+var TYPES=[['cafe','☕','مطعم أو كافيه'],['store','🛍️','متجر إلكتروني'],['realestate','🏠','عقار'],['creator','🎬','صانع محتوى'],['sport','⚽','نادي أو رياضة'],['events','🎉','فعاليات وترفيه'],['corp','🏢','شركة أو جهة حكومية'],['media','📰','إعلام وأخبار'],['edu','📚','تعليم وأطفال'],['other','✨','شي ثاني']];
+var TEAM={
+cafe:[['أريج','تكتب عروضك ومنيوك وكابشنات تفتح النفس'],['نورة','تصمم بوستات العروض والمنيو'],['زياد','يقطّع ريلز وتيك توك من تصويرك'],['راكان','يركّب مطعمك على الترند'],['وليد','يرد على تعليقات وشكاوى العملاء']],
+store:[['لمى','كابشنات وإعلانات تبيع'],['نورة','تصاميم المنتجات والعروض'],['جود','حملات مؤثرين بتصريح موثوق'],['سعد','يقرأ أرقامك ويقول وش يشتغل'],['وليد','ردود العملاء']],
+realestate:[['ياسر','وصف العقار ونمط الحياة، مع رقم الترخيص'],['نورة','تصاميم المشاريع'],['فيصل','فيديوهات جولات بالذكاء الاصطناعي'],['دانة','خطة نشر شهرية']],
+creator:[['فهد','أفكار وسكربتات يوتيوب وعناوين'],['زياد','مقاطع قصيرة من فيديوهاتك'],['راكان','الترندات قبل الكل'],['غادة','ستوري بورد لفيديوهاتك']],
+sport:[['تركي','محتوى المباريات والتحديات مع اللاعبين'],['زياد','ريلز اللقطات'],['راكان','ترندات الجماهير'],['نورة','تصاميم النتائج والمباريات']],
+events:[['لين','محتوى الفعاليات وجداولها'],['ريم','محتوى ترفيهي ومقابلات'],['جود','مؤثرين لتغطية الفعالية'],['زياد','ريلز التغطية']],
+corp:[['خالد','بيانات صحفية ولينكدإن'],['إبراهيم','الكلمات والخطابات الرسمية'],['دانة','خطة محتوى المواسم'],['سعد','تقارير الأداء']],
+media:[['سارة','أخبار عاجلة ولايت نيوز'],['بدر','تحقيقات'],['عبدالله','وثائقيات وقصص'],['هند','ترجمة وتعريب']],
+edu:[['حمد','محتوى تعليمي مبسط'],['شهد','قصص ومحتوى أطفال'],['دانة','خطة نشر']],
+other:[['رنا','هوية صوت البراند ورسائله'],['دانة','خطة محتوى'],['لمى','كابشنات وإعلانات'],['نورة','تصاميم']]
+};
+var TONES=['ودي وقريب','خفيف دم','رسمي','فخم','شبابي'];
+var ov=document.getElementById('ob-ov'),body=document.getElementById('ob-body'),P={};
+try{P=JSON.parse(localStorage.getItem('mk-project')||'{}')||{};}catch(e){P={};}
+window.MK_PROJECT=function(){if(!P||!P.name)return '';return 'ملف العميل (اشتغل عليه دايمًا): المشروع: '+P.name+'. النوع: '+P.typeLabel+'. المدينة: '+(P.city||'غير محددة')+'. وش يقدم: '+(P.what||'-')+'. الجمهور: '+(P.audience||'-')+'. النبرة: '+(P.tone||'-')+'. الحسابات: '+(P.handles||'-')+'. ممنوعات: '+(P.avoid||'-')+'.';};
+function save(){try{localStorage.setItem('mk-project',JSON.stringify(P));}catch(e){}}
+function el(t,a,c){var e=document.createElement(t);if(a)for(var k in a){if(a[k]==null)continue;if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}(c||[]).forEach(function(x){e.appendChild(x);});return e;}
+function open(){ov.classList.add('on');step1();}
+function close(){ov.classList.remove('on');}
+document.getElementById('ob-x').onclick=close;
+ov.addEventListener('click',function(e){if(e.target===ov)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close();});
+function step1(){body.textContent='';body.appendChild(el('h2',{id:'ob-t',text:'وش مشروعك؟'}));body.appendChild(el('p',{'class':'ob-sub',text:'اختر الأقرب، ونجهّز لك الفريق المناسب.'}));
+var g=el('div',{'class':'ob-types'});TYPES.forEach(function(t){var b=el('button',{type:'button'},[el('span',{'aria-hidden':'true',text:t[1]}),document.createTextNode(t[2])]);b.onclick=function(){P.type=t[0];P.typeLabel=t[2];step2();};g.appendChild(b);});body.appendChild(g);
+setTimeout(function(){var f=g.querySelector('button');if(f)f.focus();},30);}
+function field(lbl,key,ph,area){var i=el(area?'textarea':'input',{placeholder:ph,rows:area?'3':null});if(!area)i.type='text';i.value=P[key]||'';i.oninput=function(){P[key]=i.value;};return el('label',{},[document.createTextNode(lbl),i]);}
+function step2(){body.textContent='';body.appendChild(el('h2',{id:'ob-t',text:'عطنا تفاصيل '+P.typeLabel}));body.appendChild(el('p',{'class':'ob-sub',text:'هذي المعلومات يحفظها كل موظف ويشتغل عليها. تقدر تعدّلها بعدين.'}));
+var f=el('div',{'class':'ob-f'});
+f.appendChild(field('اسم المشروع','name','مثال: مقهى سنا'));
+f.appendChild(field('المدينة','city','مثال: الخبر'));
+f.appendChild(field('وش تقدم؟','what','المنيو، المنتجات، الخدمات، الأسعار، أوقات الدوام…',true));
+f.appendChild(field('مين جمهورك؟','audience','مثال: طلاب وموظفين، ٢٠-٣٥ سنة'));
+var tw=el('div',{'class':'ob-tones',role:'group','aria-label':'النبرة'});TONES.forEach(function(t){var b=el('button',{type:'button','aria-pressed':String(P.tone===t),text:t});b.onclick=function(){P.tone=t;[].forEach.call(tw.children,function(x){x.setAttribute('aria-pressed',String(x===b));});};tw.appendChild(b);});
+f.appendChild(el('label',{},[document.createTextNode('نبرة الكلام'),tw]));
+f.appendChild(field('حساباتك (اختياري)','handles','@...'));
+f.appendChild(field('شي ما تبيه أبدًا (اختياري)','avoid','كلمات، مواضيع، منافسين…'));
+body.appendChild(f);
+var back=el('button',{type:'button','class':'ob-sec',text:'رجوع'}),go=el('button',{type:'button','class':'ob-pri',text:'شوف فريقك'});back.onclick=step1;
+go.onclick=function(){if(!P.name||!P.name.trim()){var i=f.querySelector('input');i.focus();i.style.borderColor='#C2004E';return;}save();if(window.MK_DRAW)window.MK_DRAW('mine');step3();};
+body.appendChild(el('div',{'class':'ob-nav'},[back,go]));setTimeout(function(){var i=f.querySelector('input');if(i)i.focus();},30);}
+function step3(){body.textContent='';body.appendChild(el('h2',{id:'ob-t',text:'فريق '+P.name}));body.appendChild(el('p',{'class':'ob-sub',text:'هذولا أنسب ناس لمشروعك، وكلهم يعرفون تفاصيله. جرّب أي واحد مجانًا.'}));
+var g=el('div',{'class':'ob-team'});(TEAM[P.type]||TEAM.other).forEach(function(m){var a=(window.ALL_AGENTS||[]).filter(function(x){return x.name===m[0];})[0];var b=el('button',{type:'button',text:'جرّب '+m[0]});b.onclick=function(){close();if(a&&window.MK_OPEN)window.MK_OPEN(a);};g.appendChild(el('div',{'class':'ob-card'},[el('b',{text:m[0]}),el('small',{text:(a?a.role+' · ':'')+m[1]}),b]));});body.appendChild(g);
+var edit=el('button',{type:'button','class':'ob-sec',text:'عدّل التفاصيل'}),all=el('button',{type:'button','class':'ob-pri',text:'شوف كل الفريق'});edit.onclick=step2;all.onclick=function(){close();if(window.MK_DRAW)window.MK_DRAW('mine');var t=document.getElementById('team');if(t)t.scrollIntoView({behavior:'smooth'});};
+body.appendChild(el('div',{'class':'ob-nav'},[edit,all]));}
+window.MK_ONBOARD=open;window.MK_MINE=function(){return (P&&P.name&&P.type)?(TEAM[P.type]||TEAM.other).map(function(m){return m[0];}):[];};if(window.MK_DRAW&&P&&P.name)window.MK_DRAW('mine');
+document.addEventListener('click',function(e){var b=e.target.closest('a,button');if(!b||b.closest('#agents-mount')||b.closest('#mk-dr')||b.closest('#ob-ov'))return;var t=(b.textContent||'').trim();if(t==='جرّب مجانًا'||t==='ابدأ مع مشروعك'){e.preventDefault();open();}});
+})();
+</script>
+</body>
+</html>
