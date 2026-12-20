@@ -11,7 +11,7 @@ $raw=file_get_contents('php://input');
 if(WA_APP_SECRET!==''){$sig=$_SERVER['HTTP_X_HUB_SIGNATURE_256']??'';if(!hash_equals('sha256='.hash_hmac('sha256',$raw,WA_APP_SECRET),$sig)){http_response_code(401);exit;}}
 // رد سريع لـ Meta، وبعدين نشتغل
 http_response_code(200);echo 'ok';
-if(function_exists('fastcgi_finish_request'))fastcgi_finish_request();
+if(function_exists('fastcgi_finish_request'))fastcgi_finish_request();elseif(function_exists('litespeed_finish_request'))litespeed_finish_request();
 if(WA_TOKEN===''||WA_PHONE_ID===''||ANTHROPIC_API_KEY==='')exit;
 @set_time_limit(300);
 $j=json_decode($raw,true)?:[];

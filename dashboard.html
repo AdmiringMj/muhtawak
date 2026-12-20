@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحتي — محتواك</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Handicrafts";src:url("/font.woff2") format("woff2");font-display:swap}
+:root{--pink:#C2004E;--deep:#99003A;--blush:#FFF0F5;--rose:#FFE0EC;--ink:#1F1414;--mute:#7A3D57;--sun:#FFD24A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 'Handicrafts','Noto Kufi Arabic',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:640px){.w{padding:0 16px}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:28px}
+.top nav{display:flex;gap:10px;flex-wrap:wrap}
+.top nav a,.top nav button{border:1.5px solid var(--rose);background:#fff;color:var(--deep);border-radius:999px;padding:9px 18px;font-size:16px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+</style>
+<div class="w top">
+ <a class="logo" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="7" rx="3.5" fill="#C2004E"/><rect x="12" y="17" width="24" height="7" rx="3.5" fill="#FFD24A"/><rect x="20" y="27" width="16" height="7" rx="3.5" fill="#1F1414"/></svg>محتواك</a>
+ <nav><a href="/">الموقع</a><button id="out" type="button">خروج</button></nav>
+</div>
+
+<style>
+.hero{background:var(--pink);color:#fff;border-radius:36px;padding:48px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{margin:0;font-size:52px;line-height:1.15;font-weight:400}
+.hero p{margin:12px 0 22px;font-size:19px;opacity:.92}
+.hero .go{background:var(--sun);color:var(--ink);border:none;border-radius:999px;padding:14px 26px;font-size:18px;min-height:52px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:rgba(255,255,255,.14);border-radius:24px;padding:20px 16px}
+.stat b{display:block;font-size:52px;line-height:1;font-weight:400}
+.stat span{font-size:15px;opacity:.9}
+.warn{margin-top:18px;background:var(--sun);color:var(--ink);border-radius:20px;padding:14px 18px;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.warn.on{display:flex}
+.warn button{background:var(--ink);color:#fff;border:none;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr);padding:32px 22px}.hero h1{font-size:36px}.stat b{font-size:38px}}
+</style>
+<div class="w">
+ <section class="hero" aria-labelledby="hi">
+  <div>
+   <h1 id="hi">هلا</h1>
+   <p id="sub">فريقك جاهز ٢٤ ساعة. اطلب، ناقش، واعتمد.</p>
+   <a class="go" id="go" href="/">اطلب شغل جديد</a>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="s1">٠</b><span>طلب هالشهر</span></div>
+   <div class="stat"><b id="s2">٠</b><span>موظف اشتغل معك</span></div>
+   <div class="stat"><b id="s3">٠</b><span>ملاحظة تعلّمها الفريق</span></div>
+  </div>
+ </section>
+ <div class="warn" id="warn"><span>كمّل ملف براندك عشان كل موظف يفهم مشروعك من أول رسالة.</span><button type="button" id="towarn">كمّل الملف</button></div>
+</div>
+
+<style>
+.sec{padding-top:64px}
+.sec h2{margin:0 0 6px;font-size:36px;font-weight:400}
+.sec>.w>p.lead{margin:0 0 24px;color:var(--mute);font-size:18px}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.mem{background:var(--blush);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.mem i{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.mem b{font-weight:400;font-size:24px}
+.mem small{color:var(--mute);font-size:15px;line-height:1.5}
+.mem a{margin-top:auto;align-self:flex-start;background:var(--pink);color:#fff;text-decoration:none;border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section class="sec" aria-labelledby="t-team"><div class="w">
+ <h2 id="t-team">فريقك</h2>
+ <p class="lead" id="team-lead">أنسب ناس لمشروعك، وكلهم يعرفون ملفك.</p>
+ <div class="team" id="team"></div>
+</div></section>
+
+<style>
+.prof{background:var(--blush);border-radius:32px;padding:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.prof label{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.prof .full{grid-column:1/-1}
+.prof input,.prof select,.prof textarea{border:1.5px solid var(--rose);background:#fff;border-radius:14px;padding:12px 14px;font-size:16px;min-height:48px;outline-color:var(--pink)}
+.prof textarea{min-height:90px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--rose);background:#fff;color:var(--deep);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.save{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.save button{background:var(--pink);color:#fff;border:none;border-radius:999px;min-height:52px;padding:0 28px;font-size:18px;cursor:pointer}
+.save span{color:var(--mute)}
+@media (max-width:640px){.prof{grid-template-columns:minmax(0,1fr);padding:22px}}
+</style>
+<section class="sec" id="profile" aria-labelledby="t-prof"><div class="w">
+ <h2 id="t-prof">ملف البراند</h2>
+ <p class="lead">كل موظف يقرأ هذا الملف قبل ما يكتب حرف. كل ما كان أدق، كان الشغل أقرب لك.</p>
+ <form class="prof" id="pf" novalidate>
+  <label>اسم البراند أو الشركة<input id="p-name" name="name" required></label>
+  <label>النشاط<select id="p-type" name="type"></select></label>
+  <label>المدينة<input id="p-city" name="city" placeholder="مثال: الخبر"></label>
+  <label>الموقع الإلكتروني<input id="p-website" name="website" placeholder="muhtwak.cc" dir="ltr"></label>
+  <label class="full">وش تقدم؟<textarea id="p-what" name="what" placeholder="المنتجات، المنيو، الخدمات، الأسعار، العروض الثابتة"></textarea></label>
+  <label class="full">مين جمهورك؟<input id="p-audience" name="audience" placeholder="مثال: شباب وعوائل في الشرقية"></label>
+  <div class="full"><span>النبرة</span><div class="chips" id="p-tone" role="group" aria-label="النبرة"></div></div>
+  <label>حساباتك<input id="p-handles" name="handles" placeholder="@brand على إنستقرام وتيك توك" dir="ltr"></label>
+  <label>ألوان البراند<input id="p-colors" name="colors" placeholder="#E30613 ، أصفر" dir="ltr"></label>
+  <label class="full">ممنوعات<input id="p-avoid" name="avoid" placeholder="كلمات أو مواضيع ما تبيها في محتواك"></label>
+  <div class="full save"><button type="submit" id="p-save">احفظ الملف</button><span id="p-msg" role="status"></span></div>
+ </form>
+</div></section>
+
+<style>
+.work{display:flex;flex-direction:column;gap:14px}
+.job{border:1.5px solid var(--rose);border-radius:24px;padding:20px 22px}
+.job header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.job header b{font-weight:400;font-size:20px}
+.job header time{color:var(--mute);font-size:14px}
+.job .rq{color:var(--mute);font-size:15px;margin:0 0 8px}
+.job .rp{white-space:pre-wrap;margin:0;max-height:7.5em;overflow:hidden;position:relative}
+.job.open .rp{max-height:none}
+.job .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.job .act button{border:none;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--rose);color:var(--deep)}
+.job .act button:first-child{background:var(--pink);color:#fff}
+.empty{background:var(--blush);border-radius:24px;padding:28px;color:var(--mute);text-align:center}
+.empty a{color:var(--pink)}
+</style>
+<section class="sec" aria-labelledby="t-work"><div class="w">
+ <h2 id="t-work">آخر الشغل</h2>
+ <p class="lead">كل اللي سلّمه لك الفريق، محفوظ هنا.</p>
+ <div class="work" id="work"></div>
+</div></section>
+
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.lcard{background:var(--blush);border-radius:24px;padding:22px}
+.lcard h3{margin:0 0 10px;font-size:22px;font-weight:400}
+.lcard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lcard li{background:#fff;border-radius:14px;padding:8px 8px 8px 12px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.lcard li button{border:none;background:var(--rose);color:var(--deep);border-radius:999px;width:36px;height:36px;flex-shrink:0;cursor:pointer;font-size:18px}
+</style>
+<section class="sec" aria-labelledby="t-les"><div class="w">
+ <h2 id="t-les">اللي تعلّمه الفريق منك</h2>
+ <p class="lead">ملاحظاتك تنحفظ ويطبقها كل موظف في الشغل الجاي. شيل أي وحدة ما عادت تنطبق.</p>
+ <div class="lgrid" id="les"></div>
+</div></section>
+
+<style>
+.wa{margin-top:64px;background:var(--ink);color:#fff;border-radius:32px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.wa h2{margin:0 0 6px;font-size:32px;font-weight:400}
+.wa p{margin:0;opacity:.8}
+.wa span{background:var(--sun);color:var(--ink);border-radius:999px;padding:10px 20px}
+.danger{margin:56px 0 72px;color:var(--mute);font-size:15px}
+.danger summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.danger form{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.danger input{border:1.5px solid var(--rose);border-radius:14px;padding:10px 14px;min-height:44px;font-size:16px}
+.danger button{background:#B00020;color:#fff;border:none;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
+</style>
+<div class="w">
+ <section class="wa" aria-labelledby="t-wa"><div><h2 id="t-wa">قروب واتساب لفريقك</h2><p>تطلب من القروب، يرد عليك الموظف باسمه، وتعتمد بكلمة.</p></div><span>قريبًا</span></section>
+ <details class="danger"><summary>حذف الحساب</summary><p>يحذف حسابك وملفك وكل الشغل والملاحظات نهائيًا، وما يرجع.</p><form id="del"><input type="password" name="password" placeholder="كلمة المرور للتأكيد" autocomplete="current-password" aria-label="كلمة المرور"><button type="submit">احذف حسابي نهائيًا</button><span id="del-msg" role="status"></span></form></details>
+</div>
+
+<script>
+{
+const AGENTS=[{"name": "فهد", "role": "كاتب محتوى يوتيوب", "cat": "w", "icon": "M6 6h12a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z M10 9.5v5l4.5-2.5z", "bg": "#C2004E", "fg": "#FFFFFF"}, {"name": "ريم", "role": "كاتبة محتوى ترفيهي", "cat": "w", "icon": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M8 14c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2 M9 9.5h.01 M15 9.5h.01", "bg": "#FFD24A", "fg": "#1F1414"}, {"name": "سارة", "role": "محررة أخبار", "cat": "w", "icon": "M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M7 9h7 M7 12h7 M7 15h4", "bg": "#1F1414", "fg": "#FFFFFF"}, {"name": "بدر", "role": "صحفي استقصائي", "cat": "w", "icon": "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L20 20", "bg": "#FFE0EC", "fg": "#99003A"}, {"name": "عبدالله", "role": "كاتب وثائقيات", "cat": "w", "icon": "M4 5h16v14H4z M8 5v14 M16 5v14 M4 9.5h4 M4 14.5h4 M16 9.5h4 M16 14.5h4", "bg": "#C2004E", "fg": "#FFFFFF"}, {"name": "خالد", "role": "كاتب محتوى مؤسسي", "cat": "w", "icon": "M5 21V4h10v17 M15 9h4v12 M3 21h18 M8 8h4 M8 12h4 M8 16h4", "bg": "#FFD24A", "fg": "#1F1414"}, {"name": "تركي", "role": "كاتب محتوى رياضي", "cat": "w", "icon": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z M12 3v4.5 M15.5 10l5-1.5 M14.2 14l3 4 M9.8 14l-3 4 M8.5 10l-5-1.5", "bg": "#1F1414", "fg": "#FFFFFF"}, {"name": "لمى", "role": "كاتبة إعلانات", "cat": "w", "icon": "M4 10v4h3l8 4V6l-8 4z M18 9.5a3.5 3.5 0 0 1 0 5 M7 14l1 5h2.5l-1-4.2", "bg": "#FFE0EC", "fg": "#99003A"}, {"name": "هيفاء", "role": "كاتبة سيناريو", "cat": "w", "icon": "M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h5", "bg": "#C2004E", "fg": "#FFFFFF"}, {"name": "ناصر", "role": "معدّ بودكاست", "cat": "w", "icon": "M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M6 11a6 6 0 0 0 12 0 M12 17v4 M9 21h6", "bg": "#FFD24A", "fg": "#1F1414"}, {"name": "عمر", "role": "كاتب مقالات ومحتوى SEO", "cat": "w", "icon": "M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5", "bg": "#1F1414", "fg": "#FFFFFF"}, {"name": "إبراهيم", "role": "كاتب خطابات وكلمات رسمية", "cat": "w", "icon": "M7 7h4v4c0 3-1.5 5-4 6 M14 7h4v4c0 3-1.5 5-4 6", "bg": "#FFE0EC", "fg": "#99003A"}, {"name": "منيرة", "role": "كاتبة محتوى المواسم", "cat": "w", "icon": "M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z", "bg": "#C2004E", "fg": "#FFFFFF"}, {"name": "مشعل", "role": "كاتب شيلات وقصائد", "cat": "w", "icon": "M20 4c-7 0-12 5-13 13l-3 3 M7 17h7c3-3 5-7 6-13 M11 13h5", "bg": "#FFD24A", "fg": "#1F1414"}, {"name": "شهد", "role": "كاتبة محتوى أطفال", "cat": "w", "icon": "M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z", "bg": "#1F1414", "fg": "#FFFFFF"}, {"name": "حمد", "role": "كاتب محتوى تعليمي", "cat": "w", "icon": "M2 9l10-5 10 5-10 5z M6 11v5c3.5 2.5 8.5 2.5 12 0v-5 M22 9v6", "bg": "#FFE0EC", "fg": "#99003A"}, {"name": "أريج", "role": "كاتبة محتوى مطاعم وكافيهات", "cat": "w", "icon": "M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M17 10h2a2.5 2.5 0 0 1 0 5h-2 M8 3v3 M12 3v3", "bg": "#C2004E", "fg": "#FFFFFF"}, {"name": "لين", "role": "كاتبة محتوى سياحة وفعاليات", "cat": "w", "icon": "M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z M12 6.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z", "bg": "#FFD24A", "fg": "#1F1414"}, {"name": "ياسر", "role": "كاتب محتوى عقاري", "cat": "w", "icon": "M3 11l9-7 9 7 M5 9.5V20h14V9.5 M10 20v-6h4v6", "bg": "#1F1414", "fg": "#FFFFFF"}, {"name": "وليد", "role": "كاتب ردود العملاء وبيانات الأزمات", "cat": "w", "icon": "M4 5h16v11H9l-5 4z M8 9h8 M8 12h5", "bg": "#FFE0EC", "fg": "#99003A"}, {"name": "هند", "role": "مترجمة ومعرّبة", "cat": "l", "icon": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M3 12h18 M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9 M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9", "bg": "#C2004E", "fg": "#FFFFFF"}, {"name": "مشاعل", "role": "مدققة لغوية", "cat": "l", "icon": "M4 12.5l5 5L20 6.5", "bg": "#FFD24A", "fg": "#1F1414"}, {"name": "راكان", "role": "محلل ترندات تيك توك", "cat": "s", "icon": "M3 17l6-6 4 4 8-8 M15 7h6v6", "bg": "#1F1414", "fg": "#FFFFFF"}, {"name": "دانة", "role": "مخططة محتوى", "cat": "s", "icon": "M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5", "bg": "#FFE0EC", "fg": "#99003A"}, {"name": "رنا", "role": "استراتيجية براند", "cat": "s", "icon": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9z M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2z", "bg": "#C2004E", "fg": "#FFFFFF"}, {"name": "جود", "role": "مديرة حملات مؤثرين", "cat": "s", "icon": "M9 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6 M16 4.5a3.5 3.5 0 0 1 0 6.5 M18 14.5c2 .8 3.5 2.8 3.5 5.5", "bg": "#FFD24A", "fg": "#1F1414"}, {"name": "سعد", "role": "محلل أداء ومنافسين", "cat": "s", "icon": "M4 20h16 M7 16v-5 M12 16V7 M17 16v-8", "bg": "#1F1414", "fg": "#FFFFFF"}, {"name": "نورة", "role": "مصممة جرافيك", "cat": "d", "icon": "M3 21l4-1 11-11-3-3L4 17z M13.5 7.5l3 3", "bg": "#FFE0EC", "fg": "#99003A"}, {"name": "طلال", "role": "مصمم هويات وشعارات", "cat": "d", "icon": "M4 4h7v7H4z M17.5 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z M7.5 14L11 20H4z M14 14h7v7h-7z", "bg": "#C2004E", "fg": "#FFFFFF"}, {"name": "ماجد", "role": "مصمم موشن جرافيك", "cat": "d", "icon": "M13 3L5 13.5h6L10 21l8-10.5h-6z", "bg": "#FFD24A", "fg": "#1F1414"}, {"name": "زياد", "role": "مونتير ريلز وتيك توك", "cat": "d", "icon": "M6 4a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z M6 15a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z M8.2 8L20 18 M8.2 16L20 6", "bg": "#1F1414", "fg": "#FFFFFF"}, {"name": "فيصل", "role": "مخرج فيديو AI", "cat": "d", "icon": "M3 7h12v10H3z M15 10.5l6-3.5v10l-6-3.5", "bg": "#FFE0EC", "fg": "#99003A"}, {"name": "غادة", "role": "رسامة ستوريبورد", "cat": "d", "icon": "M3 5h8v6H3z M13 5h8v6h-8z M3 13h8v6H3z M13 13h8v6h-8z", "bg": "#C2004E", "fg": "#FFFFFF"}, {"name": "هتون", "role": "مصورة منتجات", "cat": "d", "icon": "M4 8h3l2-3h6l2 3h3v12H4z M12 10.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z", "bg": "#FFD24A", "fg": "#1F1414"}, {"name": "سلطان", "role": "معلّق صوتي", "cat": "v", "icon": "M4 10v4 M8 7v10 M12 4v16 M16 7v10 M20 10v4", "bg": "#1F1414", "fg": "#FFFFFF"}, {"name": "معاذ", "role": "مؤلف موسيقى ومؤثرات صوتية", "cat": "v", "icon": "M9 18V6l11-2v12 M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0z M20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0z", "bg": "#FFE0EC", "fg": "#99003A"}];
+const TEAM={
+cafe:[['أريج','تكتب عروضك ومنيوك وكابشنات تفتح النفس'],['نورة','تصمم بوستات العروض والمنيو'],['زياد','يقطّع ريلز وتيك توك من تصويرك'],['راكان','يركّب مطعمك على الترند'],['وليد','يرد على تعليقات وشكاوى العملاء']],
+store:[['لمى','كابشنات وإعلانات تبيع'],['نورة','تصاميم المنتجات والعروض'],['جود','حملات مؤثرين بتصريح موثوق'],['سعد','يقرأ أرقامك ويقول وش يشتغل'],['وليد','ردود العملاء']],
+realestate:[['ياسر','وصف العقار ونمط الحياة، مع رقم الترخيص'],['نورة','تصاميم المشاريع'],['فيصل','فيديوهات جولات بالذكاء الاصطناعي'],['دانة','خطة نشر شهرية']],
+creator:[['فهد','أفكار وسكربتات يوتيوب وعناوين'],['زياد','مقاطع قصيرة من فيديوهاتك'],['راكان','الترندات قبل الكل'],['غادة','ستوري بورد لفيديوهاتك']],
+sport:[['تركي','محتوى المباريات والتحديات مع اللاعبين'],['زياد','ريلز اللقطات'],['راكان','ترندات الجماهير'],['نورة','تصاميم النتائج والمباريات']],
+events:[['لين','محتوى الفعاليات وجداولها'],['ريم','محتوى ترفيهي ومقابلات'],['جود','مؤثرين لتغطية الفعالية'],['زياد','ريلز التغطية']],
+corp:[['خالد','بيانات صحفية ولينكدإن'],['إبراهيم','الكلمات والخطابات الرسمية'],['دانة','خطة محتوى المواسم'],['سعد','تقارير الأداء']],
+media:[['سارة','أخبار عاجلة ولايت نيوز'],['بدر','تحقيقات'],['عبدالله','وثائقيات وقصص'],['هند','ترجمة وتعريب']],
+edu:[['حمد','محتوى تعليمي مبسط'],['شهد','قصص ومحتوى أطفال'],['دانة','خطة نشر']],
+other:[['رنا','هوية صوت البراند ورسائله'],['دانة','خطة محتوى'],['لمى','كابشنات وإعلانات'],['نورة','تصاميم']]
+};
+const TYPES=[['cafe','☕','مطعم أو كافيه'],['store','🛍️','متجر إلكتروني'],['realestate','🏠','عقار'],['creator','🎬','صانع محتوى'],['sport','⚽','نادي أو رياضة'],['events','🎉','فعاليات وترفيه'],['corp','🏢','شركة أو جهة حكومية'],['media','📰','إعلام وأخبار'],['edu','📚','تعليم وأطفال'],['other','✨','شي ثاني']];
+const TONES=['ودي وقريب','خفيف دم','رسمي','فخم','شبابي'];
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let ME=null;
+function el(t,a,c){const e=document.createElement(t);if(a)for(const k in a){if(a[k]==null)continue;if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}(c||[]).forEach(x=>e.appendChild(typeof x==='string'?document.createTextNode(x):x));return e;}
+async function post(d){const r=await fetch('/api/account.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let j={};try{j=await r.json();}catch(e){}return {ok:r.ok,j};}
+function icon(a){const i=el('i',{'aria-hidden':'true'});i.style.background=a.bg;i.style.color=a.fg;const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','26');s.setAttribute('height','26');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',a.icon);s.appendChild(p);i.appendChild(s);return i;}
+const chat=n=>'/#chat-'+encodeURIComponent(n);
+
+function drawTeam(p){const t=$('team');t.textContent='';const list=(TEAM[p.type]||TEAM.other);
+ $('team-lead').textContent=p.type?'أنسب ناس لـ'+(p.name||'مشروعك')+'، وكلهم يعرفون ملفك.':'اختر نشاطك في ملف البراند، ونرتّب لك الفريق المناسب.';
+ list.forEach(([n,why])=>{const a=AGENTS.find(x=>x.name===n);if(!a)return;t.appendChild(el('article',{'class':'mem'},[icon(a),el('b',{text:a.name}),el('small',{text:a.role+' · '+why}),el('a',{href:chat(a.name),text:'كلّم '+a.name})]));});
+ $('go').href=chat(list[0][0]);}
+
+let tone='';
+function drawProfile(p){
+ const sel=$('p-type');sel.textContent='';sel.appendChild(el('option',{value:'',text:'اختر النشاط'}));TYPES.forEach(([id,,lab])=>{const o=el('option',{value:id,text:lab});if(p.type===id)o.selected=true;sel.appendChild(o);});
+ ['name','city','website','what','audience','handles','colors','avoid'].forEach(k=>{$('p-'+k).value=p[k]||'';});
+ tone=p.tone||'';const c=$('p-tone');c.textContent='';TONES.forEach(t=>{const b=el('button',{type:'button','aria-pressed':String(t===tone),text:t});b.onclick=()=>{tone=tone===t?'':t;[...c.children].forEach(x=>x.setAttribute('aria-pressed',String(x.textContent===tone)));};c.appendChild(b);});
+ $('warn').classList.toggle('on',!(p.type&&p.what));}
+
+$('pf').addEventListener('submit',async e=>{e.preventDefault();const p={};['name','city','website','what','audience','handles','colors','avoid'].forEach(k=>{const v=$('p-'+k).value.trim();if(v)p[k]=v;});
+ const ty=$('p-type').value;if(ty){p.type=ty;p.typeLabel=TYPES.find(x=>x[0]===ty)[2];}if(tone)p.tone=tone;
+ const m=$('p-msg');if(!p.name){m.textContent='اكتب اسم البراند.';$('p-name').focus();return;}
+ $('p-save').disabled=true;m.textContent='يحفظ…';const r=await post({a:'profile',profile:p});$('p-save').disabled=false;
+ if(r.ok){m.textContent='انحفظ ✓ كل الفريق صار يعرف التحديث.';ME.profile=r.j.profile;try{localStorage.setItem('mk-project',JSON.stringify(r.j.profile));}catch(x){}drawTeam(r.j.profile);drawHead();drawProfile(r.j.profile);}
+ else m.textContent=r.j.error==='signed_out'?'انتهت الجلسة، ادخل من جديد.':'ما انحفظ، جرّب مرة ثانية.';});
+$('towarn').onclick=()=>{$('profile').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('p-type').focus(),400);};
+
+function fmt(ts){return new Date(ts*1000).toLocaleString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});}
+function drawWork(list){const w=$('work');w.textContent='';
+ if(!list.length){w.appendChild(el('div',{'class':'empty'},['لسا ما طلبت شي. ',el('a',{href:$('go').getAttribute('href'),text:'اطلب أول شغل'}),' والفريق يسلّمك خلال دقيقة.']));return;}
+ list.forEach(j=>{const a=AGENTS.find(x=>x.name===j.agent);const box=el('article',{'class':'job'});
+  const h=el('header',{},[a?icon(a):el('span'),el('b',{text:j.agent||'الفريق'}),el('time',{text:fmt(j.created)})]);h.querySelector('i')&&(h.querySelector('i').style.cssText+=';width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center');
+  const cp=el('button',{type:'button',text:'نسخ'}),more=el('button',{type:'button',text:'اقرأ كامل'}),del=el('button',{type:'button',text:'احذف'});
+  cp.onclick=()=>navigator.clipboard.writeText(j.reply).then(()=>{cp.textContent='تم النسخ ✓';setTimeout(()=>cp.textContent='نسخ',1800);},()=>{});
+  more.onclick=()=>{box.classList.toggle('open');more.textContent=box.classList.contains('open')?'اختصر':'اقرأ كامل';};
+  del.onclick=async()=>{if((await post({a:'del_work',id:j.id})).ok){box.remove();ME.work=ME.work.filter(x=>x.id!==j.id);if(!ME.work.length)drawWork([]);}};
+  box.append(h,el('p',{'class':'rq',text:'الطلب: '+j.request}),el('p',{'class':'rp',text:j.reply}),el('div',{'class':'act'},[cp,more,del]));w.appendChild(box);});}
+
+function drawLessons(list){const g=$('les');g.textContent='';
+ if(!list.length){g.appendChild(el('div',{'class':'empty',text:'لما تقول لموظف ملاحظة مثل «لا تستخدم كلمة لذيذ»، يحفظها وتطلع هنا.'}));return;}
+ const by={};list.forEach(l=>{(by[l.agent]=by[l.agent]||[]).push(l);});
+ Object.keys(by).forEach(n=>{const ul=el('ul');by[n].forEach(l=>{const x=el('button',{type:'button','aria-label':'احذف الملاحظة',text:'×'});const li=el('li',{},[el('span',{text:l.lesson}),x]);x.onclick=async()=>{if((await post({a:'del_lesson',id:l.id})).ok){li.remove();ME.lessons=ME.lessons.filter(y=>y.id!==l.id);drawHead();try{const A=JSON.parse(localStorage.getItem('mk-lessons')||'{}');const k=(ME.profile&&ME.profile.name)||'_';if(A[k]&&A[k][n]){A[k][n]=A[k][n].filter(s=>s!==l.lesson);localStorage.setItem('mk-lessons',JSON.stringify(A));}}catch(e){}}};ul.appendChild(li);});g.appendChild(el('section',{'class':'lcard'},[el('h3',{text:n}),ul]));});}
+
+function drawHead(){const p=ME.profile||{};$('hi').textContent='هلا، '+(p.name||ME.account.brand);$('s1').textContent=ar(ME.usage.month);$('s2').textContent=ar(ME.usage.agents);$('s3').textContent=ar(ME.lessons.length);document.title=(p.name||ME.account.brand)+' — محتواك';}
+
+$('out').onclick=async()=>{await post({a:'logout'});location.href='/';};
+$('del').addEventListener('submit',async e=>{e.preventDefault();const pw=e.target.password.value;const m=$('del-msg');if(!pw){m.textContent='اكتب كلمة المرور.';return;}const r=await post({a:'delete_account',password:pw});if(r.ok){try{localStorage.removeItem('mk-project');localStorage.removeItem('mk-lessons');}catch(x){}location.href='/';}else m.textContent=r.j.error==='wrong'?'كلمة المرور غلط.':'ما انحذف، جرّب مرة ثانية.';});
+
+fetch('/api/account.php',{credentials:'same-origin',cache:'no-store'}).then(r=>{if(r.status===401){location.href='/#login';return null;}return r.json();}).then(j=>{if(!j)return;ME=j;const p=j.profile||{};if(!p.name)p.name=j.account.brand;
+ try{if(p.name)localStorage.setItem('mk-project',JSON.stringify(p));}catch(e){}
+ drawHead();drawTeam(p);drawProfile(p);drawWork(j.work||[]);drawLessons(j.lessons||[]);}).catch(()=>{$('sub').textContent='ما قدرنا نحمّل لوحتك، حدّث الصفحة.';});
+}
+</script>
+</body>
+</html>

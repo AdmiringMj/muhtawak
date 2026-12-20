@@ -1,5 +1,5 @@
 <?php
-require __DIR__.'/lib.php';
+require __DIR__.'/db.php';
 same_origin();
 if(ANTHROPIC_API_KEY==='')out(503,['error'=>'not_configured']);
 if(!budget_ok())out(402,['error'=>'budget']);
@@ -16,5 +16,13 @@ if(($k=mb_strpos($first,"\n\n---\nطلب العميل:\n"))!==false){$sys=mb_sub
 $imgs=array_slice((array)($b['images']??[]),0,2);
 if($imgs){$last=count($clean)-1;$parts=[];foreach($imgs as $i){if(!is_string($i)||strlen($i)>8e6)continue;$parts[]=['type'=>'image','source'=>['type'=>'base64','media_type'=>'image/jpeg','data'=>$i]];}$parts[]=['type'=>'text','text'=>$clean[$last]['content']];$clean[$last]['content']=$parts;}
 $r=claude($sys,$clean,!empty($b['webSearch']));
+// حفظ الشغل في حساب البراند لو مسجّل
+if(!isset($r['error'])&&($id=uid())){
+  try{
+    $agent=clean($b['agent']??'',30);$req=$clean[count($clean)-1]['content'];if(is_array($req)){$req=end($req)['text']??'';}
+    db()->prepare('INSERT INTO work(account_id,agent,request,reply,created) VALUES(?,?,?,?,?)')->execute([$id,$agent,clean($req,2000),clean($r['text'],12000),time()]);
+    if($agent!==''&&preg_match_all('/^\s*تعل+ّ?مت\s*:\s*(.+)$/mu',$r['text'],$mm))foreach($mm[1] as $ln)db()->prepare('INSERT OR IGNORE INTO lessons(account_id,agent,lesson,created) VALUES(?,?,?,?)')->execute([$id,$agent,clean(str_replace(['«','»'],'',$ln),200),time()]);
+  }catch(Throwable $e){}
+}
 if(isset($r['error']))out($r['error']==='rate_limited'?429:($r['error']==='budget'?402:502),['error'=>$r['error']]);
 out(200,$r);
