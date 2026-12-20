@@ -791,6 +791,9 @@ document.addEventListener('click',function(e){var b=e.target.closest('a,button')
 .au-go:disabled{opacity:.5}
 .au-err{color:#B00020;font-size:15px;min-height:1em}
 .au-note{font-size:14px;color:#7A3D57;background:#FFF0F5;border-radius:14px;padding:10px 14px}
+.au-priv{display:flex;gap:10px;align-items:flex-start;background:#E8F7EE;color:#1B6B3A;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.6}.au-priv svg{flex-shrink:0;margin-top:2px}
+.au-link{background:none;border:none;color:#C2004E;font:inherit;font-size:15px;text-decoration:underline;align-self:flex-start;min-height:44px;padding:0;cursor:pointer}
+.au-ok{background:#E8F7EE;color:#1B6B3A;border-radius:14px;padding:14px;font-size:16px;line-height:1.7}
 .mk-acc{border:1.5px solid #C2004E;color:#C2004E;background:#fff;border-radius:999px;padding:10px 20px;font:inherit;font-size:18px;text-decoration:none;cursor:pointer}
 .ob-save{margin-top:16px;background:#FFF0F5;border-radius:18px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .ob-save span{color:#7A3D57;font-size:16px}
@@ -801,27 +804,48 @@ document.addEventListener('click',function(e){var b=e.target.closest('a,button')
 var ov=document.getElementById('au-ov'),bd=document.getElementById('au-body'),ME=null;
 function el(t,a,c){var e=document.createElement(t);if(a)for(var k in a){if(a[k]==null)continue;if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}(c||[]).forEach(function(x){e.appendChild(x);});return e;}
 async function api(data){var r=await fetch('/api/account.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});var j={};try{j=await r.json();}catch(e){}return {ok:r.ok,status:r.status,j:j};}
-var ERR={email:'اكتب إيميل صحيح.',brand:'اكتب اسم البراند أو الشركة.',password:'كلمة المرور لازم ٨ أحرف أو أكثر.',exists:'هذا الإيميل مسجّل عندنا. جرّب «دخول».',wrong:'الإيميل أو كلمة المرور غلط.',rate_limited:'محاولات كثيرة، جرّب بعد شوي.'};
+var ERR={email:'اكتب إيميل صحيح.',brand:'اكتب اسم البراند أو الشركة.',password:'كلمة المرور لازم ٨ أحرف أو أكثر.',exists:'هذا الإيميل مسجّل عندنا. جرّب «دخول».',wrong:'الإيميل أو كلمة المرور غلط.',rate_limited:'محاولات كثيرة، جرّب بعد شوي.',token:'الرابط انتهى أو انستخدم قبل. اطلب رابط جديد.'};
+var LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function field(lbl,name,type,ph,ac){var i=el('input',{name:name,type:type,placeholder:ph||'',autocomplete:ac||'off',required:name==='phone'?null:'required'});return el('label',{},[document.createTextNode(lbl),i]);}
-function open(mode){ov.classList.add('on');ov.setAttribute('aria-hidden','false');render(mode||'signup');}
+function open(mode,token){ov.classList.add('on');ov.setAttribute('aria-hidden','false');render(mode||'signup',token);}
 function close(){ov.classList.remove('on');ov.setAttribute('aria-hidden','true');}
 document.getElementById('au-x').onclick=close;ov.addEventListener('click',function(e){if(e.target===ov)close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close();});
-function render(mode){bd.textContent='';var P=window.MK_GETP?window.MK_GETP():{};
+function render(mode,token){bd.textContent='';var P=window.MK_GETP?window.MK_GETP():{};
+ if(mode==='forgot'||mode==='reset')return renderPw(mode,token);
  bd.appendChild(el('h2',{id:'au-t',text:mode==='signup'?'سجّل براندك':'هلا فيك من جديد'}));
  bd.appendChild(el('p',{text:mode==='signup'?'حساب واحد لبراندك أو شركتك: الفريق يحفظ ملفك وشغلك وملاحظاتك، وتتابع كل شي من لوحتك.':'ادخل لحساب براندك وكمّل مع فريقك.'}));
  var t1=el('button',{type:'button','aria-pressed':String(mode==='signup'),text:'سجّل براندك'}),t2=el('button',{type:'button','aria-pressed':String(mode==='login'),text:'دخول'});t1.onclick=function(){render('signup');};t2.onclick=function(){render('login');};
  bd.appendChild(el('div',{'class':'au-tabs'},[t1,t2]));
  var f=el('form',{'class':'au-f',novalidate:'novalidate'});
- if(mode==='signup'){var bn=field('اسم البراند أو الشركة','brand','text','مثال: مطعم شاورمر','organization');if(P&&P.name)bn.querySelector('input').value=P.name;f.appendChild(bn);}
+ if(mode==='signup'){var bn=field('اسم البراند أو الشركة','brand','text','مثال: مطعم شاورمر','organization');if(P&&P.name)bn.querySelector('input').value=P.name;f.appendChild(bn);var pv=el('div',{'class':'au-priv'});pv.innerHTML=LOCK;pv.appendChild(el('span',{text:'اسم براندك وكل معلوماتك خاصة فيك. ما تظهر لأي زائر أو براند ثاني في محتواك.'}));f.appendChild(pv);}
  f.appendChild(field('الإيميل','email','email','name@company.com','email'));
  f.appendChild(field('كلمة المرور','password','password',mode==='signup'?'٨ أحرف أو أكثر':'',mode==='signup'?'new-password':'current-password'));
  if(mode==='signup')f.appendChild(field('الجوال (اختياري)','phone','tel','05xxxxxxxx','tel'));
+ if(mode==='login'){var fg=el('button',{type:'button','class':'au-link',text:'نسيت كلمة المرور؟'});fg.onclick=function(){render('forgot');};f.appendChild(fg);}
  if(mode==='signup'&&P&&P.name)f.appendChild(el('div',{'class':'au-note',text:'تفاصيل «'+P.name+'» اللي عبّيتها بتنحفظ في حسابك.'}));
  var err=el('div',{'class':'au-err',role:'alert'}),go=el('button',{type:'submit','class':'au-go',text:mode==='signup'?'سجّل وادخل لوحتك':'ادخل'});f.append(err,go);bd.appendChild(f);
  setTimeout(function(){var x=f.querySelector('input');if(x)x.focus();},30);
  f.onsubmit=async function(e){e.preventDefault();err.textContent='';go.disabled=true;var d={a:mode};new FormData(f).forEach(function(v,k){d[k]=String(v);});if(mode==='signup')d.profile=window.MK_GETP?window.MK_GETP():{};
   try{var r=await api(d);if(r.ok){location.href='/dashboard.html';return;}err.textContent=ERR[r.j.error]||'صار خطأ، جرّب مرة ثانية.';}catch(x){err.textContent='تأكد من الإنترنت وجرّب مرة ثانية.';}go.disabled=false;};
+}
+function renderPw(mode,token){
+ bd.appendChild(el('h2',{id:'au-t',text:mode==='forgot'?'نسيت كلمة المرور؟':'اختر كلمة مرور جديدة'}));
+ bd.appendChild(el('p',{text:mode==='forgot'?'اكتب إيميل حسابك، ونرسل لك رابط تختار منه كلمة جديدة.':'اكتبها مرتين، وندخلك لوحتك على طول.'}));
+ var f=el('form',{'class':'au-f',novalidate:'novalidate'});
+ if(mode==='forgot')f.appendChild(field('الإيميل','email','email','name@company.com','email'));
+ else{f.appendChild(field('كلمة المرور الجديدة','password','password','٨ أحرف أو أكثر','new-password'));f.appendChild(field('أعد كتابتها','password2','password','','new-password'));}
+ var err=el('div',{'class':'au-err',role:'alert'}),go=el('button',{type:'submit','class':'au-go',text:mode==='forgot'?'أرسل رابط الاستعادة':'احفظ وادخل'}),back=el('button',{type:'button','class':'au-link',text:'رجوع للدخول'});back.onclick=function(){render('login');};
+ f.append(err,go,back);bd.appendChild(f);setTimeout(function(){var x=f.querySelector('input');if(x)x.focus();},30);
+ f.onsubmit=async function(e){e.preventDefault();err.textContent='';var d={a:mode};new FormData(f).forEach(function(v,k){d[k]=String(v);});
+  if(mode==='reset'){if(d.password!==d.password2){err.textContent='الكلمتين مو متطابقة.';return;}d.token=token;delete d.password2;}
+  go.disabled=true;
+  try{var r=await api(d);
+   if(mode==='forgot'&&r.ok){f.textContent='';f.appendChild(el('div',{'class':'au-ok',role:'status',text:'إذا الإيميل مسجّل عندنا، بيوصلك رابط خلال دقايق. شيّك على مجلد الرسائل غير المرغوبة (Spam) كمان.'}));f.appendChild(back);return;}
+   if(mode==='reset'&&r.ok){location.href='/dashboard.html';return;}
+   err.textContent=ERR[r.j.error]||'صار خطأ، جرّب مرة ثانية.';
+   if(r.j.error==='token'){var nb=el('button',{type:'button','class':'au-link',text:'اطلب رابط جديد'});nb.onclick=function(){render('forgot');};f.appendChild(nb);}
+  }catch(x){err.textContent='تأكد من الإنترنت وجرّب مرة ثانية.';}go.disabled=false;};
 }
 window.MK_AUTH=open;
 // زر الحساب في الهيدر
@@ -838,7 +862,7 @@ fetch('/api/account.php',{credentials:'same-origin',cache:'no-store'}).then(func
  try{var A=JSON.parse(localStorage.getItem('mk-lessons')||'{}')||{},k=(j.profile&&j.profile.name)||'_';A[k]=A[k]||{};(j.lessons||[]).forEach(function(l){var L=A[k][l.agent]=A[k][l.agent]||[];if(L.indexOf(l.lesson)<0)L.push(l.lesson);});localStorage.setItem('mk-lessons',JSON.stringify(A));}catch(e){}
 }).catch(function(){});
 // روابط من اللوحة: #chat-اسم ، #login ، #signup
-function route(){var h=decodeURIComponent(location.hash||'');if(h.indexOf('#chat-')===0){var n=h.slice(6),a=(window.ALL_AGENTS||[]).filter(function(x){return x.name===n;})[0];if(a&&window.MK_OPEN)window.MK_OPEN(a);history.replaceState(null,'',location.pathname);}else if(h==='#login'||h==='#signup'){open(h.slice(1));history.replaceState(null,'',location.pathname);}}
+function route(){var h=decodeURIComponent(location.hash||'');if(h.indexOf('#chat-')===0){var n=h.slice(6),a=(window.ALL_AGENTS||[]).filter(function(x){return x.name===n;})[0];if(a&&window.MK_OPEN)window.MK_OPEN(a);history.replaceState(null,'',location.pathname);}else if(h.indexOf('#reset-')===0){open('reset',h.slice(7));history.replaceState(null,'',location.pathname);}else if(h==='#login'||h==='#signup'){open(h.slice(1));history.replaceState(null,'',location.pathname);}}
 setTimeout(route,300);window.addEventListener('hashchange',route);
 })();
 </script>
