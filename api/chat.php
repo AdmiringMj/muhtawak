@@ -1,5 +1,6 @@
 <?php
 require __DIR__.'/db.php';
+require __DIR__.'/guard.php';
 same_origin();
 if(ANTHROPIC_API_KEY==='')out(503,['error'=>'not_configured']);
 if(!budget_ok())out(402,['error'=>'budget']);
@@ -16,6 +17,7 @@ if(($k=mb_strpos($first,"\n\n---\nطلب العميل:\n"))!==false){$sys=mb_sub
 $imgs=array_slice((array)($b['images']??[]),0,2);
 if($imgs){$last=count($clean)-1;$parts=[];foreach($imgs as $i){if(!is_string($i)||strlen($i)>8e6)continue;$parts[]=['type'=>'image','source'=>['type'=>'base64','media_type'=>'image/jpeg','data'=>$i]];}$parts[]=['type'=>'text','text'=>$clean[$last]['content']];$clean[$last]['content']=$parts;}
 $r=claude($sys,$clean,!empty($b['webSearch']));
+if(!isset($r['error']))$r=guard_club_reply($sys,$clean,$r);
 // حفظ الشغل في حساب البراند لو مسجّل
 if(!isset($r['error'])&&($id=uid())){
   try{

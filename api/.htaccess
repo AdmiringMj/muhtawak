@@ -1,4 +1,4 @@
-<FilesMatch "^(config|lib|db)\.php$|\.json$">
+<FilesMatch "^(config|lib|db|guard)\.php$|\.json$">
   Require all denied
 </FilesMatch>
 Options -Indexes
