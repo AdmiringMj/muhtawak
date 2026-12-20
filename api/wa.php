@@ -34,7 +34,7 @@ function handle($m,$v){
   $mem['last']=$agent['name'];
   $hist=$mem['hist'][$agent['name']]??[];$hist[]=['role'=>'user','content'=>$text];$hist=array_slice($hist,-12);
   if($hist[0]['role']!=='user')array_shift($hist);
-  $r=claude(system_for($agent,$mem),$hist,true,2500);
+  $r=claude(system_for($agent,$mem),$hist,true,8000);
   if(isset($r['error'])){if($r['error']!=='budget')send_text($to,$group,'*'.$agent['name'].'*'."\nالفريق مضغوط شوي، أرجع لك بعد دقيقة.");return;}
   $reply=$r['text'];
   // تعلّم

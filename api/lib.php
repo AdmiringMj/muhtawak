@@ -36,7 +36,8 @@ function add_spend($u){
 }
 
 // ===== Claude =====
-function claude($system,$messages,$web=true,$maxTokens=3000){
+function claude($system,$messages,$web=true,$maxTokens=8000){
+  $last=[];
   $tools=$web?[['type'=>'web_search_20250305','name'=>'web_search','max_uses'=>5]]:[];
   if(!budget_ok())return ['error'=>'budget'];
   $text='';$sources=[];
@@ -48,14 +49,26 @@ function claude($system,$messages,$web=true,$maxTokens=3000){
     if($code===429)return ['error'=>'rate_limited'];
     if($code!==200||!$j)return ['error'=>'upstream','detail'=>$code.' '.$err];
     add_spend($j['usage']??null);
-    @file_put_contents(DATA.'/claude_log.jsonl',json_encode(['t'=>gmdate('c'),'turn'=>$turn,'stop'=>$j['stop_reason']??null,'blocks'=>array_map(fn($b)=>($b['type']??'?').(isset($b['text'])?':'.mb_strlen($b['text']):''),$j['content']??[]),'usage'=>$j['usage']??null],JSON_UNESCAPED_UNICODE)."\n",FILE_APPEND|LOCK_EX);
+    $lf=DATA.'/claude_log.jsonl';if(is_file($lf)&&filesize($lf)>200000)@unlink($lf);
+    @file_put_contents($lf,json_encode(['t'=>gmdate('c'),'turn'=>$turn,'stop'=>$j['stop_reason']??null,'blocks'=>array_map(fn($b)=>($b['type']??'?').(isset($b['text'])?':'.mb_strlen($b['text']):''),$j['content']??[]),'usage'=>$j['usage']??null],JSON_UNESCAPED_UNICODE)."\n",FILE_APPEND|LOCK_EX);
     foreach($j['content']??[] as $b){
       if(($b['type']??'')==='text')$text.=$b['text'];
       if(($b['type']??'')==='web_search_tool_result'&&is_array($b['content']??null))foreach($b['content'] as $r)if(!empty($r['url']))$sources[$r['url']]=['url'=>$r['url'],'title'=>$r['title']??$r['url']];
     }
+    $last=$j;
     if(($j['stop_reason']??'')!=='pause_turn')break;
     $messages[]=['role'=>'assistant','content'=>$j['content']]; // كمّل الدور
   }
+  // لو خلص الحد قبل ما يكتب: نطلب الرد النهائي من اللي لقاه، بدون بحث جديد
+  if(trim($text)===''&&budget_ok()){
+    $ctx='';foreach(($last['content']??[]) as $b){if(($b['type']??'')==='web_search_tool_result'&&is_array($b['content']??null))foreach($b['content'] as $r)$ctx.='- '.($r['title']??'').' ('.($r['url']??'').")\n";}
+    $m2=$messages;$lastU=count($m2)-1;
+    $m2[]=['role'=>'assistant','content'=>'بحثت ولقيت هالمصادر:'."\n".($ctx?:'-')];
+    $m2[]=['role'=>'user','content'=>'اكتب الرد النهائي الحين مباشرة، جاهز للنشر، بدون بحث إضافي وبدون مقدمات.'];
+    [$code,$j2,$err]=http_json('https://api.anthropic.com/v1/messages',['x-api-key: '.ANTHROPIC_API_KEY,'anthropic-version: 2023-06-01'],['model'=>CLAUDE_MODEL,'max_tokens'=>$maxTokens,'system'=>$system,'messages'=>$m2],180);
+    if($code===200&&$j2){add_spend($j2['usage']??null);foreach($j2['content']??[] as $b)if(($b['type']??'')==='text')$text.=$b['text'];}
+  }
+  if(trim($text)==='')return ['error'=>'empty'];
   return ['text'=>trim($text),'sources'=>array_values($sources)];
 }
 
