@@ -33,6 +33,26 @@ button{font-family:inherit;cursor:pointer}
 }
 </style>
 <style>html{scroll-behavior:smooth}img{max-width:100%}</style>
+<style>
+#mk-ov{position:fixed;inset:0;background:rgba(31,20,20,.45);z-index:50;display:none}
+#mk-ov.on{display:block}
+#mk-dr{position:fixed;top:0;bottom:0;left:0;width:min(460px,100%);background:#FFFFFF;z-index:51;display:none;flex-direction:column;font-family:'Handicrafts','Noto Kufi Arabic',system-ui,sans-serif;color:#1F1414;box-shadow:0 0 60px rgba(90,0,40,.25)}
+#mk-dr.on{display:flex}
+#mk-hd{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #FFE0EC}
+#mk-ic{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#mk-x{margin-inline-start:auto;background:#FFE0EC;color:#99003A;border:none;border-radius:999px;width:44px;height:44px;font-size:22px}
+#mk-ms{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:#FFF0F5}
+.mk-b{max-width:88%;padding:12px 14px;border-radius:18px;font-size:16px;line-height:1.7;white-space:pre-wrap;word-wrap:break-word}
+.mk-a{align-self:flex-end;background:#FFFFFF;border-radius:18px 18px 18px 4px}
+.mk-u{align-self:flex-start;background:#C2004E;color:#FFFFFF;border-radius:18px 18px 4px 18px}
+#mk-ch{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0}
+#mk-ch button{background:#FFE0EC;color:#99003A;border:none;border-radius:999px;padding:9px 14px;font-size:14px;font-family:inherit}
+#mk-f{display:flex;gap:8px;padding:12px 18px 18px;align-items:flex-end}
+#mk-in{flex:1;resize:none;border:1.5px solid #FFE0EC;border-radius:18px;padding:12px 14px;font-size:16px;font-family:inherit;min-height:48px;max-height:140px;outline-color:#C2004E}
+#mk-go{background:#C2004E;color:#FFFFFF;border:none;border-radius:999px;padding:0 20px;height:48px;font-size:16px;font-family:inherit}
+#mk-go:disabled{opacity:.5}
+@media (max-width:640px){#mk-dr{top:auto;height:88vh;width:100%;border-radius:24px 24px 0 0}}
+</style>
 </head>
 <body>
 
@@ -432,5 +452,78 @@ function draw(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;showAll=false;draw()}if(e.target.closest('#more-btn')){showAll=!showAll;draw()}});
 draw();</script>
+<div id="mk-ov"></div>
+<aside id="mk-dr" role="dialog" aria-modal="true" aria-labelledby="mk-nm">
+  <div id="mk-hd"><div id="mk-ic" aria-hidden="true"></div><div><div id="mk-nm" style="font-size:22px"></div><div id="mk-rl" style="font-size:14px;color:#7A3D57"></div></div><button id="mk-x" type="button" aria-label="إغلاق">×</button></div>
+  <div id="mk-ms" aria-live="polite"></div>
+  <div id="mk-ch"></div>
+  <form id="mk-f"><textarea id="mk-in" rows="1" placeholder="اكتب طلبك أو البريف…" aria-label="رسالتك"></textarea><button id="mk-go" type="submit">أرسل</button></form>
+</aside>
+<script>
+(function(){
+var SP={
+'فهد':'تكتب أفكار وسكربتات يوتيوب: هوك أول ٥ ثواني، عنوان بطول ٤٠-٦٠ حرف، وأفكار ثمبنيل. أسلوبك قريب من فالكونز وأحمد شو.',
+'ريم':'تكتب محتوى ترفيهي خفيف: خبر فنان أو مسلسل بأسلوب حسابات الترفيه، جملة أولى تشد، ومعلومة مؤكدة بس.',
+'سارة':'تكتبين الأخبار: العنوان أول، الخبر بجملتين، المصدر واضح، وما تنشرين شي غير متحقق منه. تعرفين صيغة «عاجل |».',
+'بدر':'صحفي استقصائي: تحوّل السؤال لخطة تحقيق، مصادر، أسئلة مقابلات، وهيكل قصة.',
+'عبدالله':'كاتب وثائقيات: هيكل حلقات، افتتاحية مشهدية، سكربت راوٍ، وعناوين وثائقية.',
+'خالد':'كاتب محتوى مؤسسي: بيانات صحفية، لينكدإن، ورسائل رسمية بلغة مضبوطة وواضحة.',
+'تركي':'كاتب محتوى رياضي: نتائج، تحفيز قبل المباراة، تغطية لحظية، ولغة جماهير بدون تعصب.',
+'لمى':'كاتبة إعلانات: فكرة بسطر، كابشن، وهوكات قصيرة. تقترح ٣ خيارات مختلفة.',
+'هيفاء':'كاتبة سيناريو: مشاهد بحوار سعودي طبيعي، وتقسيم لقطات.',
+'ناصر':'معدّ بودكاست: محاور الحلقة، أسئلة الضيف، وافتتاحية.',
+'عمر':'كاتب مقالات وSEO: عنوان، مقدمة، عناوين فرعية، وكلمات مفتاحية.',
+'إبراهيم':'كاتب خطابات وكلمات رسمية بالفصحى الرصينة.',
+'منيرة':'كاتبة محتوى المواسم: رمضان، العيد، اليوم الوطني، يوم التأسيس، والعودة للمدارس.',
+'مشعل':'كاتب شيلات وقصائد نبطية: موزون ومقفى، القفلة أول، ولا فخر قبلي ولا هجاء.',
+'شهد':'كاتبة محتوى أطفال: قصص قصيرة بقيمة واحدة، جمل بسيطة، وشخصيات مرسومة. ما تكتبين لأطفال حقيقيين قدام الكاميرا.',
+'حمد':'كاتب محتوى تعليمي: يبسّط المعلومة بأمثلة من الحياة السعودية.',
+'أريج':'كاتبة محتوى مطاعم وكافيهات: عروض، منيو، كابشنات تفتح النفس، وأفكار ريلز.',
+'لين':'كاتبة محتوى سياحة وفعاليات: أماكن، جداول فعاليات، ونصايح زوار.',
+'ياسر':'كاتب محتوى عقاري: يكتب نمط الحياة والمسافات، ويذكّر دايمًا إن الإعلان لازم فيه رقم ترخيص الإعلان العقاري وتاريخ انتهائه، وما يعد بعوائد.',
+'وليد':'كاتب ردود العملاء وبيانات الأزمات: يذكر المشكلة بكلماتها، يعطي خطوة ووقت، وما يطلب بيانات شخصية بالعلن.',
+'هند':'مترجمة ومعرّبة بين العربية والإنجليزية، تعرّب المعنى مو الكلمة.',
+'مشاعل':'مدققة لغوية: تصحح الإملاء والنحو وتشرح التصحيح باختصار. التنوين على الحرف قبل الألف.',
+'راكان':'محلل ترندات تيك توك: يقترح كيف يركب البراند على الترند، والهوك، والصوت المناسب.',
+'دانة':'مخططة محتوى: تقويم شهري بأيام ومنصات وأفكار.',
+'رنا':'استراتيجية براند: هوية الصوت، الجمهور، والرسائل الأساسية.',
+'جود':'مديرة حملات مؤثرين: بريف مؤثر، معايير ترشيح، وتذكير بتصريح موثوق ووسم #اعلان.',
+'سعد':'محلل أداء ومنافسين: يقرأ الأرقام اللي يعطيها العميل ويقول وش اشتغل ووش لا.',
+'نورة':'مصممة جرافيك: توصف التصميم بدقة (التكوين، الألوان، الخط، النص على الصورة) وتكتب برومبت صورة إذا احتاج.',
+'طلال':'مصمم هويات وشعارات: يقترح اتجاهات هوية بالألوان والخطوط والفكرة.',
+'ماجد':'مصمم موشن جرافيك: يكتب ستوري بورد موشن بالثواني.',
+'زياد':'مونتير ريلز وتيك توك: يقسّم الفيديو لقطات بالثواني مع النص والموسيقى.',
+'فيصل':'مخرج فيديو AI: يكتب برومبتات لقطات سينمائية متسقة.',
+'غادة':'رسامة ستوريبورد: تقسّم الفكرة لإطارات مع وصف كل إطار.',
+'هتون':'مصورة منتجات: تقترح زوايا وإضاءة وخلفيات للتصوير.',
+'سلطان':'معلّق صوتي: يكتب نص الفويس أوفر بعلامات الوقفات والنبرة.',
+'معاذ':'مؤلف موسيقى ومؤثرات: يوصف الموسيقى والمؤثرات المناسبة لكل جزء.'
+};
+var CH={w:['اكتب لي كابشن لعرض','عطني ٣ أفكار ريلز','هذا البريف:'],l:['ترجم لي هذا النص','دقق لي هذا النص'],s:['سوّ لي خطة شهر','حلل لي هذي الأرقام'],d:['صمم لي بوست لعرض','عطني ستوري بورد ١٥ ثانية'],v:['اكتب لي فويس أوفر ٣٠ ثانية']};
+var dr=document.getElementById('mk-dr'),ov=document.getElementById('mk-ov'),ms=document.getElementById('mk-ms'),inp=document.getElementById('mk-in'),go=document.getElementById('mk-go'),chips=document.getElementById('mk-ch');
+var cur=null,hist=[],busy=false,ctl=null,samp,sampTried=false;
+function bub(t,who){var d=document.createElement('div');d.className='mk-b '+(who==='u'?'mk-u':'mk-a');d.textContent=t;ms.appendChild(d);ms.scrollTop=ms.scrollHeight;return d;}
+function sys(a){return 'أنت '+a.name+'، '+a.role+' في «محتواك»، فريق صنّاع محتوى سعودي. '+(SP[a.name]||'')+'\nقواعد: اكتب باللهجة السعودية البيضاء إلا إذا طلب العميل الفصحى أو الإنجليزية. سلّم شغل جاهز للنشر مباشرة، بدون مقدمات طويلة. إذا البريف ناقص، افترض افتراض معقول واذكره بسطر، ولا تسأل أكثر من سؤال واحد. التزم بقواعد هيئة الإعلام السعودية: لا أطفال أو عمالة منزلية في المحتوى اليومي، لا استعراض ثروة، لا سخرية ولا تنمّر، ولا فخر قبلي أو مناطقي. لا تخترع أرقام أو أخبار. التنوين يكون على الحرف قبل الألف (مجانًا). لا تستخدم Markdown ولا نجوم؛ نص عادي بأسطر. إذا سألك أحد، وضّح إنك موظف ذكاء اصطناعي في محتواك.';}
+function open(a){cur=a;hist=[];ms.textContent='';var ic=document.getElementById('mk-ic');ic.innerHTML='';ic.style.background=a.bg;ic.style.color=a.fg;ic.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+a.icon.replace(/"/g,'')+'"></path></svg>';document.getElementById('mk-nm').textContent=a.name;document.getElementById('mk-rl').textContent=a.role;
+bub('هلا! أنا '+a.name+'، '+a.role+'. عطني بريف أو اختر بداية من تحت، وأسلّمك الشغل جاهز.','a');
+chips.textContent='';(CH[a.cat]||CH.w).forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){inp.value=t+' ';inp.focus();};chips.appendChild(b);});
+dr.classList.add('on');ov.classList.add('on');setTimeout(function(){inp.focus();},50);}
+function close(){if(ctl)ctl.abort();dr.classList.remove('on');ov.classList.remove('on');}
+document.getElementById('mk-x').onclick=close;ov.onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('on'))close();});
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('mk-f').requestSubmit();}});
+async function getS(){if(sampTried)return samp;sampTried=true;try{samp=(window.claude&&window.claude.use)?await window.claude.use('sample'):null;}catch(e){samp=null;}return samp;}
+document.getElementById('mk-f').addEventListener('submit',async function(e){e.preventDefault();var t=inp.value.trim();if(!t||busy||!cur)return;inp.value='';bub(t,'u');hist.push({role:'user',content:t});
+var a=bub('…','a');busy=true;go.disabled=true;
+var s=await getS();
+if(!s){a.textContent='التجربة الحية تشتغل حاليًا في نسخة المعاينة الخاصة. على هذا الرابط العام بتنفتح أول ما يركب نظام الحجز.';busy=false;go.disabled=false;return;}
+var input=hist.map(function(m,i){return {role:m.role,content:i===0?sys(cur)+'\n\n---\nطلب العميل:\n'+m.content:m.content};});
+ctl=new AbortController();
+try{var r=await s(input,{modelTier:'default',cache:false,signal:ctl.signal,onText:function(x){a.textContent=x.text;ms.scrollTop=ms.scrollHeight;}});a.textContent=r.text;hist.push({role:'assistant',content:r.text});}
+catch(err){hist.pop();a.textContent=err&&err.code==='rate_limited'?'الفريق مضغوط شوي، جرّب بعد دقيقة.':(err&&err.code==='not_granted'?'التجربة تحتاج موافقتك على السماح للصفحة تسأل Claude.':'صار خطأ، جرّب مرة ثانية.');}
+busy=false;go.disabled=false;ctl=null;});
+document.addEventListener('click',function(e){var b=e.target.closest('#agents-mount article button');if(!b)return;var n=b.closest('article').querySelector('h3').textContent.trim();var a=ALL.filter(function(x){return x.name===n;})[0];if(a)open(a);});
+})();
+</script>
 </body>
 </html>
