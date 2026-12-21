@@ -922,5 +922,66 @@ fetch('/api/library.php',{cache:'no-store'}).then(function(r){return r.ok?r.json
  draw();}).catch(function(){});
 })();
 </script>
+<style>
+#mb-tiles,#mb-bar{display:none}
+html.mb header{padding:14px 16px !important;flex-wrap:nowrap !important;gap:10px !important}
+html.mb header nav{flex-wrap:nowrap !important;gap:8px !important;font-size:15px !important}
+html.mb header nav a:not(.mb-keep):not(.mk-acc){display:none !important}
+html.mb header nav a.mb-keep{padding:10px 16px !important}
+html.mb header nav .mk-acc{padding:0 16px !important;min-height:0 !important;height:42px !important;font-size:15px !important;display:inline-flex !important;align-items:center !important;white-space:nowrap !important;border-radius:999px !important}
+html.mb header nav a.mb-keep{white-space:nowrap !important;height:42px !important;padding:0 18px !important;display:inline-flex !important;align-items:center !important;line-height:1 !important;font-size:15px !important}
+html.mb .mb-hide{display:none !important}
+html.mb .mb-hero{padding:0 16px !important}
+html.mb .mb-hero > div{padding:28px 20px !important;gap:16px !important;border-radius:28px !important;min-height:0 !important}
+html.mb .mb-hero h1{font-size:34px !important;line-height:1.25 !important;margin:0 !important}
+html.mb .mb-hero p{font-size:16px !important;line-height:1.6 !important;margin:0 !important}
+html.mb .mb-hero a{font-size:17px !important;padding:14px 22px !important}
+html.mb #mb-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 16px 8px}
+#mb-tiles button{all:unset;box-sizing:border-box;cursor:pointer;background:#FFF0F5;color:#1F1414;border-radius:20px;padding:16px 14px;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-family:inherit;text-align:right}
+#mb-tiles button b{font-weight:400;font-size:19px;line-height:1.3}
+#mb-tiles button small{font-size:13px;color:#7A3D57;line-height:1.4}
+#mb-tiles button.wide{grid-column:1/-1;background:#C2004E;color:#fff;min-height:96px}
+#mb-tiles button.wide small{color:#FFE0EC}
+#mb-tiles button:active{transform:scale(.98)}
+html.mb section.mb-sec{display:none !important}
+html.mb section.mb-sec.mb-open{display:block !important;position:fixed !important;inset:0 !important;z-index:40 !important;background:#fff !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;padding:76px 16px 40px !important;margin:0 !important;max-width:none !important}
+html.mb section.mb-sec.mb-open > *{max-width:100% !important}
+html.mb #mb-bar.on{display:flex;position:fixed;top:0;left:0;right:0;z-index:41;height:60px;align-items:center;gap:10px;padding:0 12px;background:rgba(255,255,255,.96);border-bottom:1px solid #FFE0EC;backdrop-filter:blur(8px)}
+#mb-bar button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#FFF0F5;color:#99003A;font-size:22px}
+#mb-bar span{font-size:18px;flex:1}
+html.mb.mb-lock,html.mb.mb-lock body{overflow:hidden}
+html.mb footer{padding:24px 16px !important}
+</style>
+<script>
+(function(){
+  var SECS=[['team','الفريق','٣٦ موظف، اختر واحد وجرّبه',1],['work','نماذج','شوف وش يطلع لك'],['why-us','ليه محتواك؟','الفرق عن اشتراكك'],['lib','مكتبة الأسبوع','أفكار جاهزة لقطاعك'],['why','وش نحل لك؟','همّك وحلّه'],['how','كيف نشتغل؟','ثلاث خطوات'],['always-on','موظف دائم','يمسك حساباتك'],['wa-team','فريقك بالواتساب','معك ٢٤ ساعة'],['teams','احجز تيم كامل','للشركات والوكالات']];
+  var mq=matchMedia('(max-width:700px)'),root=document.documentElement,bar,ttl,cur=null,ready=false;
+  function mob(){return mq.matches;}
+  function sec(id){return document.getElementById(id);}
+  function open(id,push){var s=sec(id);if(!s||!mob())return false;if(cur&&cur!==s)cur.classList.remove('mb-open');cur=s;s.classList.add('mb-open');s.scrollTop=0;root.classList.add('mb-lock');var d=SECS.filter(function(x){return x[0]===id;})[0];ttl.textContent=d?d[1]:'';bar.classList.add('on');if(push!==false)history.pushState({mb:id},'','#'+id);return true;}
+  function close(){if(!cur)return;cur.classList.remove('mb-open');cur=null;root.classList.remove('mb-lock');bar.classList.remove('on');}
+  function init(){
+    if(ready)return;ready=true;
+    var h=document.querySelector('header');
+    if(h)[].forEach.call(h.querySelectorAll('nav a'),function(a){if((a.textContent||'').trim()==='جرّب مجانًا')a.classList.add('mb-keep');});
+    var hero=h&&h.nextElementSibling;
+    if(hero&&hero.tagName==='SECTION'&&!hero.id){hero.classList.add('mb-hero');var card=hero.firstElementChild;if(card){if(card.children[1])card.children[1].classList.add('mb-hide');var col=card.firstElementChild;if(col&&col.firstElementChild&&!/^H/.test(col.firstElementChild.tagName))col.firstElementChild.classList.add('mb-hide');}}
+    var g=document.createElement('nav');g.id='mb-tiles';g.setAttribute('aria-label','أقسام الموقع');
+    SECS.forEach(function(x){var s=sec(x[0]);if(!s)return;s.classList.add('mb-sec');var b=document.createElement('button');b.type='button';if(x[3])b.className='wide';var t=document.createElement('b');t.textContent=x[1];var m=document.createElement('small');m.textContent=x[2];b.append(t,m);b.onclick=function(){open(x[0]);};g.appendChild(b);});
+    if(hero)hero.after(g);else document.body.prepend(g);
+    bar=document.createElement('div');bar.id='mb-bar';var bk=document.createElement('button');bk.type='button';bk.setAttribute('aria-label','رجوع');bk.textContent='→';ttl=document.createElement('span');bar.append(bk,ttl);document.body.appendChild(bar);
+    bk.onclick=function(){if(history.state&&history.state.mb)history.back();else close();};
+    var id=location.hash.slice(1);if(SECS.some(function(x){return x[0]===id;}))open(id,false);
+  }
+  function apply(){root.classList.toggle('mb',mob());if(!mob())close();}
+  document.addEventListener('click',function(e){if(e.defaultPrevented||!mob())return;var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(SECS.some(function(x){return x[0]===id;})&&open(id))e.preventDefault();});
+  addEventListener('popstate',function(e){if(e.state&&e.state.mb)open(e.state.mb,false);else close();});
+  var orig=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(o){if(mob()){var s=this.closest&&this.closest('section.mb-sec');if(s&&!s.classList.contains('mb-open'))open(s.id);}return orig.apply(this,arguments);};
+  (mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply));
+  apply();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0);});else setTimeout(init,0);
+})();
+</script>
 </body>
 </html>
