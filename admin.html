@@ -8,11 +8,22 @@
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #FFE0EC;white-space:nowrap}th{color:#7A3D57;font-weight:400}
 .req{background:#FFD24A33}button{border:none;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;cursor:pointer;background:#C2004E;color:#fff}button.off{background:#FFE0EC;color:#99003A}
 a{color:#C2004E}
+.lab{margin-top:48px}.lab h2{font-size:30px;font-weight:400;margin:0 0 4px}.muted{color:#7A3D57;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{background:#FFF0F5;color:#99003A}.chips button.on{background:#C2004E;color:#fff}
+.it{border:1px solid #FFE0EC;border-radius:16px;padding:12px 14px;margin:10px 0}.it p{margin:4px 0;white-space:pre-wrap}.it .why{color:#7A3D57}.it button{min-height:32px;font-size:13px;background:#FFE0EC;color:#99003A}
+.rep{background:#FFF0F5;border-radius:18px;padding:16px;white-space:pre-wrap}.runs td{white-space:normal}
 </style></head><body><div class="w">
 <a href="/dashboard.html">← لوحتي</a>
 <h1>البراندات والاشتراكات</h1>
 <div class="stats"><div><b id="n">–</b>براند مسجّل</div><div><b id="r">–</b>طلب اشتراك</div><div><b id="p">–</b>مشترك</div><div><b id="t">–</b>جهاز جرّب مجانًا</div><div><b id="s">–</b>صرف الشهر (دولار)</div></div>
 <div class="scroll"><table><thead><tr><th>البراند</th><th>الإيميل</th><th>الجوال</th><th>سجّل</th><th>طلب</th><th>الشغل</th><th>الاشتراك</th></tr></thead><tbody id="rows"></tbody></table></div>
+<section class="lab"><h2>مختبر محتواك</h2><div class="muted" id="lpair"></div>
+<div class="stats"><div><b id="lx">–</b>مثال مدروس</div><div><b id="ld">–</b>تعبير في قاموس اللهجة</div><div><b id="lt">–</b>ترند آخر يومين</div><div><b id="lr">–</b>آخر جولة</div></div>
+<h3 style="font-weight:400">تقرير الأسبوع</h3><div class="rep" id="lrep">ما فيه تقرير للحين.</div>
+<h3 style="font-weight:400">الموظفين</h3><div class="chips" id="lag"></div>
+<div id="litems"></div>
+<h3 style="font-weight:400">آخر الجولات</h3><div class="scroll"><table class="runs"><tbody id="lruns"></tbody></table></div>
+</section>
 </div>
 <script>
 {
@@ -27,5 +38,22 @@ async function load(){const r=await fetch('/api/admin.php',{credentials:'same-or
   b.onclick=async()=>{b.disabled=true;await fetch('/api/admin.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_plan',id:a.id,plan:on?'none':'pro'})});load();};
   td.appendChild(b);tr.appendChild(td);tb.appendChild(tr);});}
 load();
+let LAG='';
+async function lab(){const r=await fetch('/api/kb.php'+(LAG?'?agent='+encodeURIComponent(LAG):''),{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;const j=await r.json();
+ const ex=j.agents.reduce((a,x)=>a+(+x.ex||0),0);$('lx').textContent=ex;$('ld').textContent=+(j.global&&j.global.dialect)||0;$('lt').textContent=+(j.global&&j.global.trends)||0;
+ $('lr').textContent=j.runs[0]?new Date(j.runs[0].created*1000).toLocaleString('ar-SA-u-ca-gregory',{hour:'numeric',minute:'2-digit',day:'numeric',month:'short'}):'—';
+ $('lpair').textContent=j.paired?'الجهاز مربوط، والجولات تشتغل كل ٣ ساعات على جهازك.':'الجهاز مو مربوط للحين.';
+ if(j.report){$('lrep').textContent=d(j.report.created)+'\n\n'+j.report.text;}
+ const ch=$('lag');ch.textContent='';const all=document.createElement('button');all.textContent='الكل';if(!LAG)all.className='on';all.onclick=()=>{LAG='';lab();};ch.appendChild(all);
+ j.agents.forEach(a=>{const b=document.createElement('button');b.textContent=a.agent+' · '+(+a.ex||0);if(LAG===a.agent)b.className='on';b.onclick=()=>{LAG=a.agent;lab();};ch.appendChild(b);});
+ const li=$('litems');li.textContent='';
+ j.items.forEach(it=>{const box=document.createElement('div');box.className='it';
+  const h=document.createElement('div');h.className='muted';h.textContent=[it.agent==='*'?'للكل':it.agent,{example:'مثال',dialect:'لهجة',trend:'ترند',rule:'قاعدة'}[it.kind]||it.kind,it.platform,it.score?('تفاعل '+it.score):'' ].filter(Boolean).join(' · ');
+  const t=document.createElement('p');t.textContent=it.text;const w=document.createElement('p');w.className='why';w.textContent=it.why||'';
+  const del=document.createElement('button');del.textContent='احذف';del.onclick=async()=>{del.disabled=true;await fetch('/api/kb.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'del',id:it.id})});box.remove();};
+  box.append(h,t,w);if(it.src&&/^https:\/\//.test(it.src)){const a=document.createElement('a');a.href=it.src;a.target='_blank';a.rel='noopener';a.textContent='المصدر';box.append(a,document.createTextNode(' '));}box.append(del);li.appendChild(box);});
+ const rt=$('lruns');rt.textContent='';j.runs.forEach(x=>{const tr=document.createElement('tr');[new Date(x.created*1000).toLocaleString('ar-SA-u-ca-gregory',{hour:'numeric',minute:'2-digit',day:'numeric',month:'short'}),x.focus,'+'+x.added,x.note||''].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});rt.appendChild(tr);});
+}
+lab();
 }
 </script></body></html>

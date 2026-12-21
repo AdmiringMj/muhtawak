@@ -36,7 +36,7 @@ function add_spend($u,$mult=1.0){
 }
 
 // ===== Claude =====
-function claude($system,$messages,$web=true,$maxTokens=8000){
+function claude($system,$messages,$web=true,$maxTokens=8000,$extra=''){
   $last=[];
   $tools=$web?[['type'=>'web_search_20250305','name'=>'web_search','max_uses'=>2]]:[];
   if(!budget_ok())return ['error'=>'budget'];
@@ -45,6 +45,7 @@ function claude($system,$messages,$web=true,$maxTokens=8000){
     if($turn>0&&!budget_ok())break;
     // تعليمات الموظف تتخزن مؤقتًا: الرسائل اللي بعدها في نفس المحادثة تقرأها بسعر أقل بكثير
     $p=['model'=>CLAUDE_MODEL,'max_tokens'=>$maxTokens,'system'=>[['type'=>'text','text'=>$system,'cache_control'=>['type'=>'ephemeral']]],'messages'=>$messages];
+    if($extra!=='')$p['system'][]=['type'=>'text','text'=>$extra]; // أمثلة المختبر تتغير مع كل طلب، فما تدخل الكاش
     if($tools)$p['tools']=$tools;
     [$code,$j,$err]=http_json('https://api.anthropic.com/v1/messages',['x-api-key: '.ANTHROPIC_API_KEY,'anthropic-version: 2023-06-01'],$p,180);
     if($code===429)return ['error'=>'rate_limited'];
@@ -66,7 +67,7 @@ function claude($system,$messages,$web=true,$maxTokens=8000){
     $m2=$messages;$lastU=count($m2)-1;
     $m2[]=['role'=>'assistant','content'=>'بحثت ولقيت هالمصادر:'."\n".($ctx?:'-')];
     $m2[]=['role'=>'user','content'=>'اكتب الرد النهائي الحين مباشرة، جاهز للنشر، بدون بحث إضافي وبدون مقدمات.'];
-    [$code,$j2,$err]=http_json('https://api.anthropic.com/v1/messages',['x-api-key: '.ANTHROPIC_API_KEY,'anthropic-version: 2023-06-01'],['model'=>CLAUDE_MODEL,'max_tokens'=>$maxTokens,'system'=>$system,'messages'=>$m2],180);
+    [$code,$j2,$err]=http_json('https://api.anthropic.com/v1/messages',['x-api-key: '.ANTHROPIC_API_KEY,'anthropic-version: 2023-06-01'],['model'=>CLAUDE_MODEL,'max_tokens'=>$maxTokens,'system'=>$system.($extra!==''?"\n\n".$extra:''),'messages'=>$m2],180);
     if($code===200&&$j2){add_spend($j2['usage']??null);foreach($j2['content']??[] as $b)if(($b['type']??'')==='text')$text.=$b['text'];}
   }
   if(trim($text)==='')return ['error'=>'empty'];

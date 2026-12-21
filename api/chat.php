@@ -1,6 +1,7 @@
 <?php
-require __DIR__.'/db.php';
-require __DIR__.'/guard.php';
+require_once __DIR__.'/db.php';
+require_once __DIR__.'/guard.php';
+require_once __DIR__.'/kb.php';
 if(($_SERVER['REQUEST_METHOD']??'')==='GET'){ // حالة التجربة والاشتراك
   $id=uid();$plan=account_plan($id);out(200,['plan'=>$plan,'signed_in'=>(bool)$id,'trial'=>$plan==='pro'?null:trial_status(),'per_trial'=>TRIAL_MESSAGES]);
 }
@@ -22,7 +23,10 @@ if(($k=mb_strpos($first,"\n\n---\nطلب العميل:\n"))!==false){$sys=mb_sub
 // صور مرفقة على آخر رسالة
 $imgs=array_slice((array)($b['images']??[]),0,2);
 if($imgs){$last=count($clean)-1;$parts=[];foreach($imgs as $i){if(!is_string($i)||strlen($i)>8e6)continue;$parts[]=['type'=>'image','source'=>['type'=>'base64','media_type'=>'image/jpeg','data'=>$i]];}$parts[]=['type'=>'text','text'=>$clean[$last]['content']];$clean[$last]['content']=$parts;}
-$r=claude($sys,$clean,!empty($b['webSearch']));
+// أمثلة المختبر: أقرب محتوى حقيقي مدروس لهالطلب
+$lastTxt=$clean[count($clean)-1]['content'];if(is_array($lastTxt))$lastTxt=end($lastTxt)['text']??'';
+$kb=$sys!==''?kb_context($agentName,$lastTxt.' '.mb_substr($clean[0]['content']??'',0,400),$sys):'';
+$r=claude($sys,$clean,!empty($b['webSearch']),8000,$kb);
 if(!isset($r['error']))$r=guard_club_reply($sys,$clean,$r);
 // حفظ الشغل في حساب البراند لو مسجّل
 if(!isset($r['error'])&&($id=uid())){
