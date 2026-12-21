@@ -1,11 +1,17 @@
 <?php
 require __DIR__.'/db.php';
 require __DIR__.'/guard.php';
+if(($_SERVER['REQUEST_METHOD']??'')==='GET'){ // حالة التجربة والاشتراك
+  $id=uid();$plan=account_plan($id);out(200,['plan'=>$plan,'signed_in'=>(bool)$id,'trial'=>$plan==='pro'?null:trial_status(),'per_trial'=>TRIAL_MESSAGES]);
+}
 same_origin();
 if(ANTHROPIC_API_KEY==='')out(503,['error'=>'not_configured']);
 if(!budget_ok())out(402,['error'=>'budget']);
 if(!counter('c'.ip(),CHAT_PER_HOUR,3600)||!counter('c_all',CHAT_PER_DAY_TOTAL,86400))out(429,['error'=>'rate_limited']);
 $b=body();$msgs=$b['messages']??null;
+$agentName=clean($b['agent']??'',30);
+$paid=account_plan(uid())==='pro';
+if(!$paid){$block=trial_check($agentName);if($block){$t=trial_status();out(402,['error'=>$block,'trial'=>$t]);}}
 if(!is_array($msgs)||!$msgs||count($msgs)>40)out(400,['error'=>'bad_messages']);
 $clean=[];$total=0;
 foreach($msgs as $m){$r=($m['role']??'')==='assistant'?'assistant':'user';$c=(string)($m['content']??'');$total+=mb_strlen($c);$clean[]=['role'=>$r,'content'=>$c];}
@@ -27,4 +33,5 @@ if(!isset($r['error'])&&($id=uid())){
   }catch(Throwable $e){}
 }
 if(isset($r['error']))out($r['error']==='rate_limited'?429:($r['error']==='budget'?402:502),['error'=>$r['error']]);
+if(!$paid){trial_use($agentName);$r['trial']=trial_status();}
 out(200,$r);

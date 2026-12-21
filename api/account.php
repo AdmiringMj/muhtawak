@@ -9,7 +9,7 @@ if($method==='GET'&&($_GET['a']??'')==='verify'){
 }
 if($method==='GET'){
   $id=uid();if(!$id)out(401,['error'=>'signed_out']);
-  $a=db()->prepare('SELECT email,brand,phone,profile,created,verified FROM accounts WHERE id=?');$a->execute([$id]);$acc=$a->fetch();
+  $a=db()->prepare('SELECT email,brand,phone,profile,created,verified,plan,sub_requested FROM accounts WHERE id=?');$a->execute([$id]);$acc=$a->fetch();
   if(!$acc){session_destroy();out(401,['error'=>'signed_out']);}
   $prof=json_decode($acc['profile'],true)?:[];unset($acc['profile']);
   $m=strtotime(gmdate('Y-m-01'));
@@ -17,7 +17,7 @@ if($method==='GET'){
   $t=db()->prepare('SELECT COUNT(*) FROM work WHERE account_id=?');$t->execute([$id]);
   $w=db()->prepare('SELECT id,agent,request,reply,created FROM work WHERE account_id=? ORDER BY id DESC LIMIT 40');$w->execute([$id]);
   $l=db()->prepare('SELECT id,agent,lesson,created FROM lessons WHERE account_id=? ORDER BY agent,id');$l->execute([$id]);
-  out(200,['account'=>$acc,'profile'=>$prof,'usage'=>['month'=>(int)$u['n'],'agents'=>(int)$u['a'],'total'=>(int)$t->fetchColumn()],'work'=>$w->fetchAll(),'lessons'=>$l->fetchAll()]);
+  out(200,['admin'=>is_admin($id),'account'=>$acc,'profile'=>$prof,'usage'=>['month'=>(int)$u['n'],'agents'=>(int)$u['a'],'total'=>(int)$t->fetchColumn()],'work'=>$w->fetchAll(),'lessons'=>$l->fetchAll()]);
 }
 same_origin();
 $b=body();$act=$b['a']??'';
@@ -63,6 +63,10 @@ if($act==='profile'){
   $prof=clean_profile($b['profile']??[]);if(empty($prof['name']))out(400,['error'=>'name']);
   db()->prepare('UPDATE accounts SET profile=?,brand=? WHERE id=?')->execute([json_encode($prof,JSON_UNESCAPED_UNICODE),$prof['name'],$id]);
   out(200,['ok'=>true,'profile'=>$prof]);
+}
+if($act==='request_sub'){
+  db()->prepare('UPDATE accounts SET sub_requested=? WHERE id=?')->execute([time(),$id]);
+  out(200,['ok'=>true]);
 }
 if($act==='resend_verify'){
   if(!counter('rv'.$id,3,3600))out(429,['error'=>'rate_limited']);

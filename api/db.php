@@ -4,6 +4,8 @@ require_once __DIR__.'/lib.php';
 defined('SITE_URL')||define('SITE_URL','https://muhtwak.cc');
 defined('MAIL_FROM')||define('MAIL_FROM','no-reply@muhtwak.cc');
 defined('MAIL_NAME')||define('MAIL_NAME','محتواك');
+defined('TRIAL_MESSAGES')||define('TRIAL_MESSAGES',3);
+defined('ADMIN_EMAILS')||define('ADMIN_EMAILS','');
 
 function db(){
   static $pdo=null;if($pdo)return $pdo;
@@ -16,9 +18,12 @@ function db(){
    CREATE TABLE IF NOT EXISTS work(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,agent TEXT,request TEXT,reply TEXT,created INTEGER NOT NULL);
    CREATE INDEX IF NOT EXISTS work_acc ON work(account_id,created);
    CREATE TABLE IF NOT EXISTS tokens(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,kind TEXT NOT NULL,hash TEXT UNIQUE NOT NULL,expires INTEGER NOT NULL,used INTEGER NOT NULL DEFAULT 0);
+   CREATE TABLE IF NOT EXISTS trials(ip TEXT PRIMARY KEY,agent TEXT NOT NULL,used INTEGER NOT NULL DEFAULT 0,created INTEGER NOT NULL);
    CREATE TABLE IF NOT EXISTS lessons(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,agent TEXT NOT NULL,lesson TEXT NOT NULL,created INTEGER NOT NULL,UNIQUE(account_id,agent,lesson));");
   $cols=array_column($pdo->query('PRAGMA table_info(accounts)')->fetchAll(),'name');
   if(!in_array('verified',$cols,true))$pdo->exec('ALTER TABLE accounts ADD COLUMN verified INTEGER NOT NULL DEFAULT 0');
+  if(!in_array('plan',$cols,true))$pdo->exec("ALTER TABLE accounts ADD COLUMN plan TEXT NOT NULL DEFAULT 'none'");
+  if(!in_array('sub_requested',$cols,true))$pdo->exec('ALTER TABLE accounts ADD COLUMN sub_requested INTEGER NOT NULL DEFAULT 0');
   return $pdo;
 }
 // رموز التأكيد واستعادة كلمة المرور: نحفظ بصمتها بس
@@ -49,3 +54,18 @@ function uid(){sess();return (int)($_SESSION['uid']??0);}
 function clean($s,$max){$s=trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u','',(string)$s));return mb_substr($s,0,$max);}
 const PROFILE_KEYS=['name'=>80,'type'=>20,'typeLabel'=>40,'city'=>60,'what'=>400,'audience'=>300,'tone'=>60,'handles'=>200,'avoid'=>300,'colors'=>80,'website'=>120];
 function clean_profile($p){$o=[];if(!is_array($p))return $o;foreach(PROFILE_KEYS as $k=>$m)if(isset($p[$k])&&is_scalar($p[$k])){$v=clean($p[$k],$m);if($v!=='')$o[$k]=$v;}return $o;}
+
+// ===== الاشتراك والتجربة المجانية =====
+function account_plan($id){if(!$id)return 'none';$s=db()->prepare('SELECT plan FROM accounts WHERE id=?');$s->execute([$id]);return (string)($s->fetchColumn()?:'none');}
+function is_admin($id){if(!$id||ADMIN_EMAILS==='')return false;$s=db()->prepare('SELECT email FROM accounts WHERE id=?');$s->execute([$id]);$e=mb_strtolower((string)$s->fetchColumn());return $e!==''&&in_array($e,array_map('trim',explode(',',mb_strtolower(ADMIN_EMAILS))),true);}
+function trial_status(){$s=db()->prepare('SELECT agent,used FROM trials WHERE ip=?');$s->execute([ip()]);$r=$s->fetch();return $r?['agent'=>$r['agent'],'left'=>max(0,TRIAL_MESSAGES-(int)$r['used'])]:['agent'=>null,'left'=>TRIAL_MESSAGES];}
+// يرجّع null إذا مسموح، أو كود المنع
+function trial_check($agent){
+  $t=trial_status();
+  if($t['agent']!==null&&$t['agent']!==$agent)return 'trial_agent';
+  if($t['left']<=0)return 'trial_done';
+  return null;
+}
+function trial_use($agent){
+  db()->prepare('INSERT INTO trials(ip,agent,used,created) VALUES(?,?,1,?) ON CONFLICT(ip) DO UPDATE SET used=used+1')->execute([ip(),$agent,time()]);
+}

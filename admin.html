@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الأدمن — محتواك</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Handicrafts";src:url("/font.woff2") format("woff2")}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:16px/1.6 'Handicrafts','Noto Kufi Arabic',system-ui,sans-serif;color:#1F1414;background:#fff}
+.w{max-width:1240px;margin:0 auto;padding:24px 16px}h1{font-size:36px;font-weight:400;margin:0 0 6px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 24px}.stats div{background:#FFF0F5;border-radius:18px;padding:14px 18px}.stats b{font-size:28px;font-weight:400;display:block}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #FFE0EC;white-space:nowrap}th{color:#7A3D57;font-weight:400}
+.req{background:#FFD24A33}button{border:none;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;cursor:pointer;background:#C2004E;color:#fff}button.off{background:#FFE0EC;color:#99003A}
+a{color:#C2004E}
+</style></head><body><div class="w">
+<a href="/dashboard.html">← لوحتي</a>
+<h1>البراندات والاشتراكات</h1>
+<div class="stats"><div><b id="n">–</b>براند مسجّل</div><div><b id="r">–</b>طلب اشتراك</div><div><b id="p">–</b>مشترك</div><div><b id="t">–</b>جهاز جرّب مجانًا</div><div><b id="s">–</b>صرف الشهر (دولار)</div></div>
+<div class="scroll"><table><thead><tr><th>البراند</th><th>الإيميل</th><th>الجوال</th><th>سجّل</th><th>طلب</th><th>الشغل</th><th>الاشتراك</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const d=ts=>ts?new Date(ts*1000).toLocaleDateString('ar-SA-u-ca-gregory'):'—';
+async function load(){const r=await fetch('/api/admin.php',{credentials:'same-origin',cache:'no-store'});if(r.status===403){document.querySelector('.w').textContent='هذي الصفحة للأدمن بس.';return;}const j=await r.json();
+ $('n').textContent=j.accounts.length;$('r').textContent=j.accounts.filter(a=>a.sub_requested&&a.plan!=='pro').length;$('p').textContent=j.accounts.filter(a=>a.plan==='pro').length;$('t').textContent=j.trials;$('s').textContent=j.spent+' / '+j.budget;
+ const tb=$('rows');tb.textContent='';
+ j.accounts.forEach(a=>{const tr=document.createElement('tr');if(a.sub_requested&&a.plan!=='pro')tr.className='req';
+  [a.brand,a.email,a.phone||'—',d(a.created),a.sub_requested?d(a.sub_requested):'—',String(a.works)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+  const td=document.createElement('td');const b=document.createElement('button');const on=a.plan==='pro';b.textContent=on?'مفعّل — أوقف':'فعّل الاشتراك';if(on)b.className='off';
+  b.onclick=async()=>{b.disabled=true;await fetch('/api/admin.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_plan',id:a.id,plan:on?'none':'pro'})});load();};
+  td.appendChild(b);tr.appendChild(td);tb.appendChild(tr);});}
+load();
+}
+</script></body></html>

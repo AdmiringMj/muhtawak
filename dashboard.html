@@ -157,7 +157,16 @@ button,input,select,textarea{font:inherit}
 .danger input{border:1.5px solid var(--rose);border-radius:14px;padding:10px 14px;min-height:44px;font-size:16px}
 .danger button{background:#B00020;color:#fff;border:none;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
 </style>
+<style>
+.subc{margin-top:64px;border-radius:32px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--blush)}
+.subc.on{background:#E8F7EE}
+.subc h2{margin:0 0 6px;font-size:32px;font-weight:400}
+.subc p{margin:0;color:var(--mute);max-width:640px;line-height:1.7}
+.subc button,.subc a{background:var(--pink);color:#fff;border:none;border-radius:999px;min-height:52px;padding:0 26px;font-size:18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.subc button:disabled{opacity:.6}
+</style>
 <div class="w">
+ <section class="subc" id="sub" aria-labelledby="t-sub"><div><h2 id="t-sub">اشتراكك</h2><p id="sub-p">يحمّل…</p></div><div id="sub-act"></div></section>
  <section class="wa" aria-labelledby="t-wa"><div><h2 id="t-wa">قروب واتساب لفريقك</h2><p>تطلب من القروب، يرد عليك الموظف باسمه، وتعتمد بكلمة.</p></div><span>قريبًا</span></section>
  <details class="danger"><summary>حذف الحساب</summary><p>يحذف حسابك وملفك وكل الشغل والملاحظات نهائيًا، وما يرجع.</p><form id="del"><input type="password" name="password" placeholder="كلمة المرور للتأكيد" autocomplete="current-password" aria-label="كلمة المرور"><button type="submit">احذف حسابي نهائيًا</button><span id="del-msg" role="status"></span></form></details>
 </div>
@@ -225,13 +234,19 @@ function drawLessons(list){const g=$('les');g.textContent='';
 
 function drawHead(){const p=ME.profile||{};$('hi').textContent='هلا، '+(p.name||ME.account.brand);$('s1').textContent=ar(ME.usage.month);$('s2').textContent=ar(ME.usage.agents);$('s3').textContent=ar(ME.lessons.length);document.title=(p.name||ME.account.brand)+' — محتواك';}
 
+function drawSub(){const a=ME.account,box=$('sub'),p=$('sub-p'),act=$('sub-act');act.textContent='';
+ if(a.plan==='pro'){box.classList.add('on');p.textContent='اشتراكك مفعّل ✓ كل الفريق شغّال لك بدون حدود التجربة.';return;}
+ box.classList.remove('on');
+ if(a.sub_requested){p.textContent='وصلنا طلب اشتراكك، وبنتواصل معك على '+a.email+' عشان نفعّله.';return;}
+ p.textContent='التجربة المجانية موظف واحد بس. اشترك وتشتغل مع كل الفريق: كل الموظفين، وشغل محفوظ، وملاحظات يتعلمها الفريق.';
+ const b=el('button',{type:'button',text:'اطلب الاشتراك'});b.onclick=async()=>{b.disabled=true;const r=await post({a:'request_sub'});if(r.ok){ME.account.sub_requested=1;drawSub();}else{b.disabled=false;b.textContent='جرّب مرة ثانية';}};act.appendChild(b);}
 $('vresend').onclick=async()=>{const b=$('vresend');b.disabled=true;const r=await post({a:'resend_verify'});b.textContent=r.ok?'انرسل ✓ شيّك على الإيميل والـ Spam':'جرّب بعد شوي';};
 $('out').onclick=async()=>{await post({a:'logout'});location.href='/';};
 $('del').addEventListener('submit',async e=>{e.preventDefault();const pw=e.target.password.value;const m=$('del-msg');if(!pw){m.textContent='اكتب كلمة المرور.';return;}const r=await post({a:'delete_account',password:pw});if(r.ok){try{localStorage.removeItem('mk-project');localStorage.removeItem('mk-lessons');}catch(x){}location.href='/';}else m.textContent=r.j.error==='wrong'?'كلمة المرور غلط.':'ما انحذف، جرّب مرة ثانية.';});
 
 fetch('/api/account.php',{credentials:'same-origin',cache:'no-store'}).then(r=>{if(r.status===401){location.href='/#login';return null;}return r.json();}).then(j=>{if(!j)return;ME=j;const p=j.profile||{};if(!p.name)p.name=j.account.brand;
  try{if(p.name)localStorage.setItem('mk-project',JSON.stringify(p));}catch(e){}
- drawHead();drawTeam(p);drawProfile(p);
+ drawHead();drawTeam(p);drawProfile(p);drawSub();if(j.admin){const ad=el('a',{href:'/admin.html',text:'لوحة الأدمن'});document.querySelector('.top nav').prepend(ad);}if(location.hash==='#sub')setTimeout(()=>$('sub').scrollIntoView({behavior:'smooth'}),300);
  const q=new URLSearchParams(location.search);if(q.has('verified')){const ok=$('okmsg');ok.textContent=q.get('verified')==='1'?'تم تأكيد إيميلك ✓':'رابط التأكيد انتهى أو انستخدم قبل. اطلب رابط جديد من الشريط تحت.';ok.classList.add('on');history.replaceState(null,'','/dashboard.html');}
  if(!j.account.verified){$('vmsg').textContent='أكّد إيميلك: أرسلنا رابط تأكيد إلى '+j.account.email+'.';$('vwarn').classList.add('on');}drawWork(j.work||[]);drawLessons(j.lessons||[]);}).catch(()=>{$('sub').textContent='ما قدرنا نحمّل لوحتك، حدّث الصفحة.';});
 }

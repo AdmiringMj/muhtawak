@@ -26,9 +26,9 @@ function http_json($url,$headers,$payload,$timeout=120){
 function spend_file(){return DATA.'/spend_'.gmdate('Y-m').'.json';}
 function spent(){$f=spend_file();if(!is_file($f))return 0.0;$d=json_decode(file_get_contents($f),true);return (float)($d['usd']??0);}
 function budget_ok(){return spent() < MONTHLY_BUDGET_USD - 0.5;} // نخلي هامش نص دولار
-function add_spend($u){
+function add_spend($u,$mult=1.0){
   if(!is_array($u))return;
-  $usd=(($u['input_tokens']??0)*PRICE_IN+($u['output_tokens']??0)*PRICE_OUT+($u['cache_creation_input_tokens']??0)*PRICE_CACHE_WRITE+($u['cache_read_input_tokens']??0)*PRICE_CACHE_READ)/1e6+(($u['server_tool_use']['web_search_requests']??0)*PRICE_SEARCH);
+  $usd=$mult*(($u['input_tokens']??0)*PRICE_IN+($u['output_tokens']??0)*PRICE_OUT+($u['cache_creation_input_tokens']??0)*PRICE_CACHE_WRITE+($u['cache_read_input_tokens']??0)*PRICE_CACHE_READ)/1e6+(($u['server_tool_use']['web_search_requests']??0)*PRICE_SEARCH/$mult);
   if(!is_dir(DATA))@mkdir(DATA,0750,true);
   $fp=fopen(spend_file(),'c+');if(!$fp)return;flock($fp,LOCK_EX);
   $d=json_decode(stream_get_contents($fp)?:'{}',true)?:[];$d['usd']=round(($d['usd']??0)+$usd,6);$d['calls']=($d['calls']??0)+1;$d['updated']=gmdate('c');
@@ -38,12 +38,13 @@ function add_spend($u){
 // ===== Claude =====
 function claude($system,$messages,$web=true,$maxTokens=8000){
   $last=[];
-  $tools=$web?[['type'=>'web_search_20250305','name'=>'web_search','max_uses'=>5]]:[];
+  $tools=$web?[['type'=>'web_search_20250305','name'=>'web_search','max_uses'=>2]]:[];
   if(!budget_ok())return ['error'=>'budget'];
   $text='';$sources=[];
   for($turn=0;$turn<4;$turn++){
     if($turn>0&&!budget_ok())break;
-    $p=['model'=>CLAUDE_MODEL,'max_tokens'=>$maxTokens,'system'=>$system,'messages'=>$messages];
+    // تعليمات الموظف تتخزن مؤقتًا: الرسائل اللي بعدها في نفس المحادثة تقرأها بسعر أقل بكثير
+    $p=['model'=>CLAUDE_MODEL,'max_tokens'=>$maxTokens,'system'=>[['type'=>'text','text'=>$system,'cache_control'=>['type'=>'ephemeral']]],'messages'=>$messages];
     if($tools)$p['tools']=$tools;
     [$code,$j,$err]=http_json('https://api.anthropic.com/v1/messages',['x-api-key: '.ANTHROPIC_API_KEY,'anthropic-version: 2023-06-01'],$p,180);
     if($code===429)return ['error'=>'rate_limited'];
@@ -72,3 +73,21 @@ function claude($system,$messages,$web=true,$maxTokens=8000){
   return ['text'=>trim($text),'sources'=>array_values($sources)];
 }
 
+
+// ===== Batch (نص السعر): للمكتبة الأسبوعية =====
+function batch_create($requests){
+  [$code,$j,$err]=http_json('https://api.anthropic.com/v1/messages/batches',['x-api-key: '.ANTHROPIC_API_KEY,'anthropic-version: 2023-06-01'],['requests'=>$requests],60);
+  return $code===200&&!empty($j['id'])?$j:null;
+}
+function batch_get($id){
+  $ch=curl_init('https://api.anthropic.com/v1/messages/batches/'.rawurlencode($id));
+  curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>30,CURLOPT_HTTPHEADER=>['x-api-key: '.ANTHROPIC_API_KEY,'anthropic-version: 2023-06-01']]);
+  $r=curl_exec($ch);curl_close($ch);return json_decode((string)$r,true);
+}
+function batch_results($url){
+  $ch=curl_init($url);
+  curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>60,CURLOPT_HTTPHEADER=>['x-api-key: '.ANTHROPIC_API_KEY,'anthropic-version: 2023-06-01']]);
+  $r=(string)curl_exec($ch);curl_close($ch);$out=[];
+  foreach(explode("\n",trim($r)) as $line){$j=json_decode($line,true);if($j)$out[]=$j;}
+  return $out;
+}
