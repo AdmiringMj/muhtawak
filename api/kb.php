@@ -33,7 +33,6 @@ function kb_context($agent,$query,$sys=''){
   if($agent==='')return '';
   $club=$sys!==''?client_club($sys):null;
   $s=$pdo->prepare("SELECT kind,platform,text,why,tags,score,created FROM kb WHERE agent=? AND kind IN('example','rule') ORDER BY created DESC LIMIT 400");$s->execute([$agent]);$rows=$s->fetchAll();
-  if(!$rows)return '';
   $q=kb_words($query);$now=time();$ex=[];$rules=[];
   foreach($rows as $r){
     if($r['kind']==='rule'){if(count($rules)<6)$rules[]=$r['text'];continue;}
@@ -43,8 +42,10 @@ function kb_context($agent,$query,$sys=''){
     $ex[]=$r;
   }
   usort($ex,fn($a,$b)=>$b['_s']<=>$a['_s']);$ex=array_slice($ex,0,4);
+  if(count($rules)<6)foreach($pdo->query("SELECT text FROM kb WHERE agent='*' AND kind='rule' ORDER BY id DESC LIMIT 4")->fetchAll(PDO::FETCH_COLUMN) as $x)if(count($rules)<8)$rules[]=$x;
   $d=$pdo->query("SELECT text,why FROM kb WHERE agent='*' AND kind='dialect' ORDER BY RANDOM() LIMIT 8")->fetchAll();
   $t=$pdo->prepare("SELECT text FROM kb WHERE kind='trend' AND (agent='*' OR agent=?) AND created>? ORDER BY created DESC LIMIT 5");$t->execute([$agent,$now-2*86400]);$tr=$t->fetchAll();
+  if(!$ex&&!$rules&&!$d&&!$tr)return '';
   $o="### من مختبر محتواك (محتوى سعودي حقيقي مدروس، يتحدّث كل يوم)\nاستلهم الآلية والإيقاع واللهجة، ولا تنسخ أي جملة منها.\n";
   if($ex){$o.="\nأمثلة نجحت فعلًا، ومع كل واحد ليش نجح:\n";foreach($ex as $i=>$r)$o.=($i+1).'. ['.($r['platform']?:'-')."] ".$r['text']."\n   ليش نجح: ".$r['why']."\n";}
   if($rules){$o.="\nقواعد تعلّمها المختبر:\n";foreach($rules as $x)$o.='- '.$x."\n";}
