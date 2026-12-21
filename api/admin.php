@@ -1,7 +1,7 @@
 <?php
 // لوحة الأدمن: تشوف البراندات وتفعّل الاشتراك
 require __DIR__.'/db.php';
-$id=uid();if(!is_admin($id))out(403,['error'=>'forbidden']);
+$id=uid();if(!$id)out(401,['error'=>'signed_out']);if(!is_admin($id))out(403,['error'=>'forbidden']);
 if(($_SERVER['REQUEST_METHOD']??'GET')==='GET'){
   $rows=db()->query("SELECT a.id,a.brand,a.email,a.phone,a.created,a.verified,a.plan,a.sub_requested,(SELECT COUNT(*) FROM work w WHERE w.account_id=a.id) AS works FROM accounts a ORDER BY a.sub_requested DESC,a.id DESC LIMIT 500")->fetchAll();
   $trials=(int)db()->query('SELECT COUNT(*) FROM trials')->fetchColumn();

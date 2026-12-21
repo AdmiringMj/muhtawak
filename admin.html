@@ -18,7 +18,7 @@ a{color:#C2004E}
 {
 const $=i=>document.getElementById(i);
 const d=ts=>ts?new Date(ts*1000).toLocaleDateString('ar-SA-u-ca-gregory'):'—';
-async function load(){const r=await fetch('/api/admin.php',{credentials:'same-origin',cache:'no-store'});if(r.status===403){document.querySelector('.w').textContent='هذي الصفحة للأدمن بس.';return;}const j=await r.json();
+async function load(){const r=await fetch('/api/admin.php',{credentials:'same-origin',cache:'no-store'});if(r.status===401){location.href='/#login';return;}if(r.status===403){document.querySelector('.w').textContent='هذي الصفحة للأدمن بس. ادخل بالإيميل المكتوب في ADMIN_EMAILS.';return;}const j=await r.json();
  $('n').textContent=j.accounts.length;$('r').textContent=j.accounts.filter(a=>a.sub_requested&&a.plan!=='pro').length;$('p').textContent=j.accounts.filter(a=>a.plan==='pro').length;$('t').textContent=j.trials;$('s').textContent=j.spent+' / '+j.budget;
  const tb=$('rows');tb.textContent='';
  j.accounts.forEach(a=>{const tr=document.createElement('tr');if(a.sub_requested&&a.plan!=='pro')tr.className='req';
