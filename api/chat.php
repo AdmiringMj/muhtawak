@@ -12,7 +12,7 @@ if(($_SERVER['REQUEST_METHOD']??'')==='GET'){ // حالة التجربة وال�
 same_origin();
 if(ANTHROPIC_API_KEY==='')out(503,['error'=>'not_configured']);
 if(!budget_ok())out(402,['error'=>'budget']);
-if(!counter('c'.ip(),CHAT_PER_HOUR,3600)||!counter('c_all',CHAT_PER_DAY_TOTAL,86400))out(429,['error'=>'rate_limited']);
+if(!counter('c'.ip(),CHAT_PER_HOUR,3600)||!counter('c_all',max(CHAT_PER_DAY_TOTAL,1000),86400))out(429,['error'=>'rate_limited']);
 $b=body();$msgs=$b['messages']??null;
 $agentName=clean($b['agent']??'',30);
 $me=uid();$plan=account_plan($me);$paid=$plan==='pro'||isset(PLANS[$plan]);
