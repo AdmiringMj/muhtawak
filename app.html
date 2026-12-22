@@ -99,6 +99,13 @@ textarea.ans:focus,textarea.ans.err{border-color:var(--p)}
 .mem{display:flex;gap:12px;align-items:center}.mem>div:nth-child(2){flex:1;min-width:0}.mem b{display:block;font-size:17px}.mem small{display:block;color:var(--mute)}
 .lv{background:var(--y);border-radius:99px;padding:4px 11px;font-size:12px;white-space:nowrap}
 .idea p{white-space:pre-line}.idea .two{align-items:center}
+.seg{display:flex;margin:14px 16px 4px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px}.seg button{flex:1;border-radius:99px;padding:7px;font-size:14px;color:var(--mute)}.seg button.on{background:var(--p);color:#fff}
+.chips.plain{background:none;padding:10px 16px 0}.chip.on{background:var(--p);border-color:var(--p);color:#fff}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.card p.rich{white-space:pre-line;font-size:16px}.card p.ttl{font-size:21px;margin:0}.card .lbl{margin-bottom:8px}
+.post.sent{opacity:.55}.post p{white-space:pre-line}
+.pane.tall{max-height:88%;overflow-y:auto}.pane.tall input{width:100%}
+details summary{color:var(--p);cursor:pointer;font-size:15px;padding:4px 0}
 @keyframes up{from{transform:translateY(100%)}}
 .empty{text-align:center;color:var(--mute);padding:40px 30px;line-height:2}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -120,16 +127,16 @@ other:[['رنا','هوية صوت البراند ورسائله'],['دانة','�
 const TYPES=[['cafe','☕','مطعم أو كافيه'],['store','🛍️','متجر إلكتروني'],['realestate','🏠','عقار'],['creator','🎬','صانع محتوى'],['podcast','🎙️','بودكاست'],['sport','⚽','نادي أو رياضة'],['events','🎉','فعاليات وترفيه'],['corp','🏢','شركة أو جهة حكومية'],['media','📰','إعلام وأخبار'],['edu','📚','تعليم وأطفال'],['other','✨','شي ثاني']];
 const ROLES={"فهد": "كاتب محتوى يوتيوب", "ريم": "كاتبة محتوى ترفيهي", "سارة": "محررة أخبار", "بدر": "صحفي استقصائي", "عبدالله": "كاتب وثائقيات", "خالد": "كاتب محتوى مؤسسي", "تركي": "كاتب محتوى رياضي", "لمى": "كاتبة إعلانات", "هيفاء": "كاتبة سيناريو", "ناصر": "معدّ بودكاست", "عمر": "كاتب مقالات ومحتوى SEO", "إبراهيم": "كاتب خطابات وكلمات رسمية", "منيرة": "كاتبة محتوى المواسم", "مشعل": "كاتب شيلات وقصائد", "شهد": "كاتبة محتوى أطفال", "حمد": "كاتب محتوى تعليمي", "أريج": "كاتبة محتوى مطاعم وكافيهات", "لين": "كاتبة محتوى سياحة وفعاليات", "ياسر": "كاتب محتوى عقاري", "وليد": "كاتب ردود العملاء وبيانات الأزمات", "هند": "مترجمة ومعرّبة", "مشاعل": "مدققة لغوية", "راكان": "محلل ترندات تيك توك", "دانة": "مخططة محتوى", "رنا": "استراتيجية براند", "جود": "مديرة حملات مؤثرين", "سعد": "محلل أداء ومنافسين", "نورة": "مصممة جرافيك", "طلال": "مصمم هويات وشعارات", "ماجد": "مصمم موشن جرافيك", "زياد": "مونتير ريلز وتيك توك", "فيصل": "مخرج فيديو AI", "غادة": "رسامة ستوريبورد", "هتون": "مصورة منتجات", "سلطان": "معلّق صوتي", "معاذ": "مؤلف موسيقى ومؤثرات صوتية"};
 const app=document.getElementById('app');
-let project='',type='',chats={},done=[],learned=[],info={},by={},daily={},past=[];
-try{const s=JSON.parse(localStorage.getItem('mk-app')||'{}');project=s.project||'';type=s.type||'';chats=s.chats||{};done=s.done||[];learned=s.learned||[];info=s.info||{};by=s.by||{};daily=s.daily||{};past=s.past||[]}catch(e){}
-const save=()=>{const put=c=>localStorage.setItem('mk-app',JSON.stringify({project,type,chats:c,done,learned,info,by,daily,past}));try{put(chats)}catch(e){try{put(JSON.parse(JSON.stringify(chats,(k,v)=>typeof v==='string'&&v.startsWith('data:')?'':v)))}catch(x){}}};
+let project='',type='',chats={},done=[],learned=[],info={},by={},daily={},past=[],posts=[],box_={};
+try{const s=JSON.parse(localStorage.getItem('mk-app')||'{}');project=s.project||'';type=s.type||'';chats=s.chats||{};done=s.done||[];learned=s.learned||[];info=s.info||{};by=s.by||{};daily=s.daily||{};past=s.past||[];posts=s.posts||[];box_=s.box||{}}catch(e){}
+const save=()=>{const put=c=>localStorage.setItem('mk-app',JSON.stringify({project,type,chats:c,done,learned,info,by,daily,past,posts,box:box_}));try{put(chats)}catch(e){try{put(JSON.parse(JSON.stringify(chats,(k,v)=>typeof v==='string'&&v.startsWith('data:')?'':v)))}catch(x){}}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const isPod=()=>type==='podcast'||/بودكاست|بودكست|podcast/i.test(project);
 const team=()=>{let l=(TEAM[type==='other'&&isPod()?'podcast':type]||TEAM.other).map(x=>x[0]).filter(n=>n!=='دانة');if(isPod())l=['ناصر',...l.filter(n=>n!=='ناصر')];return ['دانة',...l].slice(0,5)};
 const COL=[['#E8246F','#8E0038'],['#8A4B67','#4A1F33'],['#E8A317','#A05E00'],['#2F8F83','#14574F'],['#5B5BC0','#2E2E7A']];
 const av=(n,sm)=>{const a=el('div','av'+(sm?' sm':''),n[0]);const c=COL[Math.max(0,team().indexOf(n))%COL.length];a.style.background=`linear-gradient(145deg,${c[0]},${c[1]})`;return a};
 const svg=p=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');s.innerHTML=p;return s};
-const IC={team:'<circle cx="9" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 20c.8-4 3.3-6 6.500-6s5.700 2 6.500 6M16 14c3 0 5 2 5.500 5"/>',ok:'<path d="M20 6L9 17l-5-5"/>',plus:'<path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.500"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',back:'<path d="M9 5l7 7-7 7"/>',send:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
+const IC={cal:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',team:'<circle cx="9" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 20c.8-4 3.3-6 6.500-6s5.700 2 6.500 6M16 14c3 0 5 2 5.500 5"/>',ok:'<path d="M20 6L9 17l-5-5"/>',plus:'<path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.500"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',back:'<path d="M9 5l7 7-7 7"/>',send:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
 // شريط مستوحى من نقشة السدو
 const sadu=()=>{const d=el('div');d.innerHTML='<svg class="sadu" preserveAspectRatio="xMidYMid slice" viewBox="0 0 480 18"><defs><pattern id="sd" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M0 9L12 0l12 9-12 9z" fill="#FFD24A"/><path d="M6 9l6-4.500L18 9l-6 4.500z" fill="#8E0038"/><circle cx="0" cy="2.500" r="2" fill="#fff"/><circle cx="0" cy="15.500" r="2" fill="#fff"/></pattern></defs><rect width="480" height="18" fill="url(#sd)"/></svg>';return d.firstChild};
 const hero=(t,sub)=>{const h=el('div','hero');h.append(el('h1','',t),el('p','',sub),sadu());return h};
@@ -208,7 +215,7 @@ sc.append(hero('فريقك جاهز','قل لنا وش مشروعك ونجمعه
 const i=el('input');i.placeholder='وش اسم مشروعك؟';i.maxLength=40;i.value=project;i.setAttribute('aria-label','اسم المشروع');
 const w=el('div','types');TYPES.forEach(([k,,n])=>{const c=el('button','type'+(type===k?' on':''),n);c.type='button';c.onclick=()=>{type=k;[...w.children].forEach(x=>x.classList.toggle('on',x===c))};w.append(c)});
 f.append(i,el('div','lbl','نشاطك'),w,el('button','cta','يلا نبدأ'),el('div','fine',LIVE?'رسائلك يرد عليها ذكاء اصطناعي. أول ٣ رسائل مجانية.':'نسخة تجريبية: الردود مكتوبة مسبقًا، وبياناتك تبقى على جهازك.'));
-f.onsubmit=ev=>{ev.preventDefault();if(!i.value.trim()){i.classList.remove('err');void i.offsetWidth;i.classList.add('err');i.focus();return}project=i.value.trim();type=type||'other';done=[];learned=[];info={};by={};daily={};past=[];chats={'*':[['دانة','صباح الخير، معك دانة. أنا أستلم طلباتك وأوزعها.\nجاوب على أسئلة التعارف وأبني لك أفكار على مقاسك.']]};save();step=0;go('brief')};
+f.onsubmit=ev=>{ev.preventDefault();if(!i.value.trim()){i.classList.remove('err');void i.offsetWidth;i.classList.add('err');i.focus();return}project=i.value.trim();type=type||'other';done=[];learned=[];info={};by={};daily={};past=[];posts=[];box_={};chats={'*':[['دانة','صباح الخير، معك دانة. أنا أستلم طلباتك وأوزعها.\nجاوب على أسئلة التعارف وأبني لك أفكار على مقاسك.']]};save();step=0;go('brief')};
 s.append(sc)}
 const QS=()=>{const pod=isPod();return [
 ['what',pod?'وش فكرة البودكاست؟ ووش يميزه عن غيره؟':'وش تسوي بالضبط؟ ووش يميزك عن غيرك؟','اكتب كأنك تسولف مع صديق'],
@@ -250,7 +257,7 @@ function crew(){const s=screen(),sc=el('div','scroll');sc.append(hero('فريق�
   c.append(hd,bar,el('div','lbl','تعلّم '+l.length.toLocaleString('ar-EG')+'، واعتمدت له '+ok.toLocaleString('ar-EG')));
   l.slice(-3).reverse().forEach(x=>c.append(el('div','got','✓ '+x)));sc.append(c)});
  s.append(sc,tabs('crew'))}
-function tabs(on){const t=el('nav','tabs');[['list','chat','المحادثات'],['crew','team','فريقي'],['done','ok','المعتمد'],['me','me','مشروعي']].forEach(([v,ic,n])=>{const b=el('button',on===v?'on':'');b.append(svg(IC[ic]),document.createTextNode(n));b.onclick=()=>{history.replaceState(v,'');show(v)};t.append(b)});return t}
+function tabs(on){const t=el('nav','tabs');[['list','chat','المحادثات'],['cal','cal','التقويم'],['studio','star','الاستوديو'],['crew','team','فريقي'],['me','me','مشروعي']].forEach(([v,ic,n])=>{const b=el('button',on===v?'on':'');b.append(svg(IC[ic]),document.createTextNode(n));b.onclick=()=>{history.replaceState(v,'');show(v)};t.append(b)});return t}
 const last=(id,f)=>{const c=chats[id];return c&&c.length?(c[c.length-1][1].replace(/\n/g,' ')||'صورة'):f};
 function row(a,t,sub,id,role){const r=el('button','row'),d=el('div'),b=el('b','',t);if(role)b.append(el('small','',role));d.append(b,el('span','',sub));r.append(a,d);r.onclick=()=>go(id);return r}
 const today=()=>new Date().toLocaleDateString('en-CA');
@@ -275,11 +282,11 @@ const l=el('div','list');team().forEach(n=>l.append(row(av(n),n,last(n,'اضغط
 
 function me(){const s=screen(),sc=el('div','scroll');sc.append(hero(project,(TYPES.find(x=>x[0]===type)||[,,''])[2]));
 const a=el('div','card sheet');a.append(el('p','',LIVE?'محادثاتك محفوظة على جهازك، ورسائلك تُرسل إلى Claude من Anthropic عشان يرد عليك الفريق.':'هذي نسخة تجريبية: الردود مكتوبة مسبقًا. في النسخة الحقيقية تُرسل رسائلك لخدمة ذكاء اصطناعي خارجية (Claude من Anthropic)، ونطلب موافقتك قبلها.'));
-const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};done=[];learned=[];info={};by={};daily={};past=[];history.replaceState('start','');start()};const lg=el('button','link','دخول حسابك');lg.onclick=()=>loginPane(()=>{lg.textContent='تم الدخول';lg.disabled=true});if(LIVE)l.append(lg);const br=el('button','link','عدّل معلوماتك');br.onclick=()=>{step=0;go('brief')};l.append(br,e,d);sc.append(a,l);if(learned.length){const c=el('div','card');c.append(el('small','','وش تعلّم فريقك عنك'),el('p','',learned.map(x=>'• '+x).join('\n')));c.lastChild.style.whiteSpace='pre-line';sc.append(c)}s.append(sc,tabs('me'))}
+const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};done=[];learned=[];info={};by={};daily={};past=[];posts=[];box_={};history.replaceState('start','');start()};const lg=el('button','link','دخول حسابك');lg.onclick=()=>loginPane(()=>{lg.textContent='تم الدخول';lg.disabled=true});if(LIVE)l.append(lg);const br=el('button','link','عدّل معلوماتك');br.onclick=()=>{step=0;go('brief')};l.append(br,e,d);sc.append(a,l);if(learned.length){const c=el('div','card');c.append(el('small','','وش تعلّم فريقك عنك'),el('p','',learned.map(x=>'• '+x).join('\n')));c.lastChild.style.whiteSpace='pre-line';sc.append(c)}s.append(sc,tabs('me'))}
 function kept(){const s=screen(),sc=el('div','scroll');sc.append(hero('المعتمد','الشغل اللي وافقت عليه'));
 if(!done.length)sc.append(el('div','empty','ما اعتمدت شي للحين.\nإذا عجبك رد اضغط «اعتمدها».'));
 done.slice().reverse().forEach(([n,t])=>{const c=el('div','card'),btn=el('button','pill','انسخ');c.append(el('small','',n+' · '+ROLES[n]),el('p','',t),btn);btn.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>btn.textContent='انتسخ')};sc.append(c)});
-s.append(sc,tabs('done'))}
+s.append(sc,tabs('studio'))}
 const now=()=>new Date().toLocaleTimeString('ar-SA-u-nu-arab',{hour:'numeric',minute:'2-digit'});
 function chat(id,b){const grp=id==='*';chats[id]=chats[id]||[[id,'هلا، معك '+id+'. وش نشتغل عليه في «'+project+'»؟',now()]];
 const log=chats[id],s=screen(b),top=el('header','top'),back=el('button');back.setAttribute('aria-label','رجوع');back.append(svg(IC.back));back.onclick=()=>history.back();
@@ -292,7 +299,7 @@ const bubble=(msg,old)=>{const [n,t,at,img,got]=msg,w=el('div','line'+(n?'':' me
  if(img){const p=el('img');p.src=img;p.alt='صورة مرسلة';p.onload=()=>down();m.append(p)}
  if(t)m.append(document.createTextNode(t));if(got)m.append(el('div','got','✓ تعلّم: '+got));if(at)m.append(el('time','',at));w.append(m);box.append(w);if(!old)down(true)};
 const actions=()=>{box.querySelectorAll('.acts').forEach(x=>x.remove());const l=log[log.length-1];if(!l||!l[0])return;const a=el('div','acts');
- [['أقوى','أبغى أقوى من كذا'],['غيّرها','غيّرها، أبغى زاوية ثانية'],['اعتمدها',null]].forEach(([n,t])=>{const x=el('button','',n);x.onclick=()=>{if(t)return send(t,'',l[0]);done.push([l[0],l[1]]);save();x.textContent='انحفظت في المعتمد';x.disabled=true};a.append(x)});box.append(a);down(true)};
+ [['أقوى','أبغى أقوى من كذا'],['غيّرها','غيّرها، أبغى زاوية ثانية'],['اعتمدها',null]].forEach(([n,t])=>{const x=el('button','',n);x.onclick=()=>{if(t)return send(t,'',l[0]);done.push([l[0],l[1]]);save();x.textContent='انحفظت في المعتمد';x.disabled=true};a.append(x)});const j=el('button','','جدولها');j.onclick=()=>postPane({text:l[1]},()=>{j.textContent='انحطت في التقويم';j.disabled=true});a.append(j);box.append(a);down(true)};
 let queue=Promise.resolve();
 const answer=(n,text)=>{queue=queue.then(()=>new Promise(res=>{st.textContent=n+' يكتب…';const w=el('div','line'),m=el('div','m'),dt=el('span','dots');dt.append(el('i'),el('i'),el('i'));m.append(dt);if(grp)w.append(av(n,true));w.append(m);box.append(w);down(true);
  setTimeout(()=>{w.remove();const msg=[n,text(),now()];log.push(msg);save();if(box.isConnected){bubble(msg);st.textContent=sub;actions()}res()},700+Math.random()*700)}))};
@@ -329,8 +336,95 @@ function pane(n){const sh=el('div','shade'),p=el('div','pane');sh.onclick=ev=>{i
  sh.append(p);s.append(sh)}
 s.append(top,box);
 if(grp){const c=el('div','chips');team().forEach(n=>{const x=el('button','chip','@'+n);x.type='button';x.append(el('small','',ROLES[n]));x.onclick=()=>{i.value='@'+n+' '+i.value.replace(/^@\S+ /,'');i.focus()};c.append(x)});s.append(c)}
-s.append(prev,f);log.forEach(m=>bubble(m,true));requestAnimationFrame(()=>down())}
-function show(v,b){if(v==='start'||!project)start(b);else if(v==='list')list(b);else if(v==='me')me();else if(v==='done')kept();else if(v==='brief')brief(b);else if(v==='crew')crew();else chat(v,b)}
+s.append(prev,f);log.forEach(m=>bubble(m,true));if(!(log[log.length-1]||[])[1]?.startsWith('هلا، معك'))actions();requestAnimationFrame(()=>down())}
+// ===== التقويم والاستوديو =====
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const AR=n=>Number(n).toLocaleString('ar-EG',{useGrouping:false});
+const DAYS={'1-1':'رأس السنة الميلادية','1-24':'اليوم الدولي للتعليم','2-13':'اليوم العالمي للإذاعة','2-22':'يوم التأسيس','3-8':'يوم المرأة العالمي','3-11':'يوم العلم السعودي','3-20':'اليوم العالمي للسعادة','3-21':'يوم الأم، واليوم العالمي للشعر','3-27':'اليوم العالمي للمسرح','4-22':'يوم الأرض','4-23':'اليوم العالمي للكتاب','5-1':'يوم العمال','5-18':'اليوم العالمي للمتاحف','6-5':'يوم البيئة العالمي','7-30':'اليوم العالمي للصداقة','8-12':'اليوم العالمي للشباب','8-19':'اليوم العالمي للتصوير','9-21':'اليوم العالمي للسلام','9-23':'اليوم الوطني السعودي','9-27':'يوم السياحة العالمي','9-30':'اليوم العالمي للبودكاست','10-1':'اليوم العالمي للقهوة','10-5':'يوم المعلم','10-16':'يوم الأغذية العالمي','11-19':'اليوم العالمي للرجل','11-20':'يوم الطفل العالمي','12-18':'اليوم العالمي للغة العربية'};
+// المناسبات الهجرية تنحسب من تقويم أم القرى
+const HIJ={'9-1':'بداية رمضان','10-1':'عيد الفطر','12-9':'يوم عرفة','12-10':'عيد الأضحى','1-1':'رأس السنة الهجرية'};
+let hf=null;try{hf=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',timeZone:'UTC'})}catch(e){}
+const iso=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+const nice=s=>new Date(s+'T12:00:00').toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{weekday:'long',day:'numeric',month:'long'});
+function events(y,m){const o=[],n=new Date(y,m+1,0).getDate();let fri=0;
+ for(let d=1;d<=n;d++){const date=iso(y,m,d),f=DAYS[(m+1)+'-'+d];if(f)o.push([date,f]);
+  if(hf){const p=hf.formatToParts(new Date(Date.UTC(y,m,d,12))),h=HIJ[parseInt(p.find(x=>x.type==='month').value)+'-'+parseInt(p.find(x=>x.type==='day').value)];if(h)o.push([date,h,true])}
+  if(m===10&&new Date(y,m,d).getDay()===5&&++fri===4)o.push([date,'الجمعة البيضاء'])}
+ return o}
+const PLATS=['يوتيوب','تيك توك','إنستقرام','إكس','سناب','سبوتيفاي'],STAT=['مسودة','جاهز','انتشر'];
+let mon=0,calView='days',working={},failed={};
+const rich=t=>{const p=el('p','rich',t);return p};
+function loading(who){const w=el('div'),d=el('span','dots');d.append(el('i'),el('i'),el('i'));w.append(el('div','lbl',who+' يشتغل عليها…'),d);return w}
+// طلب عند الحاجة فقط: ضغطة وحدة = رد واحد
+async function make(key,agent,prompt,redraw){if(working[key])return;if(!LIVE){failed[key]='not_live';return redraw()}if(!await consent())return;working[key]=true;delete failed[key];redraw();
+ try{const [t]=learn(await ask(agent,false,[['',prompt]]),agent);box_[key]={text:t,date:today()};save()}catch(e){failed[key]=e.code||'error'}working[key]=false;redraw()}
+function errBox(key,retry){const c=failed[key],t=String(c).startsWith('trial'),w=el('div'),b=el('button','pill',t?'دخول':'حاول مرة ثانية');w.append(el('p','',c==='not_live'?'تشتغل في النسخة الحية بس.':ERR[c]||'ما وصل الرد. جرّب مرة ثانية.'),b);b.onclick=()=>t?loginPane(retry):retry();return w}
+const copyBtn=t=>{const b=el('button','chip','انسخ');b.type='button';b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>b.textContent='انتسخ')};return b};
+// ملف تقويم يضيف تذكير في الجوال
+function ics(p){const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
+ const st=p.date.replace(/-/g,'')+'T'+p.time.replace(':','')+'00';
+ const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//muhtwak//app//AR','BEGIN:VEVENT','UID:'+p.id+'@muhtwak.cc','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+st,'DURATION:PT15M','SUMMARY:'+esc('انشر على '+p.plat+': '+p.text.split('\n')[0].slice(0,60)),'DESCRIPTION:'+esc(p.text),'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:'+esc('وقت النشر'),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=el('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='muhtawak-post.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+function postPane(init,after){const sh=el('div','shade'),f=el('form','pane tall'),t=el('textarea','ans'),d=el('input'),tm=el('input'),w=el('div','types');sh.onclick=e=>{if(e.target===sh)sh.remove()};
+ let plat=init.plat||((info.where||'').split('، ').find(x=>PLATS.includes(x)))||PLATS[0];
+ t.rows=4;t.value=init.text||'';t.placeholder='وش بتنشر؟ (الكابشن أو الفكرة)';d.type='date';d.value=init.date||today();tm.type='time';tm.value=init.time||'20:00';d.style.margin=tm.style.margin='8px 0';
+ PLATS.forEach(x=>{const c=el('button','type'+(x===plat?' on':''),x);c.type='button';c.onclick=()=>{plat=x;[...w.children].forEach(y=>y.classList.toggle('on',y===c))};w.append(c)});
+ f.append(el('h2','',init.id?'تعديل المنشور':'جدولة منشور'),t,d,tm,w,el('button','cta','احفظ'));
+ f.onsubmit=e=>{e.preventDefault();if(!t.value.trim()||!d.value){t.classList.add('err');return}const p={id:init.id||Date.now().toString(36),text:t.value.trim(),date:d.value,time:tm.value||'20:00',plat,st:init.st||0};posts=posts.filter(x=>x.id!==p.id).concat(p);save();sh.remove();after&&after(p)};
+ sh.append(f);app.append(sh)}
+function postCard(p,redraw){const c=el('div','card post'+(p.st===2?' sent':'')),h=el('div','mem'),d=el('div'),st=el('button','lv',STAT[p.st]),row_=el('div','btns');
+ d.append(el('b','',p.plat),el('small','',nice(p.date)+' · '+p.time));h.append(d,st);st.onclick=()=>{p.st=(p.st+1)%3;save();redraw()};
+ const rm=el('button','chip','احذف'),ed=el('button','chip','عدّل'),al=el('button','chip','ذكّرني');
+ rm.onclick=()=>{if(confirm('نحذف المنشور من الجدول؟')){posts=posts.filter(x=>x.id!==p.id);save();redraw()}};ed.onclick=()=>postPane(p,redraw);al.onclick=()=>ics(p);
+ row_.append(al,copyBtn(p.text),ed,rm);c.append(h,el('p','',p.text),row_);return c}
+const dayPrompt=(date,name)=>'المناسبة: '+name+' يوم '+nice(date)+'. اقترح لي فكرة محتوى تربط المناسبة بمشروعي تحديدًا، مو تهنئة ولا شي ينفع لأي حساب. إذا المناسبة ما تناسبني قلها بصراحة واقترح أقرب زاوية. بدون تنسيق markdown وبهذا الشكل:\nالفكرة: سطرين\nوش ننشر: الصيغة والمنصة\nالكابشن: جاهز للنسخ\nمتى نبدأ نجهز: ';
+const yearPrompt=y=>'ابنِ لي تقويم محتوى كامل لسنة '+y+' لمشروعي. لكل شهر سطر واحد يبدأ باسم الشهر ونقطتين، وفيه: محور الشهر، ثم حملة أو سلسلة وحدة واضحة، ثم المناسبة المهمة إن وجدت، وهدف الشهر. اثنا عشر سطر بالضبط من يناير إلى ديسمبر، بدون مقدمة ولا خاتمة ولا تنسيق markdown. خل الشهور تبني على بعض.';
+const planLine=(y,m)=>{const p=box_['year'+y];if(!p)return '';const l=p.text.split('\n').find(x=>x.replace(/^[\s\-•\d.)]+/,'').startsWith(MONTHS[m]));return l?l.replace(/^[^:：]*[:：]\s*/,''):''};
+function cal(){const s=screen(),sc=el('div','scroll');const base=new Date();if(!mon&&!events(base.getFullYear(),base.getMonth()).some(e=>e[0]>=today()))mon=1;
+ const draw=()=>{const top=sc.scrollTop;sc.textContent='';const dt=new Date(base.getFullYear(),base.getMonth()+mon,1),y=dt.getFullYear(),m=dt.getMonth();
+  sc.append(hero('التقويم','مناسباتك وجدولك وخطة سنتك'));
+  const seg=el('div','seg');[['days','المناسبات'],['posts','جدولي'],['year','خطة السنة']].forEach(([k,n])=>{const b=el('button',calView===k?'on':'',n);b.onclick=()=>{calView=k;draw()};seg.append(b)});sc.append(seg);
+  if(calView==='days'){const ch=el('div','chips plain');for(let k=0;k<12;k++){const x=new Date(base.getFullYear(),base.getMonth()+k,1),b=el('button','chip'+(k===mon?' on':''),MONTHS[x.getMonth()]+(x.getMonth()===0||k===0?' '+AR(x.getFullYear()):''));b.onclick=()=>{mon=k;draw()};ch.append(b)}sc.append(ch);
+   const pl=planLine(y,m);if(pl){const c=el('div','card');c.append(el('small','','خطة '+MONTHS[m]),el('p','',pl));sc.append(c)}
+   const list_=events(y,m).filter(e=>e[0]>=today());if(!list_.length)sc.append(el('div','empty','ما فيه مناسبات باقية هالشهر.'));
+   list_.forEach(([date,name,hij])=>{const key='day'+date+name,c=el('div','card'),days=Math.round((new Date(date+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);
+    c.append(el('small','',nice(date)+(days===0?' · اليوم':' · بعد '+AR(days)+' يوم')),el('p','',name));if(hij)c.append(el('div','lbl','حسب تقويم أم القرى، وقد يتغير بالرؤية'));
+    if(working[key])c.append(loading('دانة'));else if(failed[key])c.append(errBox(key,()=>make(key,'دانة',dayPrompt(date,name),draw)));
+    else if(box_[key]){const t=box_[key].text,row_=el('div','btns'),j=el('button','chip','جدولها');j.onclick=()=>postPane({date,text:(t.split(/الكابشن\s*:/)[1]||t).split(/متى نبدأ/)[0].trim()},()=>{calView='posts';draw()});row_.append(j,copyBtn(t));c.append(rich(t),row_)}
+    else{const b=el('button','pill','اقترحوا لي');b.onclick=()=>make(key,'دانة',dayPrompt(date,name),draw);c.append(b)}
+    sc.append(c)})}
+  else if(calView==='posts'){const w=el('div','start'),add=el('button','cta','+ جدول منشور');add.onclick=()=>postPane({},draw);w.append(add,el('div','fine','التطبيق ما ينشر عنك. اضغط «ذكّرني» ويجيك تنبيه من تقويم جوالك، وبعدها انسخ وانشر.'));sc.append(w);
+   const up=posts.slice().sort((a,b)=>(a.st===2)-(b.st===2)||(a.date+a.time).localeCompare(b.date+b.time));if(!up.length)sc.append(el('div','empty','جدولك فاضي.'));up.forEach(p=>sc.append(postCard(p,draw)))}
+  else{const yr=base.getMonth()>=9?base.getFullYear()+1:base.getFullYear(),key='year'+yr,w=el('div','start');
+   if(working[key])w.append(loading('دانة'));else if(failed[key])w.append(errBox(key,()=>make(key,'دانة',yearPrompt(yr),draw)));
+   else{const b=el('button','cta',box_[key]?'ابنِ خطة جديدة':'ابنِ خطة '+AR(yr));b.onclick=()=>make(key,'دانة',yearPrompt(yr),draw);w.append(b);if(known()<3)w.append(el('div','fine','جاوب على أسئلة التعارف أول عشان تطلع الخطة على مقاسك.'))}
+   sc.append(w);if(box_[key]){MONTHS.forEach((n,m)=>{const t=planLine(yr,m);if(t){const c=el('div','card');c.append(el('small','',n+' '+AR(yr)),el('p','',t));sc.append(c)}});if(!MONTHS.some((n,m)=>planLine(yr,m))){const c=el('div','card');c.append(rich(box_[key].text));sc.append(c)}}}
+  sc.scrollTop=top};
+ draw();s.append(sc,tabs('cal'))}
+const NOFMT=' بدون تنسيق markdown، عناوين قصيرة وكلام عملي بدون حشو.';
+const TOOLS=[
+['p360','دانة','خطة ٣٦٠','تموضعك، محاور المحتوى، دور كل منصة، وكيف تقيس','ابنِ لي خطة محتوى رقمي متكاملة: ١) التموضع بجملة ٢) ثلاث أو أربع محاور محتوى مع مثال لكل محور ٣) دور كل منصة أستخدمها وصيغتها ٤) إيقاع أسبوعي واقعي على قدرتي ٥) كيف أكبر الجمهور بدون إعلانات ثم بإعلانات ٦) وش أقيس كل أسبوع ومتى أغير. لا تخترع أرقام.'],
+['collab','جود','تعاون مع براندات','مين تتعاون معه، وش يستفيد، ورسالة جاهزة','اقترح لي خمس أفكار تعاون مع براندات ثانية. لكل فكرة: نوع البراند ولماذا جمهوره يشبه جمهوري، فكرة التعاون نفسها (مو إعلان مقروء)، وش أستفيد ووش يستفيد، وكيف أبدأ. بعدها رسالة تواصل قصيرة جاهزة لأقوى وحدة. لا تقول إن أي براند وافق أو عنده ميزانية، ونبهني لمتطلبات الإعلان المدفوع في السعودية.'],
+['sponsor','لمى','ملف الرعاة','عرض جاهز ترسله لراعي محتمل','اكتب لي ملف رعاية مختصر: مين إحنا، مين جمهورنا، ثلاث باقات رعاية وش يأخذ الراعي في كل وحدة، وليش إحنا. أي رقم ما تعرفه اتركه بين قوسين عشان أعبيه.'],
+['week','دانة','جدول الأسبوع','أيام وأوقات ومحتوى جاهز للتنفيذ','اعطني جدول نشر لهذا الأسبوع: اليوم، المنصة، المحتوى، أول جملة. بس اللي أقدر أنتجه فعلًا.'],
+['reels','زياد','مقاطع قصيرة','عشر أفكار ريلز وتيك توك بهوكاتها','عشر أفكار مقاطع قصيرة، كل وحدة بهوك أول ثانيتين بالنص ووش يصير بعده. متنوعة ما تشبه بعض.'],
+['voice','رنا','هوية وصوت','كيف تتكلم، ووش ما تقوله أبدًا','حدد لي صوت البراند: ثلاث صفات، أمثلة لجمل نقولها وجمل ما نقولها، وجملة تعريف وحدة للبايو.'],
+['seo','عمر','الظهور بالبحث','عناوين ووصف وكلمات يدور عليها جمهورك','ساعدني أطلع في البحث داخل المنصات وقوقل: كلمات وعبارات محتمل يبحث فيها جمهوري، صيغة للعنوان، ووصف جاهز. وضّح إنها تقديرية وكيف أتأكد منها.'],
+['crowd','وليد','الجمهور والأزمات','ردود جاهزة وقواعد وقت المشاكل','اكتب لي دليل ردود: ردود على المدح والسؤال والانتقاد والإساءة، ووش نسوي لو انتشر مقطع ضدنا.']];
+function studio(){const s=screen(),sc=el('div','scroll');
+ const draw=()=>{const top=sc.scrollTop;sc.textContent='';sc.append(hero('استوديو ٣٦٠','كل جوانب محتواك، وكل وحدة عند موظفها'));
+  const w=el('div','start'),a=el('button','cta','المعتمد ('+AR(done.length)+')');a.onclick=()=>go('done');w.append(a);
+  const up=el('button','link','اقرأ أرقامي مع سعد (أرسل له صورة الإحصائيات)');up.onclick=()=>go('سعد');w.append(up);sc.append(w);
+  TOOLS.forEach(([k,who,title,sub,prompt])=>{const key='tool_'+k,c=el('div','card');c.append(el('small','',who+' · '+ROLES[who]),el('p','ttl',title),el('div','lbl',sub));
+   const run=()=>make(key,who,prompt+NOFMT,draw);
+   if(working[key])c.append(loading(who));else if(failed[key])c.append(errBox(key,run));
+   else if(box_[key]){const t=box_[key].text,det=el('details'),row_=el('div','btns'),j=el('button','chip','جدولها'),again=el('button','chip','سووها من جديد'),talk=el('button','chip','ناقشه');det.append(el('summary','','اعرض الشغل'),rich(t));
+    j.onclick=()=>postPane({text:t},()=>{calView='posts';go('cal')});again.onclick=run;talk.onclick=()=>{(chats[who]=chats[who]||[]).push([who,t,now()]);save();go(who)};row_.append(talk,copyBtn(t),j,again);c.append(det,row_)}
+   else{const b=el('button','pill','اشتغلوا عليها');b.onclick=run;c.append(b)}
+   sc.append(c)});sc.scrollTop=top};
+ draw();s.append(sc,tabs('studio'))}
+
+function show(v,b){if(v==='start'||!project)start(b);else if(v==='list')list(b);else if(v==='me')me();else if(v==='done')kept();else if(v==='cal')cal();else if(v==='studio')studio();else if(v==='brief')brief(b);else if(v==='crew')crew();else chat(v,b)}
 function go(v){history.pushState(v,'');show(v)}
 addEventListener('popstate',e=>show(e.state||'list',true));
 // الكيبورد والسحب للرجوع
