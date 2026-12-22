@@ -17,6 +17,7 @@ a{color:#C2004E}select{font:inherit;min-height:40px;border:1px solid #FFE0EC;bor
 <h1>البراندات والاشتراكات</h1>
 <div class="stats"><div><b id="n">–</b>براند مسجّل</div><div><b id="r">–</b>طلب اشتراك</div><div><b id="p">–</b>مشترك</div><div><b id="t">–</b>جهاز جرّب مجانًا</div><div><b id="s">–</b>صرف الشهر (دولار)</div></div>
 <div class="scroll"><table><thead><tr><th>البراند</th><th>الإيميل</th><th>الجوال</th><th>سجّل</th><th>طلب</th><th>الشغل</th><th>الاشتراك</th></tr></thead><tbody id="rows"></tbody></table></div>
+<section class="lab"><h2>البلاغات والرسائل</h2><div id="reps" class="muted">ما فيه شي.</div></section>
 <section class="lab"><h2>مختبر محتواك</h2><div class="muted" id="lpair"></div>
 <div class="stats"><div><b id="lx">–</b>مثال مدروس</div><div><b id="ld">–</b>تعبير في قاموس اللهجة</div><div><b id="lt">–</b>ترند آخر يومين</div><div><b id="lr">–</b>آخر جولة</div></div>
 <h3 style="font-weight:400">تقرير الأسبوع</h3><div class="rep" id="lrep">ما فيه تقرير للحين.</div>
@@ -32,6 +33,7 @@ const d=ts=>ts?new Date(ts*1000).toLocaleDateString('ar-SA-u-ca-gregory'):'—';
 async function load(){const r=await fetch('/api/admin.php',{credentials:'same-origin',cache:'no-store'});if(r.status===401){location.href='/#login';return;}if(r.status===403){document.querySelector('.w').textContent='هذي الصفحة للأدمن بس. ادخل بالإيميل المكتوب في ADMIN_EMAILS.';return;}const j=await r.json();
  const P=j.plans,live=a=>a.plan==='pro'||(!!P[a.plan]&&(+a.plan_since+j.days*86400)*1000>Date.now());
  $('n').textContent=j.accounts.length;$('r').textContent=j.accounts.filter(a=>+a.sub_requested).length;$('p').textContent=j.accounts.filter(live).length;$('t').textContent=j.trials;$('s').textContent=j.spent+' / '+j.budget;
+ const rp=$('reps');if(j.reports.length){rp.textContent='';j.reports.forEach(x=>{const box=document.createElement('div');box.className='it';const h=document.createElement('div');h.className='muted';h.textContent=[x.kind==='content'?'بلاغ عن رد'+(x.agent?' من '+x.agent:''):'رسالة',x.email||'بدون إيميل',d(x.created)].join(' · ');const p=document.createElement('p');p.textContent=x.text;box.append(h,p);rp.appendChild(box);});}
  const tb=$('rows');tb.textContent='';
  j.accounts.forEach(a=>{const tr=document.createElement('tr');if(+a.sub_requested)tr.className='req';
   [a.brand,a.email,a.phone||'—',d(a.created),+a.sub_requested?d(a.sub_requested)+(P[a.sub_plan]?' · '+P[a.sub_plan].name:''):'—',String(a.works)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});

@@ -106,6 +106,8 @@ textarea.ans:focus,textarea.ans.err{border-color:var(--p)}
 .post.sent{opacity:.55}.post p{white-space:pre-line}
 .pane.tall{max-height:88%;overflow-y:auto}.pane.tall input{width:100%}
 details summary{color:var(--p);cursor:pointer;font-size:15px;padding:4px 0}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0 12px}.pane .agree input{width:20px;min-width:20px;height:20px;flex:none;margin:3px 0 0;padding:0;box-shadow:none}.agree span{flex:1}.lnk{color:var(--p);text-decoration:underline;font-size:inherit;padding:0}
+.doc{position:absolute;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}.doc .pill{align-self:flex-start;margin:10px}.doc iframe{flex:1;border:0;width:100%}
 @keyframes up{from{transform:translateY(100%)}}
 .empty{text-align:center;color:var(--mute);padding:40px 30px;line-height:2}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -182,11 +184,37 @@ const LIVE=/(^|\.)muhtwak\.cc$/.test(location.hostname);
 let agreed=false;try{agreed=localStorage.getItem('mk-ai-ok')==='1'}catch(e){}
 function consent(){return new Promise(res=>{if(agreed)return res(true);const sh=el('div','shade'),p=el('div','pane'),ok=el('button','cta','موافق، كمّل'),no=el('button','link','لا');no.style.textAlign='center';
  p.append(el('h2','','قبل ما تبدأ'),el('p','','رسائلك وصورك ووصف مشروعك تُرسل إلى Claude من شركة Anthropic عشان يرد عليك الفريق. لا ترسل معلومات سرية أو صور أشخاص بدون إذنهم.'),ok,no);
+ const pl=el('button','link','سياسة الخصوصية');pl.style.textAlign='center';pl.onclick=()=>doc_('privacy');p.append(pl);
  ok.onclick=()=>{agreed=true;try{localStorage.setItem('mk-ai-ok','1')}catch(e){}sh.remove();res(true)};no.onclick=()=>{sh.remove();res(false)};sh.append(p);app.append(sh)})}
-function loginPane(after){const sh=el('div','shade'),p=el('form','pane'),m=el('input'),w=el('input'),go_=el('button','cta','دخول'),msg=el('p','','');sh.onclick=e=>{if(e.target===sh)sh.remove()};
- m.type='email';m.placeholder='الإيميل';m.autocomplete='username';w.type='password';w.placeholder='كلمة المرور';w.autocomplete='current-password';m.style.marginBottom=w.style.marginBottom='10px';msg.style.marginTop='10px';
- p.append(el('h2','','دخول حسابك'),el('p','','نفس حساب براندك في الموقع'),m,w,go_,msg);
- p.onsubmit=async e=>{e.preventDefault();msg.textContent='لحظة…';try{const r=await fetch('/api/account.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'login',email:m.value,password:w.value})});if(r.ok){sh.remove();after&&after()}else msg.textContent=r.status===429?'محاولات كثيرة، جرّب بعد شوي.':'الإيميل أو كلمة المرور غلط.'}catch(x){msg.textContent='ما قدرت أتصل.'}};
+const post_=(d)=>fetch('/api/account.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+function field(type,ph,auto,val){const x=el('input');x.type=type;x.placeholder=ph;x.autocomplete=auto;x.setAttribute('aria-label',ph);x.value=val||'';x.style.marginBottom='10px';return x}
+function loginPane(after,isNew){const sh=el('div','shade'),p=el('form','pane tall'),br=field('text','اسم البراند','organization',project),m=field('email','الإيميل','username'),ph=field('tel','الجوال (اختياري)','tel'),w=field('password','',''),go_=el('button','cta',''),sw=el('button','link',''),h=el('h2'),sub=el('p'),msg=el('p','','');
+ sh.onclick=e=>{if(e.target===sh)sh.remove()};p.noValidate=true;sw.type='button';sw.style.textAlign='center';msg.style.marginTop='10px';
+ const paint=()=>{h.textContent=isNew?'حساب جديد':'دخول حسابك';sub.textContent=isNew?'اسم براندك ومعلوماتك خاصة ولا تظهر لأحد':'نفس حساب براندك في الموقع';br.hidden=ph.hidden=!isNew;ag.style.display=isNew?'':'none';br.style.display=ph.style.display=isNew?'':'none';w.placeholder=isNew?'كلمة المرور (٨ خانات أو أكثر)':'كلمة المرور';w.setAttribute('aria-label',w.placeholder);w.autocomplete=isNew?'new-password':'current-password';go_.textContent=isNew?'سجّل':'دخول';sw.textContent=isNew?'عندي حساب، أبغى أدخل':'ما عندك حساب؟ سجّل جديد';msg.textContent=''};
+ sw.onclick=()=>{isNew=!isNew;paint()};
+ const ag=el('label','agree'),ck=el('input');ck.type='checkbox';const l1=el('button','lnk','الشروط والأحكام'),l2=el('button','lnk','سياسة الخصوصية');l1.type=l2.type='button';l1.onclick=()=>doc_('terms');l2.onclick=()=>doc_('privacy');const t_=el('span');t_.append('أوافق على ',l1,' و',l2);ag.append(ck,t_);
+ p.append(h,sub,br,m,ph,w,ag,go_,msg,sw);
+ p.onsubmit=async e=>{e.preventDefault();
+  if(isNew&&br.value.trim().length<2){msg.textContent='اكتب اسم البراند.';return}
+  if(!m.value.includes('@')){msg.textContent='اكتب الإيميل صح.';return}
+  if(isNew&&w.value.length<8){msg.textContent='كلمة المرور لازم ٨ خانات أو أكثر.';return}
+  if(isNew&&!ck.checked){msg.textContent='وافق على الشروط وسياسة الخصوصية.';return}
+  msg.textContent='لحظة…';go_.disabled=true;
+  try{const r=await post_(isNew?{a:'signup',email:m.value.trim(),password:w.value,brand:br.value.trim(),phone:ph.value.trim(),profile:{name:br.value.trim(),type,what:info.what||'',audience:info.audience||''}}:{a:'login',email:m.value.trim(),password:w.value});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok){sh.remove();if(isNew)alert('تم التسجيل. أرسلنا رابط تأكيد على إيميلك.');after&&after()}
+   else msg.textContent=r.status===429?'محاولات كثيرة، جرّب بعد شوي.':j.error==='exists'?'هالإيميل مسجّل من قبل. ادخل فيه.':j.error==='email'?'اكتب الإيميل صح.':isNew?'ما تم التسجيل. راجع البيانات.':'الإيميل أو كلمة المرور غلط.'}
+  catch(x){msg.textContent='ما قدرت أتصل.'}go_.disabled=false};
+ paint();sh.append(p);app.append(sh)}
+// صفحات الموقع تنفتح فوق التطبيق بزر رجوع
+function doc_(n){const sh=el('div','doc'),x=el('button','pill','رجوع'),f=el('iframe');f.src='/'+n+'.html';f.title=n;x.onclick=()=>sh.remove();sh.append(x,f);app.append(sh)}
+function reportPane(agent,reply){const sh=el('div','shade'),p=el('form','pane'),t=el('textarea','ans'),go_=el('button','cta','أرسل البلاغ'),msg=el('p','','');sh.onclick=e=>{if(e.target===sh)sh.remove()};t.rows=3;t.placeholder='وش المشكلة في هالرد؟';msg.style.marginTop='10px';
+ p.append(el('h2','','بلّغ عن رد'),t,go_,msg);p.onsubmit=async e=>{e.preventDefault();msg.textContent='لحظة…';try{const r=await fetch('/api/report.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'content',agent,text:(t.value.trim()||'بدون تفاصيل')+'\n— الرد —\n'+reply.slice(0,1500)})});if(r.ok){go_.disabled=true;msg.textContent='وصلنا البلاغ، بنراجعه.'}else msg.textContent='ما انرسل، جرّب بعد شوي.'}catch(x){msg.textContent='ما قدرت أتصل.'}};sh.append(p);app.append(sh)}
+function deletePane(){const sh=el('div','shade'),p=el('form','pane'),w=field('password','كلمة المرور','current-password'),go_=el('button','cta','احذف حسابي نهائيًا'),msg=el('p','','');sh.onclick=e=>{if(e.target===sh)sh.remove()};msg.style.marginTop='10px';
+ p.append(el('h2','','حذف الحساب'),el('p','','ينحذف حسابك وكل الشغل المحفوظ فيه، وما يرجع.'),w,go_,msg);
+ p.onsubmit=async e=>{e.preventDefault();if(!w.value){msg.textContent='اكتب كلمة المرور.';return}msg.textContent='لحظة…';
+  try{const r=await post_({a:'delete_account',password:w.value});const j=await r.json().catch(()=>({}));
+   if(r.ok){sh.remove();alert('انحذف حسابك.')}else msg.textContent=j.error==='signed_out'?'سجّل دخولك أول.':j.error==='wrong'?'كلمة المرور غلط.':'ما انحذف، جرّب مرة ثانية.'}catch(x){msg.textContent='ما قدرت أتصل.'}};
  sh.append(p);app.append(sh)}
 const ERR={trial_done:'خلصت رسائلك المجانية. ادخل بحسابك المشترك وكمّل.',trial_agent:'التجربة المجانية مع موظف واحد بس. ادخل بحسابك المشترك عشان تكلم الكل.',budget:'وصلنا حد الصرف لهالشهر.',rate_limited:'رسائل كثيرة ورا بعض، جرّب بعد شوي.',too_long:'المحادثة طالت. امسح البيانات وابدأ من جديد.',not_configured:'الخدمة مو مفعّلة للحين.'};
 function system(n,grp){const t=(TYPES.find(x=>x[0]===type)||[,,''])[2];
@@ -282,7 +310,8 @@ const l=el('div','list');team().forEach(n=>l.append(row(av(n),n,last(n,'اضغط
 
 function me(){const s=screen(),sc=el('div','scroll');sc.append(hero(project,(TYPES.find(x=>x[0]===type)||[,,''])[2]));
 const a=el('div','card sheet');a.append(el('p','',LIVE?'محادثاتك محفوظة على جهازك، ورسائلك تُرسل إلى Claude من Anthropic عشان يرد عليك الفريق.':'هذي نسخة تجريبية: الردود مكتوبة مسبقًا. في النسخة الحقيقية تُرسل رسائلك لخدمة ذكاء اصطناعي خارجية (Claude من Anthropic)، ونطلب موافقتك قبلها.'));
-const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};done=[];learned=[];info={};by={};daily={};past=[];posts=[];box_={};history.replaceState('start','');start()};const lg=el('button','link','دخول حسابك');lg.onclick=()=>loginPane(()=>{lg.textContent='تم الدخول';lg.disabled=true});if(LIVE)l.append(lg);if(!NATIVE){const pk=el('button','link','الباقات');pk.onclick=plansPane;l.append(pk)}const br=el('button','link','عدّل معلوماتك');br.onclick=()=>{step=0;go('brief')};l.append(br,e,d);sc.append(a,l);if(learned.length){const c=el('div','card');c.append(el('small','','وش تعلّم فريقك عنك'),el('p','',learned.map(x=>'• '+x).join('\n')));c.lastChild.style.whiteSpace='pre-line';sc.append(c)}s.append(sc,tabs('me'))}
+const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};done=[];learned=[];info={};by={};daily={};past=[];posts=[];box_={};history.replaceState('start','');start()};const lg=el('button','link','دخول حسابك');lg.onclick=()=>loginPane(()=>{lg.textContent='تم الدخول';lg.disabled=true});if(LIVE){const su=el('button','link','حساب جديد');su.onclick=()=>loginPane(null,true);const rm=el('button','link','حذف حسابي');rm.onclick=deletePane;l.append(lg,su,rm);if(agreed){const rv=el('button','link','إلغاء موافقة الذكاء الاصطناعي');rv.onclick=()=>{agreed=false;try{localStorage.removeItem('mk-ai-ok')}catch(x){}rv.textContent='انلغت الموافقة';rv.disabled=true};l.append(rv)}}
+[['privacy','سياسة الخصوصية'],['terms','الشروط والأحكام'],['support','تواصل معنا']].forEach(([n,t])=>{const b=el('button','link',t);b.onclick=()=>doc_(n);l.append(b)});if(!NATIVE){const pk=el('button','link','الباقات');pk.onclick=plansPane;l.append(pk)}const br=el('button','link','عدّل معلوماتك');br.onclick=()=>{step=0;go('brief')};l.append(br,e,d);sc.append(a,l);if(learned.length){const c=el('div','card');c.append(el('small','','وش تعلّم فريقك عنك'),el('p','',learned.map(x=>'• '+x).join('\n')));c.lastChild.style.whiteSpace='pre-line';sc.append(c)}s.append(sc,tabs('me'))}
 function kept(){const s=screen(),sc=el('div','scroll');sc.append(hero('المعتمد','الشغل اللي وافقت عليه'));
 if(!done.length)sc.append(el('div','empty','ما اعتمدت شي للحين.\nإذا عجبك رد اضغط «اعتمدها».'));
 done.slice().reverse().forEach(([n,t])=>{const c=el('div','card'),btn=el('button','pill','انسخ');c.append(el('small','',n+' · '+ROLES[n]),el('p','',t),btn);btn.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>btn.textContent='انتسخ')};sc.append(c)});
@@ -299,7 +328,7 @@ const bubble=(msg,old)=>{const [n,t,at,img,got]=msg,w=el('div','line'+(n?'':' me
  if(img){const p=el('img');p.src=img;p.alt='صورة مرسلة';p.onload=()=>down();m.append(p)}
  if(t)m.append(document.createTextNode(t));if(got)m.append(el('div','got','✓ تعلّم: '+got));if(at)m.append(el('time','',at));w.append(m);box.append(w);if(!old)down(true)};
 const actions=()=>{box.querySelectorAll('.acts').forEach(x=>x.remove());const l=log[log.length-1];if(!l||!l[0])return;const a=el('div','acts');
- [['أقوى','أبغى أقوى من كذا'],['غيّرها','غيّرها، أبغى زاوية ثانية'],['اعتمدها',null]].forEach(([n,t])=>{const x=el('button','',n);x.onclick=()=>{if(t)return send(t,'',l[0]);done.push([l[0],l[1]]);save();x.textContent='انحفظت في المعتمد';x.disabled=true};a.append(x)});const j=el('button','','جدولها');j.onclick=()=>postPane({text:l[1]},()=>{j.textContent='انحطت في التقويم';j.disabled=true});a.append(j);box.append(a);down(true)};
+ [['أقوى','أبغى أقوى من كذا'],['غيّرها','غيّرها، أبغى زاوية ثانية'],['اعتمدها',null]].forEach(([n,t])=>{const x=el('button','',n);x.onclick=()=>{if(t)return send(t,'',l[0]);done.push([l[0],l[1]]);save();x.textContent='انحفظت في المعتمد';x.disabled=true};a.append(x)});const j=el('button','','جدولها');j.onclick=()=>postPane({text:l[1]},()=>{j.textContent='انحطت في التقويم';j.disabled=true});a.append(j);const rp=el('button','','بلّغ');rp.onclick=()=>reportPane(l[0],l[1]);a.append(rp);box.append(a);down(true)};
 let queue=Promise.resolve();
 const answer=(n,text)=>{queue=queue.then(()=>new Promise(res=>{st.textContent=n+' يكتب…';const w=el('div','line'),m=el('div','m'),dt=el('span','dots');dt.append(el('i'),el('i'),el('i'));m.append(dt);if(grp)w.append(av(n,true));w.append(m);box.append(w);down(true);
  setTimeout(()=>{w.remove();const msg=[n,text(),now()];log.push(msg);save();if(box.isConnected){bubble(msg);st.textContent=sub;actions()}res()},700+Math.random()*700)}))};
@@ -428,6 +457,7 @@ function studio(){const s=screen(),sc=el('div','scroll');
 const NATIVE=!!window.Capacitor;
 const PKGS=[['start','البداية','٩٩','موظف واحد تختاره، التقويم والجدولة، ١٥٠ رد'],['team','الفريق','٢٩٩','دانة وفريقك، استوديو ٣٦٠، خطة السنة، التعاون مع البراندات، ٦٠٠ رد'],['agency','الوكالة','٧٩٩','الموظفين الـ٣٦ كلهم، ٣ مشاريع قريبًا، ٢٠٠٠ رد']];
 Object.assign(ERR,{plan_limit:'خلص رصيد باقتك لهالشهر.',plan_agent:'وصلت عدد الموظفين في باقتك. رقّ الباقة عشان تكلم غيرهم.',plan_expired:'انتهت باقتك. جددها عشان تكمّل.'});
+if(NATIVE)Object.assign(ERR,{plan_agent:'هالموظف مو ضمن حسابك الحالي.',plan_expired:'انتهت مدة حسابك.',plan_limit:'خلصت ردود هالشهر.',trial_done:'خلصت رسائلك المجانية.',trial_agent:'التجربة المجانية مع موظف واحد بس.'});
 function gate(code,retry){const c=String(code);if(c.startsWith('trial'))return ['دخول',()=>loginPane(retry)];if(c.startsWith('plan_')&&!NATIVE)return ['الباقات',plansPane];return ['حاول مرة ثانية',retry]}
 function plansPane(){const sh=el('div','shade'),p=el('div','pane tall');sh.onclick=e=>{if(e.target===sh)sh.remove()};p.append(el('h2','','الباقات'));
  PKGS.forEach(([k,n,pr,txt])=>{const c=el('div','card'),b=el('button','pill','اطلبها'),msg=el('div','lbl','');
@@ -436,7 +466,7 @@ function plansPane(){const sh=el('div','shade'),p=el('div','pane tall');sh.oncli
     if(r.ok){b.textContent='وصلنا طلبك';msg.textContent='بنتواصل معك على إيميلك عشان نفعّلها.';return}
     b.disabled=false;msg.textContent='';if(r.status===401)loginPane(ask_);else msg.textContent='ما انرسل، جرّب مرة ثانية.'}catch(e){b.disabled=false;msg.textContent='ما قدرت أتصل.'}};
   b.onclick=()=>LIVE?ask_():(msg.textContent='تشتغل في النسخة الحية بس.');p.append(c)});
- const a=el('a','link','ما عندك حساب؟ سجّل من الموقع');a.href='/';p.append(a);sh.append(p);app.append(sh)}
+ const a=el('button','link','ما عندك حساب؟ سجّل');a.onclick=()=>loginPane(null,true);p.append(a);sh.append(p);app.append(sh)}
 
 function show(v,b){if(v==='start'||!project)start(b);else if(v==='list')list(b);else if(v==='me')me();else if(v==='done')kept();else if(v==='cal')cal();else if(v==='studio')studio();else if(v==='brief')brief(b);else if(v==='crew')crew();else chat(v,b)}
 function go(v){history.pushState(v,'');show(v)}

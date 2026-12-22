@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تواصل معنا — محتواك</title>
+<style>body{margin:0;font:17px/1.9 'Noto Kufi Arabic',system-ui,sans-serif;color:#1F1414;background:#fff}main{max-width:720px;margin:0 auto;padding:28px 18px 60px}h1{font-weight:400;color:#C2004E;font-size:30px}h2{font-weight:400;font-size:21px;margin:28px 0 4px}a{color:#C2004E}small{color:#7A3D57}</style></head><body><main>
+<h1>تواصل معنا</h1><small>آخر تحديث: ٢٢ ديسمبر ٢٠٢٦</small>
+
+<p>سؤال، مشكلة، أو طلب يخص بياناتك؟ اكتب لنا ونرد على إيميلك.</p>
+<form id="f"><input id="e" type="email" placeholder="إيميلك" aria-label="إيميلك" required><textarea id="t" rows="6" placeholder="وش عندك؟" aria-label="رسالتك" required></textarea><button>أرسل</button><p id="m" role="status"></p></form>
+<style>input,textarea,button{font:inherit;width:100%;box-sizing:border-box;border-radius:18px;padding:12px 16px;margin:6px 0;border:1px solid #FFD1E0}button{background:#C2004E;color:#fff;border:none;cursor:pointer}</style>
+<script>f.onsubmit=async ev=>{ev.preventDefault();m.textContent='لحظة…';try{const r=await fetch('/api/report.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'support',email:e.value,text:t.value})});m.textContent=r.ok?'وصلتنا رسالتك.':'ما انرسلت، جرّب بعد شوي.';if(r.ok)f.reset()}catch(x){m.textContent='ما قدرت أتصل.'}}</script>
+
+</main></body></html>

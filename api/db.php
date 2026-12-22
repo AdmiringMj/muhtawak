@@ -19,7 +19,8 @@ function db(){
    CREATE INDEX IF NOT EXISTS work_acc ON work(account_id,created);
    CREATE TABLE IF NOT EXISTS tokens(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,kind TEXT NOT NULL,hash TEXT UNIQUE NOT NULL,expires INTEGER NOT NULL,used INTEGER NOT NULL DEFAULT 0);
    CREATE TABLE IF NOT EXISTS trials(ip TEXT PRIMARY KEY,agent TEXT NOT NULL,used INTEGER NOT NULL DEFAULT 0,created INTEGER NOT NULL);
-   CREATE TABLE IF NOT EXISTS lessons(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,agent TEXT NOT NULL,lesson TEXT NOT NULL,created INTEGER NOT NULL,UNIQUE(account_id,agent,lesson));");
+   CREATE TABLE IF NOT EXISTS lessons(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,agent TEXT NOT NULL,lesson TEXT NOT NULL,created INTEGER NOT NULL,UNIQUE(account_id,agent,lesson));
+   CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY,account_id INTEGER REFERENCES accounts(id) ON DELETE CASCADE,kind TEXT NOT NULL,email TEXT,agent TEXT,text TEXT NOT NULL,created INTEGER NOT NULL);");
   $cols=array_column($pdo->query('PRAGMA table_info(accounts)')->fetchAll(),'name');
   if(!in_array('verified',$cols,true))$pdo->exec('ALTER TABLE accounts ADD COLUMN verified INTEGER NOT NULL DEFAULT 0');
   if(!in_array('plan',$cols,true))$pdo->exec("ALTER TABLE accounts ADD COLUMN plan TEXT NOT NULL DEFAULT 'none'");
