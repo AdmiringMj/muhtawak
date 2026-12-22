@@ -98,6 +98,7 @@ textarea.ans:focus,textarea.ans.err{border-color:var(--p)}
 .two{display:flex;justify-content:space-between}.two .link{width:auto;padding:8px}
 .mem{display:flex;gap:12px;align-items:center}.mem>div:nth-child(2){flex:1;min-width:0}.mem b{display:block;font-size:17px}.mem small{display:block;color:var(--mute)}
 .lv{background:var(--y);border-radius:99px;padding:4px 11px;font-size:12px;white-space:nowrap}
+.idea p{white-space:pre-line}.idea .two{align-items:center}
 @keyframes up{from{transform:translateY(100%)}}
 .empty{text-align:center;color:var(--mute);padding:40px 30px;line-height:2}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -119,9 +120,9 @@ other:[['رنا','هوية صوت البراند ورسائله'],['دانة','�
 const TYPES=[['cafe','☕','مطعم أو كافيه'],['store','🛍️','متجر إلكتروني'],['realestate','🏠','عقار'],['creator','🎬','صانع محتوى'],['podcast','🎙️','بودكاست'],['sport','⚽','نادي أو رياضة'],['events','🎉','فعاليات وترفيه'],['corp','🏢','شركة أو جهة حكومية'],['media','📰','إعلام وأخبار'],['edu','📚','تعليم وأطفال'],['other','✨','شي ثاني']];
 const ROLES={"فهد": "كاتب محتوى يوتيوب", "ريم": "كاتبة محتوى ترفيهي", "سارة": "محررة أخبار", "بدر": "صحفي استقصائي", "عبدالله": "كاتب وثائقيات", "خالد": "كاتب محتوى مؤسسي", "تركي": "كاتب محتوى رياضي", "لمى": "كاتبة إعلانات", "هيفاء": "كاتبة سيناريو", "ناصر": "معدّ بودكاست", "عمر": "كاتب مقالات ومحتوى SEO", "إبراهيم": "كاتب خطابات وكلمات رسمية", "منيرة": "كاتبة محتوى المواسم", "مشعل": "كاتب شيلات وقصائد", "شهد": "كاتبة محتوى أطفال", "حمد": "كاتب محتوى تعليمي", "أريج": "كاتبة محتوى مطاعم وكافيهات", "لين": "كاتبة محتوى سياحة وفعاليات", "ياسر": "كاتب محتوى عقاري", "وليد": "كاتب ردود العملاء وبيانات الأزمات", "هند": "مترجمة ومعرّبة", "مشاعل": "مدققة لغوية", "راكان": "محلل ترندات تيك توك", "دانة": "مخططة محتوى", "رنا": "استراتيجية براند", "جود": "مديرة حملات مؤثرين", "سعد": "محلل أداء ومنافسين", "نورة": "مصممة جرافيك", "طلال": "مصمم هويات وشعارات", "ماجد": "مصمم موشن جرافيك", "زياد": "مونتير ريلز وتيك توك", "فيصل": "مخرج فيديو AI", "غادة": "رسامة ستوريبورد", "هتون": "مصورة منتجات", "سلطان": "معلّق صوتي", "معاذ": "مؤلف موسيقى ومؤثرات صوتية"};
 const app=document.getElementById('app');
-let project='',type='',chats={},done=[],learned=[],info={},by={};
-try{const s=JSON.parse(localStorage.getItem('mk-app')||'{}');project=s.project||'';type=s.type||'';chats=s.chats||{};done=s.done||[];learned=s.learned||[];info=s.info||{};by=s.by||{}}catch(e){}
-const save=()=>{const put=c=>localStorage.setItem('mk-app',JSON.stringify({project,type,chats:c,done,learned,info,by}));try{put(chats)}catch(e){try{put(JSON.parse(JSON.stringify(chats,(k,v)=>typeof v==='string'&&v.startsWith('data:')?'':v)))}catch(x){}}};
+let project='',type='',chats={},done=[],learned=[],info={},by={},daily={},past=[];
+try{const s=JSON.parse(localStorage.getItem('mk-app')||'{}');project=s.project||'';type=s.type||'';chats=s.chats||{};done=s.done||[];learned=s.learned||[];info=s.info||{};by=s.by||{};daily=s.daily||{};past=s.past||[]}catch(e){}
+const save=()=>{const put=c=>localStorage.setItem('mk-app',JSON.stringify({project,type,chats:c,done,learned,info,by,daily,past}));try{put(chats)}catch(e){try{put(JSON.parse(JSON.stringify(chats,(k,v)=>typeof v==='string'&&v.startsWith('data:')?'':v)))}catch(x){}}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const isPod=()=>type==='podcast'||/بودكاست|بودكست|podcast/i.test(project);
 const team=()=>{let l=(TEAM[type==='other'&&isPod()?'podcast':type]||TEAM.other).map(x=>x[0]).filter(n=>n!=='دانة');if(isPod())l=['ناصر',...l.filter(n=>n!=='ناصر')];return ['دانة',...l].slice(0,5)};
@@ -207,7 +208,7 @@ sc.append(hero('فريقك جاهز','قل لنا وش مشروعك ونجمعه
 const i=el('input');i.placeholder='وش اسم مشروعك؟';i.maxLength=40;i.value=project;i.setAttribute('aria-label','اسم المشروع');
 const w=el('div','types');TYPES.forEach(([k,,n])=>{const c=el('button','type'+(type===k?' on':''),n);c.type='button';c.onclick=()=>{type=k;[...w.children].forEach(x=>x.classList.toggle('on',x===c))};w.append(c)});
 f.append(i,el('div','lbl','نشاطك'),w,el('button','cta','يلا نبدأ'),el('div','fine',LIVE?'رسائلك يرد عليها ذكاء اصطناعي. أول ٣ رسائل مجانية.':'نسخة تجريبية: الردود مكتوبة مسبقًا، وبياناتك تبقى على جهازك.'));
-f.onsubmit=ev=>{ev.preventDefault();if(!i.value.trim()){i.classList.remove('err');void i.offsetWidth;i.classList.add('err');i.focus();return}project=i.value.trim();type=type||'other';done=[];learned=[];info={};by={};chats={'*':[['دانة','صباح الخير، معك دانة. أنا أستلم طلباتك وأوزعها.\nعندي لك فكرة: '+idea()+'\nنشتغل عليها؟']]};save();step=0;go('brief')};
+f.onsubmit=ev=>{ev.preventDefault();if(!i.value.trim()){i.classList.remove('err');void i.offsetWidth;i.classList.add('err');i.focus();return}project=i.value.trim();type=type||'other';done=[];learned=[];info={};by={};daily={};past=[];chats={'*':[['دانة','صباح الخير، معك دانة. أنا أستلم طلباتك وأوزعها.\nجاوب على أسئلة التعارف وأبني لك أفكار على مقاسك.']]};save();step=0;go('brief')};
 s.append(sc)}
 const QS=()=>{const pod=isPod();return [
 ['what',pod?'وش فكرة البودكاست؟ ووش يميزه عن غيره؟':'وش تسوي بالضبط؟ ووش يميزك عن غيرك؟','اكتب كأنك تسولف مع صديق'],
@@ -252,7 +253,21 @@ function crew(){const s=screen(),sc=el('div','scroll');sc.append(hero('فريق�
 function tabs(on){const t=el('nav','tabs');[['list','chat','المحادثات'],['crew','team','فريقي'],['done','ok','المعتمد'],['me','me','مشروعي']].forEach(([v,ic,n])=>{const b=el('button',on===v?'on':'');b.append(svg(IC[ic]),document.createTextNode(n));b.onclick=()=>{history.replaceState(v,'');show(v)};t.append(b)});return t}
 const last=(id,f)=>{const c=chats[id];return c&&c.length?(c[c.length-1][1].replace(/\n/g,' ')||'صورة'):f};
 function row(a,t,sub,id,role){const r=el('button','row'),d=el('div'),b=el('b','',t);if(role)b.append(el('small','',role));d.append(b,el('span','',sub));r.append(a,d);r.onclick=()=>go(id);return r}
-function todayCard(){const c=el('div','card'),b=el('button','pill','نشتغل عليها');c.append(el('small','','فكرة اليوم من دانة'),el('p','',idea()),b);b.onclick=()=>{(chats['*']=chats['*']||[]).push(['','ابغى نشتغل على فكرة اليوم'],['دانة','تمام. خل @'+team()[1]+' يبدأ فيها. متى تقدر تصور؟']);save();go('*')};return c}
+const today=()=>new Date().toLocaleDateString('en-CA');
+let thinking=false,ideaErr='';
+const IDEA_PROMPT=()=>'أبغى فكرة اليوم. لا تعطيني نصيحة عامة تنفع لأي أحد (مثل: صوّر الكواليس، أو قص أقوى لقطة). أبغى فكرة ما تركب إلا على مشروعي، فيها رأي وزاوية. فكّر بثلاث أفكار بينك وبين نفسك وارمِ المتوقع، وعطني أقواها بس، بهذا الشكل بدون تنسيق markdown:\nالفكرة: اسم لها وسطرين يشرحونها\nليش بتمشي: التوتر أو الفضول اللي تلعب عليه عند جمهوري تحديدًا\nكيف تنفذها: ثلاث أو أربع خطوات عملية\nأول ٥ ثواني: الجملة اللي تنقال بالضبط\nالخطر: وش ممكن يخرّبها وكيف نتفاداه'+(past.length?'\nلا تكرر هالأفكار أو شبيهاتها: '+past.join('، '):'');
+async function makeIdea(redraw){if(thinking)return;if(!await consent())return;thinking=true;ideaErr='';redraw();
+ try{const [text]=learn(await ask('دانة',false,[['',IDEA_PROMPT()]]),'دانة');daily={date:today(),text};past=past.concat(((text.match(/الفكرة\s*:\s*(.+)/)||[,text])[1]).slice(0,70)).slice(-8);save()}
+ catch(e){ideaErr=e.code||'error'}thinking=false;redraw()}
+function todayCard(){const c=el('div','card idea');
+ const draw=()=>{c.textContent='';c.append(el('small','','فكرة اليوم من دانة'));
+  if(thinking){const d=el('span','dots');d.append(el('i'),el('i'),el('i'));c.append(el('p','','دانة تشتغل على فكرتك…'),d);return}
+  if(!LIVE){c.append(el('p','','الفكرة تنكتب لك من دانة في النسخة الحية.'));return}
+  if(ideaErr){const t=String(ideaErr).startsWith('trial'),b=el('button','pill',t?'دخول':'حاول مرة ثانية');b.onclick=()=>t?loginPane(()=>makeIdea(draw)):makeIdea(draw);c.append(el('p','',ERR[ideaErr]||'ما وصل الرد. جرّب مرة ثانية.'),b);return}
+  if(daily.date!==today()){const few=known()<3,b=el('button','pill','عطيني فكرة اليوم');b.onclick=()=>makeIdea(draw);c.append(el('p','',few?'كل ما عرفتك أكثر، طلعت الفكرة أعمق. جاوب على أسئلة التعارف أول.':'مبنية على مشروعك وجمهورك وهدفك.'),b);return}
+  const body=el('p','',daily.text),row_=el('div','two'),go_=el('button','pill','نشتغل عليها'),re=el('button','link','ما أقنعتني');
+  go_.onclick=()=>{(chats['*']=chats['*']||[]).push(['دانة',daily.text,now()]);save();go('*')};re.onclick=()=>makeIdea(draw);row_.append(go_,re);c.append(body,row_)};
+ draw();return c}
 function list(b){const s=screen(b),sc=el('div','scroll');sc.append(hero('محتواك',project),todayCard());
 if(known()<QS().length){const c=el('div','card'),bt=el('button','pill',known()?'كمّل التعارف':'عرّف فريقك عليك'),bar=el('div','prog'),fill=el('i');fill.style.width=Math.max(4,pct())+'%';bar.append(fill);c.append(el('p','',known()?'باقي أشياء ما نعرفها عنك':'فريقك ما يعرف عنك إلا اسم مشروعك'),bar,bt);bt.onclick=()=>{step=Math.max(0,QS().findIndex(q=>!info[q[0]]));go('brief')};sc.prepend?sc.insertBefore(c,sc.children[1]):sc.append(c)}
 const g=el('div','list');const ga=el('div','av');ga.style.background='var(--y)';ga.style.color='var(--ink)';ga.append(svg('<circle cx="9" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 20c.8-4 3.3-6 6.500-6s5.700 2 6.500 6M16 14c3 0 5 2 5.500 5"/>'));g.append(row(ga,'فريق '+project,last('*',''),'*'));sc.append(el('h3','','القروب'),g);
@@ -260,7 +275,7 @@ const l=el('div','list');team().forEach(n=>l.append(row(av(n),n,last(n,'اضغط
 
 function me(){const s=screen(),sc=el('div','scroll');sc.append(hero(project,(TYPES.find(x=>x[0]===type)||[,,''])[2]));
 const a=el('div','card sheet');a.append(el('p','',LIVE?'محادثاتك محفوظة على جهازك، ورسائلك تُرسل إلى Claude من Anthropic عشان يرد عليك الفريق.':'هذي نسخة تجريبية: الردود مكتوبة مسبقًا. في النسخة الحقيقية تُرسل رسائلك لخدمة ذكاء اصطناعي خارجية (Claude من Anthropic)، ونطلب موافقتك قبلها.'));
-const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};done=[];learned=[];info={};by={};history.replaceState('start','');start()};const lg=el('button','link','دخول حسابك');lg.onclick=()=>loginPane(()=>{lg.textContent='تم الدخول';lg.disabled=true});if(LIVE)l.append(lg);const br=el('button','link','عدّل معلوماتك');br.onclick=()=>{step=0;go('brief')};l.append(br,e,d);sc.append(a,l);if(learned.length){const c=el('div','card');c.append(el('small','','وش تعلّم فريقك عنك'),el('p','',learned.map(x=>'• '+x).join('\n')));c.lastChild.style.whiteSpace='pre-line';sc.append(c)}s.append(sc,tabs('me'))}
+const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};done=[];learned=[];info={};by={};daily={};past=[];history.replaceState('start','');start()};const lg=el('button','link','دخول حسابك');lg.onclick=()=>loginPane(()=>{lg.textContent='تم الدخول';lg.disabled=true});if(LIVE)l.append(lg);const br=el('button','link','عدّل معلوماتك');br.onclick=()=>{step=0;go('brief')};l.append(br,e,d);sc.append(a,l);if(learned.length){const c=el('div','card');c.append(el('small','','وش تعلّم فريقك عنك'),el('p','',learned.map(x=>'• '+x).join('\n')));c.lastChild.style.whiteSpace='pre-line';sc.append(c)}s.append(sc,tabs('me'))}
 function kept(){const s=screen(),sc=el('div','scroll');sc.append(hero('المعتمد','الشغل اللي وافقت عليه'));
 if(!done.length)sc.append(el('div','empty','ما اعتمدت شي للحين.\nإذا عجبك رد اضغط «اعتمدها».'));
 done.slice().reverse().forEach(([n,t])=>{const c=el('div','card'),btn=el('button','pill','انسخ');c.append(el('small','',n+' · '+ROLES[n]),el('p','',t),btn);btn.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>btn.textContent='انتسخ')};sc.append(c)});
