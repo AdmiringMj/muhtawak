@@ -74,7 +74,7 @@ function claude($system,$messages,$web=true,$maxTokens=8000,$extra=''){
     if($code===200&&$j2){add_spend($j2['usage']??null);foreach($j2['content']??[] as $b)if(($b['type']??'')==='text')$text.=$b['text'];}
   }
   if(trim($text)==='')return ['error'=>'empty'];
-  return ['text'=>trim($text),'sources'=>array_values($sources)];
+  return ['text'=>saudi_words(trim($text)),'sources'=>array_values($sources)];
 }
 
 
