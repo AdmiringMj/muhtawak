@@ -35,7 +35,7 @@ function lib_tick(){
     $a=$by[$name]??['name'=>$name,'role'=>'','brief'=>''];
     $sys='أنت '.$a['name'].'، '.$a['role'].' في «محتواك»، فريق صنّاع محتوى سعودي. '.$a['brief']."\nقواعد: اللهجة السعودية البيضاء، جاهز للنشر، بدون Markdown، التنوين على الحرف قبل الألف (مجانًا)، التزم بقواعد هيئة الإعلام السعودية، ولا تخترع أرقام أو أخبار.";
     $user='اليوم '.$week.'. اكتب «مكتبة الأسبوع» لقطاع: '.$label.'. ١٢ قطعة جاهزة للنشر هذا الأسبوع في السعودية، مربوطة بالموسم والطقس والمناسبات المعروفة لهالفترة، ومتنوعة: كابشنات، تغريدات، أفكار ريلز، أسئلة تفاعلية. اكتبها بحيث تنفع لأي براند في القطاع، وحط ‹البراند› مكان الاسم. لا تذكر نتائج أو أخبار محددة ما تعرفها يقينًا. رجّع JSON فقط بدون أي كلام قبله أو بعده: [{"type":"كابشن|تغريدة|فكرة ريلز|سؤال تفاعلي","title":"عنوان قصير","text":"النص"}]';
-    $reqs[]=['custom_id'=>$sec,'params'=>['model'=>CLAUDE_MODEL,'max_tokens'=>5000,'system'=>$sys,'messages'=>[['role'=>'user','content'=>$user]]]];
+    $reqs[]=['custom_id'=>$sec,'params'=>['model'=>CLAUDE_MODEL,'max_tokens'=>5000,'system'=>$sys."\n\n".SAFETY_RULES,'messages'=>[['role'=>'user','content'=>$user]]]];
   }
   $b=batch_create($reqs);
   if($b)file_put_contents(LIB_JOB,json_encode(['id'=>$b['id'],'t'=>time(),'week'=>$week]),LOCK_EX);
