@@ -247,7 +247,7 @@ function drawSub(){const a=ME.account,u=ME.subscription||{},P=ME.plans||{},box=$
  let want='';try{want=localStorage.getItem('mk-plan')||'';}catch(e){}
  const w=el('div',{'class':'plist'});
  Object.keys(P).forEach(k=>{const x=P[k],b=el('button',{type:'button',text:'اطلب'});
-  b.onclick=async()=>{b.disabled=true;const r=await post({a:'request_sub',plan:k});if(r.ok){ME.account.sub_requested=1;ME.account.sub_plan=k;try{localStorage.removeItem('mk-plan')}catch(e){}drawSub();}else{b.disabled=false;b.textContent='جرّب مرة ثانية';}};
+  b.onclick=()=>{b.textContent='قريب';p.textContent='الموقع تجريبي للحين.. الاشتراكات بتجي قريب، لا تستعجل';p.scrollIntoView({block:'center'});};
   w.appendChild(el('div',{'class':'pcard'+(k===want?' pick':'')},[el('h3',{text:x.name}),el('b',{text:ar(x.price)+' ريال'}),el('span',{text:' بالشهر'}),el('p',{text:PLAN_TXT[k]+'، '+ar(x.replies)+' رد'}),b]));});
  act.appendChild(w);}
 $('vresend').onclick=async()=>{const b=$('vresend');b.disabled=true;const r=await post({a:'resend_verify'});b.textContent=r.ok?'انرسل ✓ شيّك على الإيميل والـ Spam':'جرّب بعد شوي';};

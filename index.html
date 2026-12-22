@@ -920,7 +920,10 @@ WHO.then(function(){setTimeout(route,300);});window.addEventListener('hashchange
 (function(){
 var ST=null,PER=3;
 function el(t,a,c){var e=document.createElement(t);if(a)for(var k in a){if(a[k]==null)continue;if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k]);}(c||[]).forEach(function(x){e.appendChild(typeof x==='string'?document.createTextNode(x):x);});return e;}
-function sub(){fetch('/api/account.php',{credentials:'same-origin',cache:'no-store'}).then(function(r){if(r.ok){location.href='/dashboard.html#sub';}else if(window.MK_AUTH){window.MK_AUTH('signup');}});}
+function sub(){var o=document.createElement('div');o.setAttribute('dir','rtl');o.setAttribute('role','alertdialog');o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(40,0,16,.55);display:flex;align-items:center;justify-content:center;padding:24px';
+ var c=document.createElement('div');c.style.cssText='background:#fff;color:#2A0010;border-radius:20px;padding:28px 24px;max-width:340px;text-align:center;font:inherit;font-size:19px;line-height:1.8';c.textContent='الموقع تجريبي للحين.. الاشتراكات بتجي قريب، لا تستعجل';
+ var k=document.createElement('button');k.type='button';k.textContent='تمام';k.style.cssText='display:block;margin:18px auto 0;background:#C2004E;color:#fff;border:none;border-radius:99px;padding:10px 34px;font:inherit;font-size:16px;cursor:pointer';
+ k.onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};c.appendChild(k);o.appendChild(c);document.body.appendChild(o);k.focus();}
 window.MK_SUB=sub;
 async function status(){try{var r=await fetch('/api/chat.php',{credentials:'same-origin',cache:'no-store'});if(r.ok){ST=await r.json();PER=ST.per_trial||3;}}catch(e){}return ST;}
 function note(){var dr=document.getElementById('mk-dr'),n=document.getElementById('mk-trial');if(n)n.remove();if(!ST||ST.plan==='pro'||!window.MK_CUR)return;var t=ST.trial||{agent:null,left:PER};var hd=document.getElementById('mk-ms');if(!hd)return;

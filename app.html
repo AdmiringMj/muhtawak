@@ -475,7 +475,7 @@ function plansPane(){if(NATIVE)return storePane();const sh=el('div','shade'),p=e
   const ask_=async()=>{b.disabled=true;msg.textContent='لحظة…';try{const r=await fetch('/api/account.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'request_sub',plan:k})});
     if(r.ok){b.textContent='وصلنا طلبك';msg.textContent='بنتواصل معك على إيميلك عشان نفعّلها.';return}
     b.disabled=false;msg.textContent='';if(r.status===401)loginPane(ask_);else msg.textContent='ما انرسل، جرّب مرة ثانية.'}catch(e){b.disabled=false;msg.textContent='ما قدرت أتصل.'}};
-  b.onclick=()=>LIVE?ask_():(msg.textContent='تشتغل في النسخة الحية بس.');p.append(c)});
+  b.onclick=()=>{msg.textContent='الموقع تجريبي للحين.. الاشتراكات بتجي قريب، لا تستعجل'};p.append(c)});
  const a=el('button','link','ما عندك حساب؟ سجّل');a.onclick=()=>loginPane(null,true);p.append(a);sh.append(p);app.append(sh)}
 
 // ===== شراء آبل =====
