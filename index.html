@@ -133,7 +133,7 @@ window.claude={use:async function(n){return n==='sample'?S:null;}};
     <a href="#work" style="color: #1F1414; text-decoration: none">نماذج</a>
     <a href="#team" style="color: #1F1414; text-decoration: none">الفريق</a>
     <a href="#teams" style="color: #1F1414; text-decoration: none">احجز تيم</a>
-    <a href="#team" style="background: #C2004E; color: #FFFFFF; text-decoration: none; padding: 12px 22px; border-radius: 999px">جرّب مجانًا</a>
+    <a href="app.html" style="background: #C2004E; color: #FFFFFF; text-decoration: none; padding: 12px 22px; border-radius: 999px">جرّب مجانًا</a>
   </nav>
 </header>
 
@@ -152,7 +152,7 @@ window.claude={use:async function(n){return n==='sample'?S:null;}};
       <h1 style="margin: 8px 0 0; font-size: 76px; line-height: 1.15; font-weight: 400">عندك براند وشايل هم محتواه؟<br><span style="color: #FFD24A">بنزبّطك!</span></h1>
       <p style="margin: 0; font-size: 22px; line-height: 1.7; max-width: 540px">كتّاب ومصممون ومحررون ومونتيرية بالذكاء الاصطناعي، كل واحد متخصص في شي واحد. جرّب أي واحد منهم مجانًا، أو احجز تيم كامل يمسك محتواك من الفكرة للنشر.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
-        <a href="#team" style="background: #FFD24A; color: #1F1414; text-decoration: none; font-size: 20px; padding: 16px 30px; border-radius: 999px">جرّب مجانًا</a>
+        <a href="app.html" style="background: #FFD24A; color: #1F1414; text-decoration: none; font-size: 20px; padding: 16px 30px; border-radius: 999px">جرّب مجانًا</a>
         <a href="#work" style="background: transparent; color: #FFFFFF; border: 1.5px solid #FFFFFF; text-decoration: none; font-size: 20px; padding: 16px 30px; border-radius: 999px">شوف نماذج من شغلنا</a>
       </div>
     </div>
@@ -795,7 +795,7 @@ function step3(){body.textContent='';body.appendChild(el('h2',{id:'ob-t',text:'�
 var g=el('div',{'class':'ob-team'});(TEAM[P.type]||TEAM.other).forEach(function(m){var a=(window.ALL_AGENTS||[]).filter(function(x){return x.name===m[0];})[0];var b=el('button',{type:'button',text:'جرّب '+m[0]});b.onclick=function(){close();if(a&&window.MK_OPEN)window.MK_OPEN(a);};g.appendChild(el('div',{'class':'ob-card'},[el('b',{text:m[0]}),el('small',{text:(a?a.role+' · ':'')+m[1]}),b]));});body.appendChild(g);
 var edit=el('button',{type:'button','class':'ob-sec',text:'عدّل التفاصيل'}),all=el('button',{type:'button','class':'ob-pri',text:'شوف كل الفريق'});edit.onclick=step2;all.onclick=function(){close();if(window.MK_DRAW)window.MK_DRAW('mine');var t=document.getElementById('team');if(t)t.scrollIntoView({behavior:'smooth'});};
 body.appendChild(el('div',{'class':'ob-nav'},[edit,all]));if(window.MK_STEP3_EXTRA)window.MK_STEP3_EXTRA(body);}
-window.MK_ONBOARD=open;window.MK_MINE=function(){return (P&&P.name&&P.type&&!window.MK_OFF)?(TEAM[P.type]||TEAM.other).map(function(m){return m[0];}):[];};document.addEventListener('click',function(e){var b=e.target.closest('a,button');if(!b||b.closest('#agents-mount')||b.closest('#mk-dr')||b.closest('#ob-ov'))return;var t=(b.textContent||'').trim();if(t==='جرّب مجانًا'||t==='ابدأ مع مشروعك'){e.preventDefault();if(window.MK_ME){open();return;}var t2=document.getElementById('team');if(t2)t2.scrollIntoView({behavior:'smooth'});}});
+window.MK_ONBOARD=open;window.MK_MINE=function(){return (P&&P.name&&P.type&&!window.MK_OFF)?(TEAM[P.type]||TEAM.other).map(function(m){return m[0];}):[];};document.addEventListener('click',function(e){var b=e.target.closest('a,button');if(!b||b.closest('#agents-mount')||b.closest('#mk-dr')||b.closest('#ob-ov'))return;var t=(b.textContent||'').trim();if(t==='ابدأ مع مشروعك'){e.preventDefault();if(window.MK_ME){open();return;}var t2=document.getElementById('team');if(t2)t2.scrollIntoView({behavior:'smooth'});}});
 })();
 </script>
 <div id="au-ov" aria-hidden="true"><div id="au" role="dialog" aria-modal="true" aria-labelledby="au-t"><button id="au-x" type="button" aria-label="إغلاق">×</button><div id="au-body"></div></div></div>
