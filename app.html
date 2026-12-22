@@ -70,6 +70,28 @@ form.bar input{border-radius:99px;padding:10px 18px;background:var(--bg)}
 .send{flex:0 0 46px;height:46px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center}
 .sheet{margin:16px}.sheet p{font-size:15px;line-height:1.9;color:var(--mute)}
 .link{color:var(--p);padding:14px;width:100%;text-align:right;font-size:16px}
+
+.row b small{font-size:12px;color:var(--p);margin-inline-start:7px}
+.m small i{font-style:normal;color:var(--mute);margin-inline-start:6px}
+.m img{display:block;max-width:100%;max-height:230px;border-radius:14px;margin:2px 0 4px}
+.m time{display:block;font-size:10px;opacity:.55;text-align:left;line-height:1.4}
+.line.old{animation:none}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 38px 0 0}
+.acts button{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 13px;color:var(--p)}
+.hot{margin-inline-start:auto;flex:0 0 auto;background:var(--y);border-radius:99px;padding:7px 13px;font-size:13px}
+.who{display:flex;gap:10px;align-items:center;min-width:0;text-align:right}
+.chip small{color:var(--mute);font-size:11px;margin-inline-start:5px}
+.plus{flex:0 0 46px;height:46px;border-radius:50%;background:var(--bg);color:var(--p);display:grid;place-items:center}
+form.bar{align-items:flex-end}
+form.bar textarea{flex:1;min-width:0;resize:none;border:1.5px solid var(--line);border-radius:23px;padding:8px 18px;font-size:17px;line-height:1.6;height:46px;max-height:120px;outline:none;background:var(--bg);color:var(--ink)}
+.prev{display:flex;gap:10px;align-items:center;padding:8px 14px 0;background:#fff;font-size:13px;color:var(--mute)}
+.prev img{width:54px;height:54px;object-fit:cover;border-radius:12px}
+.shade{position:absolute;inset:0;background:#2a111966;display:flex;align-items:flex-end;z-index:5}
+.pane{width:100%;background:#fff;border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.8,.2,1);text-align:center}
+.pane .av{margin:0 auto 8px;width:72px;height:72px;font-size:32px;border-radius:26px}
+.pane p{color:var(--mute);font-size:14px;margin-bottom:14px}.pane .chip{margin:4px;font-size:15px;padding:8px 15px}
+@keyframes up{from{transform:translateY(100%)}}
+.empty{text-align:center;color:var(--mute);padding:40px 30px;line-height:2}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="app"></div>
 <script>
@@ -88,40 +110,53 @@ other:[['رنا','هوية صوت البراند ورسائله'],['دانة','�
 const TYPES=[['cafe','☕','مطعم أو كافيه'],['store','🛍️','متجر إلكتروني'],['realestate','🏠','عقار'],['creator','🎬','صانع محتوى'],['sport','⚽','نادي أو رياضة'],['events','🎉','فعاليات وترفيه'],['corp','🏢','شركة أو جهة حكومية'],['media','📰','إعلام وأخبار'],['edu','📚','تعليم وأطفال'],['other','✨','شي ثاني']];
 const ROLES={"فهد": "كاتب محتوى يوتيوب", "ريم": "كاتبة محتوى ترفيهي", "سارة": "محررة أخبار", "بدر": "صحفي استقصائي", "عبدالله": "كاتب وثائقيات", "خالد": "كاتب محتوى مؤسسي", "تركي": "كاتب محتوى رياضي", "لمى": "كاتبة إعلانات", "هيفاء": "كاتبة سيناريو", "ناصر": "معدّ بودكاست", "عمر": "كاتب مقالات ومحتوى SEO", "إبراهيم": "كاتب خطابات وكلمات رسمية", "منيرة": "كاتبة محتوى المواسم", "مشعل": "كاتب شيلات وقصائد", "شهد": "كاتبة محتوى أطفال", "حمد": "كاتب محتوى تعليمي", "أريج": "كاتبة محتوى مطاعم وكافيهات", "لين": "كاتبة محتوى سياحة وفعاليات", "ياسر": "كاتب محتوى عقاري", "وليد": "كاتب ردود العملاء وبيانات الأزمات", "هند": "مترجمة ومعرّبة", "مشاعل": "مدققة لغوية", "راكان": "محلل ترندات تيك توك", "دانة": "مخططة محتوى", "رنا": "استراتيجية براند", "جود": "مديرة حملات مؤثرين", "سعد": "محلل أداء ومنافسين", "نورة": "مصممة جرافيك", "طلال": "مصمم هويات وشعارات", "ماجد": "مصمم موشن جرافيك", "زياد": "مونتير ريلز وتيك توك", "فيصل": "مخرج فيديو AI", "غادة": "رسامة ستوريبورد", "هتون": "مصورة منتجات", "سلطان": "معلّق صوتي", "معاذ": "مؤلف موسيقى ومؤثرات صوتية"};
 const app=document.getElementById('app');
-let project='',type='',chats={};
-try{const s=JSON.parse(localStorage.getItem('mk-app')||'{}');project=s.project||'';type=s.type||'';chats=s.chats||{}}catch(e){}
-const save=()=>{try{localStorage.setItem('mk-app',JSON.stringify({project,type,chats}))}catch(e){}};
+let project='',type='',chats={},done=[];
+try{const s=JSON.parse(localStorage.getItem('mk-app')||'{}');project=s.project||'';type=s.type||'';chats=s.chats||{};done=s.done||[]}catch(e){}
+const save=()=>{const put=c=>localStorage.setItem('mk-app',JSON.stringify({project,type,chats:c,done}));try{put(chats)}catch(e){try{put(JSON.parse(JSON.stringify(chats,(k,v)=>typeof v==='string'&&v.startsWith('data:')?'':v)))}catch(x){}}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const team=()=>{const l=(TEAM[type]||TEAM.other).map(x=>x[0]);return ['دانة',...l.filter(n=>n!=='دانة')].slice(0,5)};
 const COL=[['#E8246F','#8E0038'],['#8A4B67','#4A1F33'],['#E8A317','#A05E00'],['#2F8F83','#14574F'],['#5B5BC0','#2E2E7A']];
 const av=(n,sm)=>{const a=el('div','av'+(sm?' sm':''),n[0]);const c=COL[Math.max(0,team().indexOf(n))%COL.length];a.style.background=`linear-gradient(145deg,${c[0]},${c[1]})`;return a};
 const svg=p=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');s.innerHTML=p;return s};
-const IC={chat:'<path d="M4 5h16v11H9l-5 4z"/>',idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',back:'<path d="M9 5l7 7-7 7"/>',send:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
+const IC={ok:'<path d="M20 6L9 17l-5-5"/>',plus:'<path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.500"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',back:'<path d="M9 5l7 7-7 7"/>',send:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
 // شريط مستوحى من نقشة السدو
 const sadu=()=>{const d=el('div');d.innerHTML='<svg class="sadu" preserveAspectRatio="xMidYMid slice" viewBox="0 0 480 18"><defs><pattern id="sd" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M0 9L12 0l12 9-12 9z" fill="#FFD24A"/><path d="M6 9l6-4.500L18 9l-6 4.500z" fill="#8E0038"/><circle cx="0" cy="2.500" r="2" fill="#fff"/><circle cx="0" cy="15.500" r="2" fill="#fff"/></pattern></defs><rect width="480" height="18" fill="url(#sd)"/></svg>';return d.firstChild};
 const hero=(t,sub)=>{const h=el('div','hero');h.append(el('h1','',t),el('p','',sub),sadu());return h};
 const IDEAS={cafe:'صوّر أول كوب يطلع من الماكينة الصبح، بدون موسيقى. الصوت يكفي.',creator:'صوّر أول ١٠ دقائق من دوامك بدون ترتيب.',sport:'اسأل لاعب: وش تسوي قبل المباراة وما أحد يدري عنه؟',store:'افتح طلب عميل قدام الكاميرا وغلّفه كأنه هدية لأمك.'};
 const idea=()=>IDEAS[type]||'صوّر الشي اللي تسويه كل يوم وتحسبه عادي. غيرك ما قد شافه.';
-// ردود تجريبية مكتوبة مسبقًا (بدون أي اتصال بالذكاء الاصطناعي)
-const P=()=>project;
+// ردود تجريبية مكتوبة مسبقًا: [أول رد، لما تشد عليه، لما تشد أكثر]
 const SAY={
-'دانة':['لا تنزّل كل يوم شي. ثلاث مرات بالأسبوع وبشي يستاهل أحسن.\nتبي أرتبها لك من الأحد؟'],
-'أريج':['لا تقول «ألذ قهوة»، الكل يقولها.\nقل: «الكوب الثاني علينا إذا ما خلصت الأول»'],
-'نورة':['صورة وحدة كبيرة وجملة تحتها. لا تحشي البوست.\nأرسل لي أحلى صورة عندك.'],
-'زياد':['أول ثانيتين هي كل شي. ابدأ من نص اللقطة، مو من «السلام عليكم».'],
-'راكان':['فيه ترندات كثيرة، بس أغلبها ما يشبهك. لا تركب شي بس لأنه رايج.'],
-'وليد':['رد على الشكوى خلال ساعة، وبدون نسخ ولصق. تبي أكتب لك أول رد؟'],
-'فهد':['لا تبدأ بـ«كيف كانت بدايتك».\nافتح بـ: «وش أسوأ يوم مر عليك في شغلك؟»'],
-'غادة':['خل أول لقطة وجه قريب بدون كلام. أرسمها لك؟'],
-'لمى':['«جرّبه، وإذا ما عجبك لا تعلّم أحد»\nتبيها أهدى؟'],
-'رنا':['قبل أي شي: لو '+'البراند شخص، كيف يسولف؟ جاوبني بكلمتين.'],
-'خالد':['البيان يبدأ بالخبر، مو بـ«يسرنا أن نعلن».'],
-'تركي':['لا تسأل اللاعب عن المباراة. اسأله وش قال له أبوه بعدها.'],
+'دانة':['لا تنزّل كل يوم أي شي. ثلاث مرات بالأسبوع وبشي يستاهل.\nأرتبها لك من الأحد؟','حقك علي، اللي قبل كان عام.\nخلها كذا: الأحد كواليس، الثلاثاء رأي يختلفون عليه، الخميس أقوى لقطة.','طيب بدون لف: سلسلة وحدة اسمها ثابت، كل خميس، شهر كامل. ما نغيرها قبل ما نشوف أرقامها.'],
+'أريج':['لا تقول «ألذ قهوة»، الكل يقولها.\nقل: «ما خلصت الكوب؟ الثاني علينا».','صح، كانت باردة.\n«إذا ما تستاهل الزحمة، لا تجينا مرة ثانية».','خذ الجريئة: «قهوتنا مو للكل، وعاجبنا كذا».'],
+'نورة':['صورة وحدة كبيرة وجملة تحتها، ولا تحشي البوست.','أشيل نص العناصر. لون واحد، والمنتج ياخذ الشاشة كلها.','طيب: لقطة قريبة لدرجة ما يعرف وش هي، والاسم صغير تحت. يوقف عشان يفهم.'],
+'زياد':['أول ثانيتين هي كل شي. ابدأ من نص اللقطة، مو من «السلام عليكم».','أقص المقدمة كلها. نبدأ من أقوى جملة وبعدها نرجع للبداية.','خلاص: ١٢ ثانية بس، بدون موسيقى، وتنتهي قبل الجواب.'],
+'راكان':['فيه ترندات كثيرة، بس أغلبها ما يشبهك.','أختار لك واحد بس، وندخله من زاوية شغلك مو بالتقليد.','لا تلحق الترند. سو شي يتكرر كل أسبوع لين يصير ترندك.'],
+'وليد':['رد على الشكوى خلال ساعة، وبدون نسخ ولصق.','«غلطنا، وما عندنا عذر. طلبك الجاي علينا».','ورد عليه بفيديو من الشخص المسؤول نفسه. يصير إعلان لك.'],
+'فهد':['لا تبدأ بـ«كيف كانت بدايتك».\nافتح بـ«وش أسوأ يوم مر عليك في شغلك؟»','تبي أقوى؟\n«وش الشي اللي لو قلته الليلة بتندم عليه؟»','وآخر سلاح: اسأله واسكت خمس ثواني. السكوت بيطلع منه اللي ما كان ناوي يقوله.'],
+'غادة':['أول لقطة وجه قريب بدون كلام.','نبدأ من النهاية: وجهه وهو مصدوم، وبعدين نرجع.','لقطة وحدة متواصلة بدون قص. صعبة، بس ما تنتسى.'],
+'لمى':['«جرّبه، وإذا ما عجبك لا تعلّم أحد».','أقصر وأوقح: «بتطلبه مرتين».','«لا تشتريه. خل غيرك يستانس».'],
+'جود':['لا تاخذ أكبر مشهور. خذ خمسة صغار ناسهم يصدقونهم.','وبدون نص مكتوب. يجرّب ويقول اللي يبي.','خل متابعينهم هم اللي يحكمون، على الهواء.'],
+'سعد':['لا تطالع اللايكات. طالع كم واحد حفظ وأرسل.','أقوى منشور عندك نعيده بثلاث صيغ قبل ما نخترع جديد.','وقّف كل نوع ما جاب حفظ خلال أسبوعين. بدون مجاملة.'],
+'ياسر':['لا توصف المساحة، وصف الصباح فيها.','«تصحى على ضو، مو على منبه الجيران».','صوّر الطريق من البيت للمسجد والمدرسة بالدقيقة. هذا اللي يبيع.'],
+'تركي':['لا تسأل اللاعب عن المباراة. اسأله وش قال له أبوه بعدها.','تحدي ما يقدر يغشه: يسمي تشكيلة أول مباراة له.','خل مشجع هو اللي يسأل، ووجهًا لوجه.'],
+'لين':['لا تعلن الجدول. أعلن اللحظة اللي ما تتفوت.','«الساعة ٩ بالضبط، لا تكون بالمواقف».','أخفِ فقرة وحدة وقل إنها موجودة. خلهم يخمنون.'],
+'ريم':['سؤال خفيف يفتح سالفة، مو «كيف شايف الأجواء؟»','«مين في جماعتك دايمًا يتأخر؟ اتصل عليه الحين».','لعبة من ١٠ ثواني والخسران يعترف بشي.'],
+'خالد':['ابدأ بالخبر، مو بـ«يسرنا أن نعلن».','رقم واحد في أول سطر، وجملة من إنسان مو من جهة.','احذف كل صفة. اللي يبقى هو البيان.'],
+'إبراهيم':['افتح بموقف صغير، وبعدين ادخل بالكلمة.','أقصرها للنص. الناس تحفظ جملة وحدة.','خل آخر سطر يصلح يكون عنوان الخبر بكرة.'],
+'سارة':['العنوان: من، وش، متى. والباقي تحت.','أشيل «في خطوة نوعية». ما تقول شي.','سطر واحد يكفي ينقرأ من الإشعار.'],
+'بدر':['قبل أي عنوان: وش الدليل اللي معك؟','نحتاج مصدرين ما يعرفون بعض.','ما عندنا شي نثبته؟ ما ننشر. نكمل بحث.'],
+'عبدالله':['لا تبدأ بالتاريخ. ابدأ بلحظة.','افتح بصوت شاهد قبل ما يعرف المشاهد من هو.','نحكيها من عيون أصغر واحد كان هناك.'],
+'هند':['لا أترجم الكلام، أترجم المقصود.','أعيد كتابتها كأنها انكتبت بالعربي من البداية.','وأقرأها بصوت عالي، أي جملة أتعثر فيها تنشال.'],
+'حمد':['فكرة وحدة بكل مقطع، ومثال من البيت.','اسأل قبل ما تشرح، خله يغلط ويستغرب.','إذا ما فهمها ولد عمره ١٠، نعيدها.'],
+'شهد':['بطل صغير عنده مشكلة وحدة.','خل الطفل هو اللي يحلها، مو الكبير.','جملة تتكرر يحفظونها ويرددونها.'],
+'رنا':['لو مشروعك شخص، كيف يسولف؟ بكلمتين.','اختر وش ما تبي تكونه. أسهل وأصدق.','جملة وحدة ما يقدر منافسك يقولها. بدونها ما نكمل.'],
+'فيصل':['اللقطة الأولى حركة، مو منظر ثابت.','نطير من الشارع للشباك بلقطة وحدة.','شي مستحيل يتصور بكاميرا، وإلا ليش AI؟'],
 };
-const reply=n=>(SAY[n]||['وصلني. أعطني تفصيلة وحدة عن جمهورك وأبدأ.'])[0];
-const KEYS={'نورة':/صور|تصميم|بوست|منيو|شعار/,'زياد':/ريلز|مونتاج|مقطع|تيك/,'راكان':/ترند|رائج/,'وليد':/شكو|تعليق|زعلان/,'دانة':/خطة|جدول|متى/,'فهد':/يوتيوب|سكربت|حلقة|بودكاست/,'أريج':/عرض|كابشن|قهوة/,'لمى':/إعلان|كابشن/};
+const QUICK={'فهد':['أسئلة للضيف','عنوان للحلقة','فكرة سلسلة'],'دانة':['خطة الأسبوع','فكرة لليوم'],'نورة':['تصميم عرض','رأيك بالصورة'],'زياد':['ريلز من الحلقة','هوك للمقطع'],'أريج':['كابشن للعرض','اسم لمشروب']};
+const ROASTED=/ضعيف|أقوى|اقوى|كسلان|وش هذا|مو عاجب|ما عجب|اشتغل|شد|زبالة|سيء|مكرر|طفش|ممل/;
+const PUSH=['وصلت. ','طيب، فهمنا إنك مو راضي. ','لا تعصب، خذ هذي: '];
+const KEYS={'نورة':/صور|تصميم|بوست|منيو|شعار/,'زياد':/ريلز|مونتاج|مقطع|تيك|هوك/,'راكان':/ترند|رائج/,'وليد':/شكو|تعليق|زعلان/,'دانة':/خطة|جدول|متى/,'فهد':/يوتيوب|سكربت|حلقة|بودكاست|ضيف|أسئلة/,'أريج':/عرض|كابشن|قهوة|مشروب/,'لمى':/إعلان|كابشن/};
 const route=t=>{const l=team();return l.find(n=>t.includes('@'+n)||t.startsWith(n))||l.find(n=>KEYS[n]&&KEYS[n].test(t))||'دانة'};
-
 
 function screen(back){const s=el('div','screen '+(back?'back-in':'in'));app.textContent='';app.append(s);return s}
 function start(b){const s=screen(b);const sc=el('div','scroll'),f=el('form','start');
@@ -129,33 +164,71 @@ sc.append(hero('فريقك جاهز','قل لنا وش مشروعك ونجمعه
 const i=el('input');i.placeholder='وش اسم مشروعك؟';i.maxLength=40;i.value=project;i.setAttribute('aria-label','اسم المشروع');
 const w=el('div','types');TYPES.forEach(([k,,n])=>{const c=el('button','type'+(type===k?' on':''),n);c.type='button';c.onclick=()=>{type=k;[...w.children].forEach(x=>x.classList.toggle('on',x===c))};w.append(c)});
 f.append(i,el('div','lbl','نشاطك'),w,el('button','cta','يلا نبدأ'),el('div','fine','نسخة تجريبية: الردود مكتوبة مسبقًا، وبياناتك تبقى على جهازك.'));
-f.onsubmit=ev=>{ev.preventDefault();if(!i.value.trim()){i.classList.remove('err');void i.offsetWidth;i.classList.add('err');i.focus();return}project=i.value.trim();type=type||'other';chats={'*':[['دانة','صباح الخير، معك دانة. أنا أستلم طلباتك وأوزعها.\nعندي لك فكرة: '+idea()+'\nنشتغل عليها؟']]};save();go('list')};
+f.onsubmit=ev=>{ev.preventDefault();if(!i.value.trim()){i.classList.remove('err');void i.offsetWidth;i.classList.add('err');i.focus();return}project=i.value.trim();type=type||'other';done=[];chats={'*':[['دانة','صباح الخير، معك دانة. أنا أستلم طلباتك وأوزعها.\nعندي لك فكرة: '+idea()+'\nنشتغل عليها؟']]};save();go('list')};
 s.append(sc)}
-function tabs(on){const t=el('nav','tabs');[['list','chat','المحادثات'],['ideas','idea','فكرة اليوم'],['me','me','مشروعي']].forEach(([v,ic,n])=>{const b=el('button',on===v?'on':'');b.append(svg(IC[ic]),document.createTextNode(n));b.onclick=()=>{history.replaceState(v,'');show(v)};t.append(b)});return t}
-const last=(id,f)=>{const c=chats[id];return c&&c.length?c[c.length-1][1].replace(/\n/g,' '):f};
-function row(a,t,sub,id){const r=el('button','row'),d=el('div');d.append(el('b','',t),el('span','',sub));r.append(a,d);r.onclick=()=>go(id);return r}
+function tabs(on){const t=el('nav','tabs');[['list','chat','المحادثات'],['ideas','idea','فكرة اليوم'],['done','ok','المعتمد'],['me','me','مشروعي']].forEach(([v,ic,n])=>{const b=el('button',on===v?'on':'');b.append(svg(IC[ic]),document.createTextNode(n));b.onclick=()=>{history.replaceState(v,'');show(v)};t.append(b)});return t}
+const last=(id,f)=>{const c=chats[id];return c&&c.length?(c[c.length-1][1].replace(/\n/g,' ')||'صورة'):f};
+function row(a,t,sub,id,role){const r=el('button','row'),d=el('div'),b=el('b','',t);if(role)b.append(el('small','',role));d.append(b,el('span','',sub));r.append(a,d);r.onclick=()=>go(id);return r}
 function todayCard(){const c=el('div','card'),b=el('button','pill','نشتغل عليها');c.append(el('small','','فكرة اليوم من دانة'),el('p','',idea()),b);b.onclick=()=>{(chats['*']=chats['*']||[]).push(['','ابغى نشتغل على فكرة اليوم'],['دانة','تمام. خل @'+team()[1]+' يبدأ فيها. متى تقدر تصور؟']);save();go('*')};return c}
 function list(b){const s=screen(b),sc=el('div','scroll');sc.append(hero('محتواك',project),todayCard());
 const g=el('div','list');const ga=el('div','av');ga.style.background='var(--y)';ga.style.color='var(--ink)';ga.append(svg('<circle cx="9" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 20c.8-4 3.3-6 6.500-6s5.700 2 6.500 6M16 14c3 0 5 2 5.500 5"/>'));g.append(row(ga,'فريق '+project,last('*',''),'*'));sc.append(el('h3','','القروب'),g);
-const l=el('div','list');team().forEach(n=>l.append(row(av(n),n,last(n,ROLES[n]),n)));sc.append(el('h3','','خاص'),l,el('h3','',''));s.append(sc,tabs('list'))}
+const l=el('div','list');team().forEach(n=>l.append(row(av(n),n,last(n,'اضغط وكلّمه'),n,ROLES[n])));sc.append(el('h3','','خاص'),l,el('h3','',''));s.append(sc,tabs('list'))}
 function ideas(){const s=screen(),sc=el('div','scroll');sc.append(hero('فكرة اليوم','وحدة بس، عشان تنفذها'),todayCard());s.append(sc,tabs('ideas'))}
 function me(){const s=screen(),sc=el('div','scroll');sc.append(hero(project,(TYPES.find(x=>x[0]===type)||[,,''])[2]));
 const a=el('div','card sheet');a.append(el('p','','هذي نسخة تجريبية: الردود مكتوبة مسبقًا. في النسخة الحقيقية تُرسل رسائلك لخدمة ذكاء اصطناعي خارجية (Claude من Anthropic)، ونطلب موافقتك قبلها.'));
-const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};history.replaceState('start','');start()};l.append(e,d);sc.append(a,l);s.append(sc,tabs('me'))}
-function chat(id,b){const grp=id==='*';chats[id]=chats[id]||[[id,'هلا، معك '+id+'. وش نشتغل عليه في «'+project+'»؟']];
-const s=screen(b),top=el('header','top'),back=el('button');back.setAttribute('aria-label','رجوع');back.append(svg(IC.back));back.onclick=()=>history.back();
-const d=el('div');d.append(el('b','',grp?'فريق '+project:id),el('span','',grp?team().join('، '):ROLES[id]));top.append(back,d);
+const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};done=[];history.replaceState('start','');start()};l.append(e,d);sc.append(a,l);s.append(sc,tabs('me'))}
+function kept(){const s=screen(),sc=el('div','scroll');sc.append(hero('المعتمد','الشغل اللي وافقت عليه'));
+if(!done.length)sc.append(el('div','empty','ما اعتمدت شي للحين.\nإذا عجبك رد اضغط «اعتمدها».'));
+done.slice().reverse().forEach(([n,t])=>{const c=el('div','card'),btn=el('button','pill','انسخ');c.append(el('small','',n+' · '+ROLES[n]),el('p','',t),btn);btn.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>btn.textContent='انتسخ')};sc.append(c)});
+s.append(sc,tabs('done'))}
+const now=()=>new Date().toLocaleTimeString('ar-SA-u-nu-arab',{hour:'numeric',minute:'2-digit'});
+function chat(id,b){const grp=id==='*';chats[id]=chats[id]||[[id,'هلا، معك '+id+'. وش نشتغل عليه في «'+project+'»؟',now()]];
+const log=chats[id],s=screen(b),top=el('header','top'),back=el('button');back.setAttribute('aria-label','رجوع');back.append(svg(IC.back));back.onclick=()=>history.back();
+const sub=grp?team().join('، '):ROLES[id],who=el('button','who'),d=el('div'),st=el('span','',sub);d.append(el('b','',grp?'فريق '+project:id),st);if(!grp)who.append(av(id,true));who.append(d);who.onclick=()=>pane(grp?null:id);
+const hot=el('button','hot',grp?'شد على التيم':'شد عليه');top.append(back,who,hot);
 const box=el('div','scroll msgs');
-const bubble=([n,t])=>{const w=el('div','line'+(n?'':' me')),m=el('div','m');if(n&&grp){w.append(av(n,true));m.append(el('small','',n))}m.append(document.createTextNode(t));w.append(m);box.append(w);box.scrollTop=1e6};
-const f=el('form','bar'),i=el('input');i.placeholder=grp?'اكتب للفريق…':'اكتب…';const sb=el('button','send');sb.setAttribute('aria-label','أرسل');sb.append(svg(IC.send));f.append(i,sb);
-f.onsubmit=ev=>{ev.preventDefault();const t=i.value.trim();if(!t)return;i.value='';const log=chats[id],mine=['',t];log.push(mine);bubble(mine);save();
- const who=grp?route(t):id,w=el('div','line'),m=el('div','m'),dt=el('span','dots');dt.append(el('i'),el('i'),el('i'));m.append(dt);if(grp)w.append(av(who,true));w.append(m);box.append(w);box.scrollTop=1e6;
- setTimeout(()=>{const again=log.some(x=>x[0]===who&&x[1]===reply(who));const r=[who,again?'هذي نسخة تجريبية، ما عندي رد ثاني هنا. في النسخة الحقيقية أكمل معك.':reply(who)];log.push(r);save();if(box.isConnected){w.remove();bubble(r)}},1000)};
+const down=smooth=>box.scrollTo({top:box.scrollHeight,behavior:smooth?'smooth':'auto'});
+const bubble=(msg,old)=>{const [n,t,at,img]=msg,w=el('div','line'+(n?'':' me')+(old?' old':'')),m=el('div','m');
+ if(n&&grp){w.append(av(n,true));const h=el('small','',n);h.append(el('i','',ROLES[n]));m.append(h)}
+ if(img){const p=el('img');p.src=img;p.alt='صورة مرسلة';p.onload=()=>down();m.append(p)}
+ if(t)m.append(document.createTextNode(t));if(at)m.append(el('time','',at));w.append(m);box.append(w);if(!old)down(true)};
+const actions=()=>{box.querySelectorAll('.acts').forEach(x=>x.remove());const l=log[log.length-1];if(!l||!l[0])return;const a=el('div','acts');
+ [['أقوى','أبغى أقوى من كذا'],['غيّرها','غيّرها، أبغى زاوية ثانية'],['اعتمدها',null]].forEach(([n,t])=>{const x=el('button','',n);x.onclick=()=>{if(t)return send(t,'',l[0]);done.push([l[0],l[1]]);save();x.textContent='انحفظت في المعتمد';x.disabled=true};a.append(x)});box.append(a);down(true)};
+let queue=Promise.resolve();
+const answer=(n,text)=>{queue=queue.then(()=>new Promise(res=>{st.textContent=n+' يكتب…';const w=el('div','line'),m=el('div','m'),dt=el('span','dots');dt.append(el('i'),el('i'),el('i'));m.append(dt);if(grp)w.append(av(n,true));w.append(m);box.append(w);down(true);
+ setTimeout(()=>{w.remove();const msg=[n,text(),now()];log.push(msg);save();if(box.isConnected){bubble(msg);st.textContent=sub;actions()}res()},700+Math.random()*700)}))};
+const level=n=>log.filter(x=>x[0]===n&&SAY[n]&&SAY[n].slice(1).some(r=>x[1].includes(r))).length;
+const line=(n,push)=>()=>{const r=SAY[n]||['وصلني.','خلني أعيدها أقوى.','هذي آخر نسخة.'];if(!push)return log.some(x=>x[0]===n&&x[1]===r[0])?'هذي نسخة تجريبية، ردودي هنا محدودة. جرّب «شد عليه».':r[0];
+ const k=level(n);return k<2?PUSH[k]+r[k+1]:'هذا أقصى اللي عندي في النسخة التجريبية. في الحقيقية ما أوقف لين ترضى.'};
+function send(t,img,to){const msg=['',t,now(),img||''];log.push(msg);save();box.querySelectorAll('.acts').forEach(x=>x.remove());bubble(msg);
+ if(img){const n=to||(grp?(['نورة','غادة','زياد'].find(x=>team().includes(x))||team()[0]):id);return answer(n,()=>'وصلتني الصورة. بصراحة ما أقدر أشوفها في النسخة التجريبية، في الحقيقية أقول لك رأيي فيها وش أغيّر.')}
+ const push=ROASTED.test(t),n=to||(grp?route(t):id);answer(n,line(n,push))}
+hot.onclick=()=>{const msg=['',grp?'يا جماعة وش هالشغل؟ أبغى أقوى من كذا!':'وش هالشغل؟ أبغى أقوى!',now(),''];log.push(msg);save();box.querySelectorAll('.acts').forEach(x=>x.remove());bubble(msg);
+ (grp?team().slice(0,3):[id]).forEach(n=>answer(n,line(n,true)))};
+const prev=el('div','prev');prev.hidden=true;prev.style.display='none';let pic='';
+const file=el('input');file.type='file';file.accept='image/*';file.hidden=true;
+const clear=()=>{pic='';file.value='';prev.style.display='none';prev.textContent=''};
+file.onchange=()=>{const f=file.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=el('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);pic=c.toDataURL('image/jpeg',.78);
+ prev.textContent='';const p=el('img');p.src=pic;const x=el('button','chip','شيلها');x.onclick=clear;prev.append(p,el('span','','جاهزة للإرسال'),x);prev.style.display='flex'};im.onerror=()=>{URL.revokeObjectURL(u);clear()};im.src=u};
+const f=el('form','bar'),add=el('button','plus'),i=el('textarea'),sb=el('button','send');add.type='button';add.setAttribute('aria-label','أرسل صورة');add.append(svg(IC.plus));add.onclick=()=>file.click();
+i.rows=1;i.placeholder=grp?'اكتب للفريق…':'اكتب…';sb.setAttribute('aria-label','أرسل');sb.append(svg(IC.send));f.append(add,i,sb,file);
+const grow=()=>{i.style.height='46px';i.style.height=Math.min(120,i.scrollHeight+3)+'px'};i.oninput=grow;
+i.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();f.requestSubmit()}};
+sb.onpointerdown=ev=>ev.preventDefault();
+f.onsubmit=ev=>{ev.preventDefault();const t=i.value.trim();if(!t&&!pic)return;const p=pic;i.value='';grow();clear();send(t,p)};
+function pane(n){const sh=el('div','shade'),p=el('div','pane');sh.onclick=ev=>{if(ev.target===sh)sh.remove()};
+ if(n){p.append(av(n),el('h2','',n),el('p','',ROLES[n]));(QUICK[n]||['عطني فكرة','راجع شغلي']).forEach(q=>{const c=el('button','chip',q);c.onclick=()=>{sh.remove();send('أبغى '+q,'',n)};p.append(c)})}
+ else{p.append(el('h2','','أعضاء القروب'),el('p','',project));team().forEach(m=>p.append(row(av(m),m,ROLES[m],m)))}
+ sh.append(p);s.append(sh)}
 s.append(top,box);
-if(grp){const c=el('div','chips');team().forEach(n=>{const x=el('button','chip','@'+n);x.type='button';x.onclick=()=>{i.value='@'+n+' ';i.focus()};c.append(x)});s.append(c)}
-s.append(f);chats[id].forEach(bubble)}
-function show(v,b){if(v==='start'||!project)start(b);else if(v==='list')list(b);else if(v==='ideas')ideas();else if(v==='me')me();else chat(v,b)}
+if(grp){const c=el('div','chips');team().forEach(n=>{const x=el('button','chip','@'+n);x.type='button';x.append(el('small','',ROLES[n]));x.onclick=()=>{i.value='@'+n+' '+i.value.replace(/^@\S+ /,'');i.focus()};c.append(x)});s.append(c)}
+s.append(prev,f);log.forEach(m=>bubble(m,true));requestAnimationFrame(()=>down())}
+function show(v,b){if(v==='start'||!project)start(b);else if(v==='list')list(b);else if(v==='ideas')ideas();else if(v==='me')me();else if(v==='done')kept();else chat(v,b)}
 function go(v){history.pushState(v,'');show(v)}
 addEventListener('popstate',e=>show(e.state||'list',true));
+// الكيبورد والسحب للرجوع
+const vv=window.visualViewport;if(vv){const fit=()=>{app.style.height=vv.height+'px';scrollTo(0,0)};vv.addEventListener('resize',fit)}
+let sx=0,sy=0;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const t=e.changedTouches[0];if(sx>innerWidth-28&&sx-t.clientX>70&&Math.abs(t.clientY-sy)<60&&document.querySelector('.top'))history.back()},{passive:true});
 const first=project?'list':'start';history.replaceState(first,'');show(first);
 </script></body></html>
