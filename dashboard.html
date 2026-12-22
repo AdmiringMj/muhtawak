@@ -199,7 +199,7 @@ const chat=n=>'/#chat-'+encodeURIComponent(n);
 function drawTeam(p){const t=$('team');t.textContent='';const list=(TEAM[p.type]||TEAM.other);
  $('team-lead').textContent=p.type?'أنسب ناس لـ'+(p.name||'مشروعك')+'، وكلهم يعرفون ملفك.':'اختر نشاطك في ملف البراند، ونرتّب لك الفريق المناسب.';
  list.forEach(([n,why])=>{const a=AGENTS.find(x=>x.name===n);if(!a)return;t.appendChild(el('article',{'class':'mem'},[icon(a),el('b',{text:a.name}),el('small',{text:a.role+' · '+why}),el('a',{href:chat(a.name),text:'كلّم '+a.name})]));});
- $('go').href=chat(list[0][0]);}
+ const first=p.type?chat(list[0][0]):'/#team';$('go').href=first;document.querySelectorAll('#work .empty a').forEach(a=>a.href=first);}
 
 let tone='';
 function drawProfile(p){
