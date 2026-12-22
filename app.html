@@ -109,6 +109,9 @@ details summary{color:var(--p);cursor:pointer;font-size:15px;padding:4px 0}
 .agree{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0 12px}.pane .agree input{width:20px;min-width:20px;height:20px;flex:none;margin:3px 0 0;padding:0;box-shadow:none}.agree span{flex:1}.lnk{color:var(--p);text-decoration:underline;font-size:inherit;padding:0}
 .doc{position:absolute;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}.doc .pill{align-self:flex-start;margin:10px}.doc iframe{flex:1;border:0;width:100%}
 @keyframes up{from{transform:translateY(100%)}}
+.badge{margin-inline-start:auto;background:var(--p);color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+.toast{position:absolute;top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;z-index:50;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:center;padding:10px 12px;text-align:start;animation:drop .3s}.toast b{display:block}.toast span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.toast div:last-child{min-width:0;flex:1}
+@keyframes drop{from{transform:translateY(-130%)}}
 .empty{text-align:center;color:var(--mute);padding:40px 30px;line-height:2}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="app"></div>
@@ -129,9 +132,9 @@ other:[['رنا','هوية صوت البراند ورسائله'],['دانة','�
 const TYPES=[['cafe','☕','مطعم أو كافيه'],['store','🛍️','متجر إلكتروني'],['realestate','🏠','عقار'],['creator','🎬','صانع محتوى'],['podcast','🎙️','بودكاست'],['sport','⚽','نادي أو رياضة'],['events','🎉','فعاليات وترفيه'],['corp','🏢','شركة أو جهة حكومية'],['media','📰','إعلام وأخبار'],['edu','📚','تعليم وأطفال'],['other','✨','شي ثاني']];
 const ROLES={"فهد": "كاتب محتوى يوتيوب", "ريم": "كاتبة محتوى ترفيهي", "سارة": "محررة أخبار", "بدر": "صحفي استقصائي", "عبدالله": "كاتب وثائقيات", "خالد": "كاتب محتوى مؤسسي", "تركي": "كاتب محتوى رياضي", "لمى": "كاتبة إعلانات", "هيفاء": "كاتبة سيناريو", "ناصر": "معدّ بودكاست", "عمر": "كاتب مقالات ومحتوى SEO", "إبراهيم": "كاتب خطابات وكلمات رسمية", "منيرة": "كاتبة محتوى المواسم", "مشعل": "كاتب شيلات وقصائد", "شهد": "كاتبة محتوى أطفال", "حمد": "كاتب محتوى تعليمي", "أريج": "كاتبة محتوى مطاعم وكافيهات", "لين": "كاتبة محتوى سياحة وفعاليات", "ياسر": "كاتب محتوى عقاري", "وليد": "كاتب ردود العملاء وبيانات الأزمات", "هند": "مترجمة ومعرّبة", "مشاعل": "مدققة لغوية", "راكان": "محلل ترندات تيك توك", "دانة": "مخططة محتوى", "رنا": "استراتيجية براند", "جود": "مديرة حملات مؤثرين", "سعد": "محلل أداء ومنافسين", "نورة": "مصممة جرافيك", "طلال": "مصمم هويات وشعارات", "ماجد": "مصمم موشن جرافيك", "زياد": "مونتير ريلز وتيك توك", "فيصل": "مخرج فيديو AI", "غادة": "رسامة ستوريبورد", "هتون": "مصورة منتجات", "سلطان": "معلّق صوتي", "معاذ": "مؤلف موسيقى ومؤثرات صوتية"};
 const app=document.getElementById('app');
-let project='',type='',chats={},done=[],learned=[],info={},by={},daily={},past=[],posts=[],box_={};
-try{const s=JSON.parse(localStorage.getItem('mk-app')||'{}');project=s.project||'';type=s.type||'';chats=s.chats||{};done=s.done||[];learned=s.learned||[];info=s.info||{};by=s.by||{};daily=s.daily||{};past=s.past||[];posts=s.posts||[];box_=s.box||{}}catch(e){}
-const save=()=>{const put=c=>localStorage.setItem('mk-app',JSON.stringify({project,type,chats:c,done,learned,info,by,daily,past,posts,box:box_}));try{put(chats)}catch(e){try{put(JSON.parse(JSON.stringify(chats,(k,v)=>typeof v==='string'&&v.startsWith('data:')?'':v)))}catch(x){}}};
+let project='',type='',chats={},done=[],learned=[],info={},by={},daily={},past=[],posts=[],box_={},nick='',unread={},dailySeen='';
+try{const s=JSON.parse(localStorage.getItem('mk-app')||'{}');project=s.project||'';type=s.type||'';chats=s.chats||{};done=s.done||[];learned=s.learned||[];info=s.info||{};by=s.by||{};daily=s.daily||{};past=s.past||[];posts=s.posts||[];box_=s.box||{};nick=s.nick||'';unread=s.unread||{};dailySeen=s.dailySeen||''}catch(e){}
+const save=()=>{const put=c=>localStorage.setItem('mk-app',JSON.stringify({project,type,chats:c,done,learned,info,by,daily,past,posts,box:box_,nick,unread,dailySeen}));try{put(chats)}catch(e){try{put(JSON.parse(JSON.stringify(chats,(k,v)=>typeof v==='string'&&v.startsWith('data:')?'':v)))}catch(x){}}};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const isPod=()=>type==='podcast'||/بودكاست|بودكست|podcast/i.test(project);
 const team=()=>{let l=(TEAM[type==='other'&&isPod()?'podcast':type]||TEAM.other).map(x=>x[0]).filter(n=>n!=='دانة');if(isPod())l=['ناصر',...l.filter(n=>n!=='ناصر')];return ['دانة',...l].slice(0,5)};
@@ -211,7 +214,7 @@ function doc_(n){const sh=el('div','doc'),x=el('button','pill','رجوع'),f=el(
 function reportPane(agent,reply){const sh=el('div','shade'),p=el('form','pane'),t=el('textarea','ans'),go_=el('button','cta','أرسل البلاغ'),msg=el('p','','');sh.onclick=e=>{if(e.target===sh)sh.remove()};t.rows=3;t.placeholder='وش المشكلة في هالرد؟';msg.style.marginTop='10px';
  p.append(el('h2','','بلّغ عن رد'),t,go_,msg);p.onsubmit=async e=>{e.preventDefault();msg.textContent='لحظة…';try{const r=await fetch('/api/report.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'content',agent,text:(t.value.trim()||'بدون تفاصيل')+'\n— الرد —\n'+reply.slice(0,1500)})});if(r.ok){go_.disabled=true;msg.textContent='وصلنا البلاغ، بنراجعه.'}else msg.textContent='ما انرسل، جرّب بعد شوي.'}catch(x){msg.textContent='ما قدرت أتصل.'}};sh.append(p);app.append(sh)}
 function deletePane(){const sh=el('div','shade'),p=el('form','pane'),w=field('password','كلمة المرور','current-password'),go_=el('button','cta','احذف حسابي نهائيًا'),msg=el('p','','');sh.onclick=e=>{if(e.target===sh)sh.remove()};msg.style.marginTop='10px';
- p.append(el('h2','','حذف الحساب'),el('p','','ينحذف حسابك وكل الشغل المحفوظ فيه، وما يرجع.'),w,go_,msg);
+ p.append(el('h2','','حذف الحساب'),el('p','','ينحذف حسابك وكل الشغل المحفوظ فيه، وما يرجع.'+(NATIVE?' إذا عندك اشتراك من آبل، ألغه من إعدادات الآيفون لأن حذف الحساب ما يوقف الخصم.':'')),w,go_,msg);
  p.onsubmit=async e=>{e.preventDefault();if(!w.value){msg.textContent='اكتب كلمة المرور.';return}msg.textContent='لحظة…';
   try{const r=await post_({a:'delete_account',password:w.value});const j=await r.json().catch(()=>({}));
    if(r.ok){sh.remove();alert('انحذف حسابك.')}else msg.textContent=j.error==='signed_out'?'سجّل دخولك أول.':j.error==='wrong'?'كلمة المرور غلط.':'ما انحذف، جرّب مرة ثانية.'}catch(x){msg.textContent='ما قدرت أتصل.'}};
@@ -219,6 +222,7 @@ function deletePane(){const sh=el('div','shade'),p=el('form','pane'),w=field('pa
 const ERR={trial_done:'خلصت رسائلك المجانية. ادخل بحسابك المشترك وكمّل.',trial_agent:'التجربة المجانية مع موظف واحد بس. ادخل بحسابك المشترك عشان تكلم الكل.',budget:'وصلنا حد الصرف لهالشهر.',rate_limited:'رسائل كثيرة ورا بعض، جرّب بعد شوي.',too_long:'المحادثة طالت. امسح البيانات وابدأ من جديد.',not_configured:'الخدمة مو مفعّلة للحين.'};
 function system(n,grp){const t=(TYPES.find(x=>x[0]===type)||[,,''])[2];
  return 'أنت '+n+'، '+ROLES[n]+' في «محتواك»، فريق صنّاع محتوى سعودي. '+(BRIEFS[n]||'')+'\nالمشروع: '+project.replace(/[.\n]/g,' ')+'.\nالنوع: '+t+'.\n'
+ +(nick?'العميل يحب تناديه «'+nick.replace(/[«»\n]/g,' ')+'». نادِه فيه بشكل طبيعي، ولا تناديه باسم المشروع.\n':'')
  +(known()?'معلومات عطاها العميل عن نفسه، ابنِ عليها ولا تسأله عنها مرة ثانية:\n'+QS().filter(q=>info[q[0]]).map(q=>'- '+q[1]+' '+info[q[0]].replace(/\n/g,' ')).join('\n')+'\n':'')
  +'إذا ناقصك معلومة تغيّر الشغل، اسأل سؤال واحد دقيق قبل ما تفترض.\n'
  +'أنت تسولف في تطبيق محادثة'+(grp?' داخل قروب فيه: '+team().map(x=>x+' ('+ROLES[x]+')').join('، '):'')+'.\n'
@@ -242,8 +246,9 @@ function start(b){const s=screen(b);const sc=el('div','scroll'),f=el('form','sta
 sc.append(hero('فريقك جاهز','قل لنا وش مشروعك ونجمعهم لك'),f);
 const i=el('input');i.placeholder='وش اسم مشروعك؟';i.maxLength=40;i.value=project;i.setAttribute('aria-label','اسم المشروع');
 const w=el('div','types');TYPES.forEach(([k,,n])=>{const c=el('button','type'+(type===k?' on':''),n);c.type='button';c.onclick=()=>{type=k;[...w.children].forEach(x=>x.classList.toggle('on',x===c))};w.append(c)});
-f.append(i,el('div','lbl','نشاطك'),w,el('button','cta','يلا نبدأ'),el('div','fine',LIVE?'رسائلك يرد عليها ذكاء اصطناعي. أول ٣ رسائل مجانية.':'نسخة تجريبية: الردود مكتوبة مسبقًا، وبياناتك تبقى على جهازك.'));
-f.onsubmit=ev=>{ev.preventDefault();if(!i.value.trim()){i.classList.remove('err');void i.offsetWidth;i.classList.add('err');i.focus();return}project=i.value.trim();type=type||'other';done=[];learned=[];info={};by={};daily={};past=[];posts=[];box_={};chats={'*':[['دانة','صباح الخير، معك دانة. أنا أستلم طلباتك وأوزعها.\nجاوب على أسئلة التعارف وأبني لك أفكار على مقاسك.']]};save();step=0;go('brief')};
+const nk=el('input');nk.placeholder='وش تحب التيم يناديك؟ (مثلًا: أبو فهد)';nk.maxLength=20;nk.value=nick;nk.setAttribute('aria-label','اسمك اللي يناديك فيه التيم');
+f.append(i,nk,el('div','lbl','نشاطك'),w,el('button','cta','يلا نبدأ'),el('div','fine',LIVE?'رسائلك يرد عليها ذكاء اصطناعي. أول ٣ رسائل مجانية.':'نسخة تجريبية: الردود مكتوبة مسبقًا، وبياناتك تبقى على جهازك.'));
+f.onsubmit=ev=>{ev.preventDefault();if(!i.value.trim()){i.classList.remove('err');void i.offsetWidth;i.classList.add('err');i.focus();return}project=i.value.trim();nick=nk.value.trim();unread={};dailySeen='';type=type||'other';done=[];learned=[];info={};by={};daily={};past=[];posts=[];box_={};chats={'*':[['دانة','صباح الخير'+(nick?' '+nick:'')+'، معك دانة. أنا أستلم طلباتك وأوزعها.\nجاوب على أسئلة التعارف وأبني لك أفكار على مقاسك.']]};save();step=0;go('brief')};
 s.append(sc)}
 const QS=()=>{const pod=isPod();return [
 ['what',pod?'وش فكرة البودكاست؟ ووش يميزه عن غيره؟':'وش تسوي بالضبط؟ ووش يميزك عن غيرك؟','اكتب كأنك تسولف مع صديق'],
@@ -287,7 +292,7 @@ function crew(){const s=screen(),sc=el('div','scroll');sc.append(hero('فريق�
  s.append(sc,tabs('crew'))}
 function tabs(on){const t=el('nav','tabs');[['list','chat','المحادثات'],['cal','cal','التقويم'],['studio','star','الاستوديو'],['crew','team','فريقي'],['me','me','مشروعي']].forEach(([v,ic,n])=>{const b=el('button',on===v?'on':'');b.append(svg(IC[ic]),document.createTextNode(n));b.onclick=()=>{history.replaceState(v,'');show(v)};t.append(b)});return t}
 const last=(id,f)=>{const c=chats[id];return c&&c.length?(c[c.length-1][1].replace(/\n/g,' ')||'صورة'):f};
-function row(a,t,sub,id,role){const r=el('button','row'),d=el('div'),b=el('b','',t);if(role)b.append(el('small','',role));d.append(b,el('span','',sub));r.append(a,d);r.onclick=()=>go(id);return r}
+function row(a,t,sub,id,role){const r=el('button','row'),d=el('div'),b=el('b','',t);if(role)b.append(el('small','',role));d.append(b,el('span','',sub));r.append(a,d);if(unread[id])r.append(el('em','badge',unread[id].toLocaleString('ar-EG')));r.onclick=()=>go(id);return r}
 const today=()=>new Date().toLocaleDateString('en-CA');
 let thinking=false,ideaErr='';
 const IDEA_PROMPT=()=>'أبغى فكرة اليوم. لا تعطيني نصيحة عامة تنفع لأي أحد (مثل: صوّر الكواليس، أو قص أقوى لقطة). أبغى فكرة ما تركب إلا على مشروعي، فيها رأي وزاوية. فكّر بثلاث أفكار بينك وبين نفسك وارمِ المتوقع، وعطني أقواها بس، بهذا الشكل بدون تنسيق markdown:\nالفكرة: اسم لها وسطرين يشرحونها\nليش بتمشي: التوتر أو الفضول اللي تلعب عليه عند جمهوري تحديدًا\nكيف تنفذها: ثلاث أو أربع خطوات عملية\nأول ٥ ثواني: الجملة اللي تنقال بالضبط\nالخطر: وش ممكن يخرّبها وكيف نتفاداه'+(past.length?'\nلا تكرر هالأفكار أو شبيهاتها: '+past.join('، '):'');
@@ -303,7 +308,8 @@ function todayCard(){const c=el('div','card idea');
   const body=el('p','',daily.text),row_=el('div','two'),go_=el('button','pill','نشتغل عليها'),re=el('button','link','ما أقنعتني');
   go_.onclick=()=>{(chats['*']=chats['*']||[]).push(['دانة',daily.text,now()]);save();go('*')};re.onclick=()=>makeIdea(draw);row_.append(go_,re);c.append(body,row_)};
  draw();return c}
-function list(b){const s=screen(b),sc=el('div','scroll');sc.append(hero('محتواك',project),todayCard());
+function list(b){const s=screen(b),sc=el('div','scroll');s.dataset.list='1';sc.append(hero(nick?'هلا '+nick:'محتواك',project),todayCard());
+if(MN&&!notifOn()&&!localStorage.getItem('mk-notif-no')){const c=el('div','card'),y=el('button','pill','فعّل التنبيهات'),x=el('button','link','مو الحين');y.onclick=async()=>{await enableNotif();c.remove()};x.onclick=()=>{try{localStorage.setItem('mk-notif-no','1')}catch(e){}c.remove()};c.append(el('p','','خل التيم ينبهك قبل المباريات والمناسبات ومواعيد النشر.'),y,x);sc.append(c)}
 if(known()<QS().length){const c=el('div','card'),bt=el('button','pill',known()?'كمّل التعارف':'عرّف فريقك عليك'),bar=el('div','prog'),fill=el('i');fill.style.width=Math.max(4,pct())+'%';bar.append(fill);c.append(el('p','',known()?'باقي أشياء ما نعرفها عنك':'فريقك ما يعرف عنك إلا اسم مشروعك'),bar,bt);bt.onclick=()=>{step=Math.max(0,QS().findIndex(q=>!info[q[0]]));go('brief')};sc.prepend?sc.insertBefore(c,sc.children[1]):sc.append(c)}
 const g=el('div','list');const ga=el('div','av');ga.style.background='var(--y)';ga.style.color='var(--ink)';ga.append(svg('<circle cx="9" cy="8" r="3.500"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 20c.8-4 3.3-6 6.500-6s5.700 2 6.500 6M16 14c3 0 5 2 5.500 5"/>'));g.append(row(ga,'فريق '+project,last('*',''),'*'));sc.append(el('h3','','القروب'),g);
 const l=el('div','list');team().forEach(n=>l.append(row(av(n),n,last(n,'اضغط وكلّمه'),n,ROLES[n])));sc.append(el('h3','','خاص'),l,el('h3','',''));s.append(sc,tabs('list'))}
@@ -311,13 +317,14 @@ const l=el('div','list');team().forEach(n=>l.append(row(av(n),n,last(n,'اضغط
 function me(){const s=screen(),sc=el('div','scroll');sc.append(hero(project,(TYPES.find(x=>x[0]===type)||[,,''])[2]));
 const a=el('div','card sheet');a.append(el('p','',LIVE?'محادثاتك محفوظة على جهازك، ورسائلك تُرسل إلى Claude من Anthropic عشان يرد عليك الفريق.':'هذي نسخة تجريبية: الردود مكتوبة مسبقًا. في النسخة الحقيقية تُرسل رسائلك لخدمة ذكاء اصطناعي خارجية (Claude من Anthropic)، ونطلب موافقتك قبلها.'));
 const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};done=[];learned=[];info={};by={};daily={};past=[];posts=[];box_={};history.replaceState('start','');start()};const lg=el('button','link','دخول حسابك');lg.onclick=()=>loginPane(()=>{lg.textContent='تم الدخول';lg.disabled=true});if(LIVE){const su=el('button','link','حساب جديد');su.onclick=()=>loginPane(null,true);const rm=el('button','link','حذف حسابي');rm.onclick=deletePane;l.append(lg,su,rm);if(agreed){const rv=el('button','link','إلغاء موافقة الذكاء الاصطناعي');rv.onclick=()=>{agreed=false;try{localStorage.removeItem('mk-ai-ok')}catch(x){}rv.textContent='انلغت الموافقة';rv.disabled=true};l.append(rv)}}
-[['privacy','سياسة الخصوصية'],['terms','الشروط والأحكام'],['support','تواصل معنا']].forEach(([n,t])=>{const b=el('button','link',t);b.onclick=()=>doc_(n);l.append(b)});if(!NATIVE){const pk=el('button','link','الباقات');pk.onclick=plansPane;l.append(pk)}const br=el('button','link','عدّل معلوماتك');br.onclick=()=>{step=0;go('brief')};l.append(br,e,d);sc.append(a,l);if(learned.length){const c=el('div','card');c.append(el('small','','وش تعلّم فريقك عنك'),el('p','',learned.map(x=>'• '+x).join('\n')));c.lastChild.style.whiteSpace='pre-line';sc.append(c)}s.append(sc,tabs('me'))}
+[['privacy','سياسة الخصوصية'],['terms','الشروط والأحكام'],['support','تواصل معنا']].forEach(([n,t])=>{const b=el('button','link',t);b.onclick=()=>doc_(n);l.append(b)});if(canBuy()){const pk=el('button','link','الباقات');pk.onclick=plansPane;l.append(pk)}const nm=el('button','link',nick?'يناديك التيم: '+nick:'وش تحب التيم يناديك؟');nm.onclick=()=>{const v=prompt('وش تحب التيم يناديك؟',nick);if(v===null)return;nick=v.trim().slice(0,20);save();syncNotif();me()};l.append(nm);if(MN){const nt=el('button','link',notifOn()?'التنبيهات مفعّلة':'فعّل التنبيهات');nt.onclick=async()=>{if(!await enableNotif())alert('فعّلها من إعدادات الآيفون ← محتواك ← الإشعارات.');me()};l.append(nt)}
+const br=el('button','link','عدّل معلوماتك');br.onclick=()=>{step=0;go('brief')};l.append(br,e,d);sc.append(a,l);if(learned.length){const c=el('div','card');c.append(el('small','','وش تعلّم فريقك عنك'),el('p','',learned.map(x=>'• '+x).join('\n')));c.lastChild.style.whiteSpace='pre-line';sc.append(c)}s.append(sc,tabs('me'))}
 function kept(){const s=screen(),sc=el('div','scroll');sc.append(hero('المعتمد','الشغل اللي وافقت عليه'));
 if(!done.length)sc.append(el('div','empty','ما اعتمدت شي للحين.\nإذا عجبك رد اضغط «اعتمدها».'));
 done.slice().reverse().forEach(([n,t])=>{const c=el('div','card'),btn=el('button','pill','انسخ');c.append(el('small','',n+' · '+ROLES[n]),el('p','',t),btn);btn.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>btn.textContent='انتسخ')};sc.append(c)});
 s.append(sc,tabs('studio'))}
 const now=()=>new Date().toLocaleTimeString('ar-SA-u-nu-arab',{hour:'numeric',minute:'2-digit'});
-function chat(id,b){const grp=id==='*';chats[id]=chats[id]||[[id,'هلا، معك '+id+'. وش نشتغل عليه في «'+project+'»؟',now()]];
+function chat(id,b){const grp=id==='*';if(unread[id]){delete unread[id];save()}chats[id]=chats[id]||[[id,'هلا'+(nick?' '+nick:'')+'، معك '+id+'. وش نشتغل عليه في «'+project+'»؟',now()]];
 const log=chats[id],s=screen(b),top=el('header','top'),back=el('button');back.setAttribute('aria-label','رجوع');back.append(svg(IC.back));back.onclick=()=>history.back();
 const sub=grp?team().join('، '):ROLES[id],who=el('button','who'),d=el('div'),st=el('span','',sub);d.append(el('b','',grp?'فريق '+project:id),st);if(!grp)who.append(av(id,true));who.append(d);who.onclick=()=>pane(grp?null:id);
 const hot=el('button','hot',grp?'شد على التيم':'شد عليه');top.append(back,who,hot);
@@ -337,7 +344,7 @@ const line=(n,push)=>()=>{const r=SAY[n]||['وصلني.','خلني أعيدها 
  const k=level(n);return k<2?PUSH[k]+r[k+1]:'هذا أقصى اللي عندي في النسخة التجريبية. في الحقيقية ما أوقف لين ترضى.'};
 let busy=false;
 async function real(n,img){if(busy)return;busy=true;st.textContent=n+' يكتب…';const w=el('div','line'),m=el('div','m'),dt=el('span','dots');dt.append(el('i'),el('i'),el('i'));m.append(dt);if(grp)w.append(av(n,true));w.append(m);box.append(w);down(true);
- try{const [text,got]=learn(await ask(n,grp,log,img),n);const r=[n,text,now(),'',got];log.push(r);save();w.remove();if(box.isConnected){bubble(r);actions()}}
+ try{const [text,got]=learn(await ask(n,grp,log,img),n);const r=[n,text,now(),'',got];log.push(r);save();w.remove();if(box.isConnected){bubble(r);actions();if(document.hidden)alert_(id,n,text)}else alert_(id,n,text)}
  catch(e){w.remove();if(box.isConnected){const note=el('div','empty',ERR[e.code]||'ما وصل الرد. تأكد من النت وجرّب مرة ثانية.');const [label,act]=gate(e.code,()=>real(n,img)),btn=el('button','pill',label);btn.onclick=()=>{note.remove();act()};note.append(el('br'),btn);box.append(note);down(true)}}
  busy=false;st.textContent=sub}
 const lastAgent=()=>{for(let k=log.length-1;k>=0;k--)if(log[k][0])return log[k][0];return 'دانة'};
@@ -358,6 +365,7 @@ i.rows=1;i.placeholder=grp?'اكتب للفريق…':'اكتب…';sb.setAttrib
 const grow=()=>{i.style.height='46px';i.style.height=Math.min(120,i.scrollHeight+3)+'px'};i.oninput=grow;
 i.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();f.requestSubmit()}};
 sb.onpointerdown=ev=>ev.preventDefault();
+s.dataset.chat=id;
 f.onsubmit=ev=>{ev.preventDefault();const t=i.value.trim();if((!t&&!pic)||(LIVE&&busy))return;const p=pic;i.value='';grow();clear();send(t,p)};
 function pane(n){const sh=el('div','shade'),p=el('div','pane');sh.onclick=ev=>{if(ev.target===sh)sh.remove()};
  if(n){p.append(av(n),el('h2','',n),el('p','',ROLES[n]));(QUICK[n]||['عطني فكرة','راجع شغلي']).forEach(q=>{const c=el('button','chip',q);c.onclick=()=>{sh.remove();send('أبغى '+q,'',n)};p.append(c)})}
@@ -365,7 +373,7 @@ function pane(n){const sh=el('div','shade'),p=el('div','pane');sh.onclick=ev=>{i
  sh.append(p);s.append(sh)}
 s.append(top,box);
 if(grp){const c=el('div','chips');team().forEach(n=>{const x=el('button','chip','@'+n);x.type='button';x.append(el('small','',ROLES[n]));x.onclick=()=>{i.value='@'+n+' '+i.value.replace(/^@\S+ /,'');i.focus()};c.append(x)});s.append(c)}
-s.append(prev,f);log.forEach(m=>bubble(m,true));if(!(log[log.length-1]||[])[1]?.startsWith('هلا، معك'))actions();requestAnimationFrame(()=>down())}
+s.append(prev,f);log.forEach(m=>bubble(m,true));if(!/^هلا[^،]*، معك/.test((log[log.length-1]||[])[1]||''))actions();requestAnimationFrame(()=>down())}
 // ===== التقويم والاستوديو =====
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const AR=n=>Number(n).toLocaleString('ar-EG',{useGrouping:false});
@@ -453,13 +461,15 @@ function studio(){const s=screen(),sc=el('div','scroll');
    sc.append(c)});sc.scrollTop=top};
  draw();s.append(sc,tabs('studio'))}
 // ===== الباقات =====
-// داخل تطبيق المتجر ما نعرض شراء: قوانين آبل تمنع الدفع من خارجها
+// داخل تطبيق المتجر الشراء بنظام آبل فقط
 const NATIVE=!!window.Capacitor;
-const PKGS=[['start','البداية','٩٩','موظف واحد تختاره، التقويم والجدولة، ١٥٠ رد'],['team','الفريق','٢٩٩','دانة وفريقك، استوديو ٣٦٠، خطة السنة، التعاون مع البراندات، ٦٠٠ رد'],['agency','الوكالة','٧٩٩','الموظفين الـ٣٦ كلهم، ٣ مشاريع قريبًا، ٢٠٠٠ رد']];
+const MN=window.Capacitor?.Plugins?.MN||null;
+const canBuy=()=>!NATIVE||!!MN;
+const PID=k=>'cc.muhtwak.app.'+k;
+const PKGS=[['start','البداية','٩٩','موظف واحد تختاره، التقويم والجدولة، ١٥٠ رد'],['team','الفريق','٢٩٩','دانة وفريقك، استوديو ٣٦٠، خطة السنة، التعاون مع البراندات، ٦٠٠ رد'],['agency','الوكالة','٧٩٩','الموظفين الـ٣٦ كلهم، ٢٠٠٠ رد']];
 Object.assign(ERR,{plan_limit:'خلص رصيد باقتك لهالشهر.',plan_agent:'وصلت عدد الموظفين في باقتك. رقّ الباقة عشان تكلم غيرهم.',plan_expired:'انتهت باقتك. جددها عشان تكمّل.'});
-if(NATIVE)Object.assign(ERR,{plan_agent:'هالموظف مو ضمن حسابك الحالي.',plan_expired:'انتهت مدة حسابك.',plan_limit:'خلصت ردود هالشهر.',trial_done:'خلصت رسائلك المجانية.',trial_agent:'التجربة المجانية مع موظف واحد بس.'});
-function gate(code,retry){const c=String(code);if(c.startsWith('trial'))return ['دخول',()=>loginPane(retry)];if(c.startsWith('plan_')&&!NATIVE)return ['الباقات',plansPane];return ['حاول مرة ثانية',retry]}
-function plansPane(){const sh=el('div','shade'),p=el('div','pane tall');sh.onclick=e=>{if(e.target===sh)sh.remove()};p.append(el('h2','','الباقات'));
+function gate(code,retry){const c=String(code);if(c.startsWith('trial'))return ['دخول',()=>loginPane(retry)];if(c.startsWith('plan_')&&canBuy())return ['الباقات',plansPane];return ['حاول مرة ثانية',retry]}
+function plansPane(){if(NATIVE)return storePane();const sh=el('div','shade'),p=el('div','pane tall');sh.onclick=e=>{if(e.target===sh)sh.remove()};p.append(el('h2','','الباقات'));
  PKGS.forEach(([k,n,pr,txt])=>{const c=el('div','card'),b=el('button','pill','اطلبها'),msg=el('div','lbl','');
   c.append(el('p','ttl',n+' · '+pr+' ريال بالشهر'),el('div','lbl',txt),b,msg);
   const ask_=async()=>{b.disabled=true;msg.textContent='لحظة…';try{const r=await fetch('/api/account.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'request_sub',plan:k})});
@@ -467,6 +477,48 @@ function plansPane(){const sh=el('div','shade'),p=el('div','pane tall');sh.oncli
     b.disabled=false;msg.textContent='';if(r.status===401)loginPane(ask_);else msg.textContent='ما انرسل، جرّب مرة ثانية.'}catch(e){b.disabled=false;msg.textContent='ما قدرت أتصل.'}};
   b.onclick=()=>LIVE?ask_():(msg.textContent='تشتغل في النسخة الحية بس.');p.append(c)});
  const a=el('button','link','ما عندك حساب؟ سجّل');a.onclick=()=>loginPane(null,true);p.append(a);sh.append(p);app.append(sh)}
+
+// ===== شراء آبل =====
+async function sendJws(list){if(!list.length)return {ok:false,error:'none'};const r=await fetch('/api/iap.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({jws:list})});const j=await r.json().catch(()=>({}));return {ok:r.ok,error:j.error,status:r.status}}
+const IAP_ERR={other_account:'هالاشتراك مربوط بحساب ثاني.',expired:'الاشتراك منتهي.',none:'ما لقينا اشتراك على هالآيفون.',signed_out:'سجّل دخولك أول.'};
+async function storePane(){const sh=el('div','shade'),p=el('div','pane tall'),msg=el('p','','لحظة…');sh.onclick=e=>{if(e.target===sh)sh.remove()};p.append(el('h2','','الباقات'),msg);sh.append(p);app.append(sh);
+ let prods=[];try{prods=(await MN.products({ids:PKGS.map(x=>PID(x[0]))})).products}catch(e){}
+ msg.textContent=prods.length?'':'الباقات مو متاحة الحين، جرّب بعد شوي.';
+ const signed=async()=>{try{return (await fetch('/api/account.php',{credentials:'same-origin'})).ok}catch(e){return false}};
+ PKGS.forEach(([k,n,,txt])=>{const pr=prods.find(x=>x.id===PID(k));if(!pr)return;const c=el('div','card'),b=el('button','pill','اشترك');
+  c.append(el('p','ttl',n+' · '+pr.price+' بالشهر'),el('div','lbl',txt),b);
+  const buy=async()=>{if(!await signed())return loginPane(buy,true);b.disabled=true;msg.textContent='لحظة…';
+   try{const r=await MN.purchase({id:pr.id});if(!r.jws){msg.textContent=r.pending?'العملية تنتظر الموافقة.':'';b.disabled=false;return}
+    const v=await sendJws([r.jws]);msg.textContent=v.ok?'تفعّلت باقتك.':IAP_ERR[v.error]||'تم الشراء وما قدرنا نفعّله، اضغط «استعادة المشتريات».';if(v.ok)b.textContent='مشترك'}
+   catch(e){msg.textContent='ما تمت العملية.'}b.disabled=false};
+  b.onclick=buy;p.append(c)});
+ const rs=el('button','link','استعادة المشتريات'),mg=el('button','link','إدارة الاشتراك');
+ rs.onclick=async()=>{if(!await signed())return loginPane(()=>rs.onclick());msg.textContent='لحظة…';try{const v=await sendJws((await MN.restore()).jws);msg.textContent=v.ok?'رجعت باقتك.':IAP_ERR[v.error]||'ما قدرنا نستعيدها.'}catch(e){msg.textContent='ما تمت العملية.'}};
+ mg.onclick=()=>MN.manage();
+ const tl=el('button','link','الشروط والأحكام'),pl=el('button','link','سياسة الخصوصية');tl.onclick=()=>doc_('terms');pl.onclick=()=>doc_('privacy');
+ p.append(el('p','lbl','اشتراك شهري يتجدد تلقائيًا بنفس السعر ويُخصم من حساب آبل، إلا إذا ألغيته قبل التجديد بـ٢٤ ساعة على الأقل من إعدادات حسابك.'),rs,mg,tl,pl)}
+
+// ===== التنبيهات ورسالة اليوم =====
+const notifOn=()=>{try{return localStorage.getItem('mk-notif')==='1'}catch(e){return false}};
+function toast(chatId,who,text){document.querySelector('.toast')?.remove();const t=el('button','toast'),d=el('div');d.append(el('b','',who),el('span','',text.replace(/\n/g,' ')));t.append(av(who,true),d);t.onclick=()=>{t.remove();go(chatId)};app.append(t);setTimeout(()=>t.remove(),5000)}
+// رسالة وصلت والمستخدم مو فاتحها
+function alert_(chatId,who,text){if(!document.querySelector('.screen[data-chat="'+chatId+'"]')){unread[chatId]=(unread[chatId]||0)+1;save()}
+ if(document.hidden){if(MN&&notifOn())MN.show({title:who,body:text.slice(0,180),agent:chatId})}else{toast(chatId,who,text);if(document.querySelector('.screen[data-list]'))show('list')}}
+window.openAgent=n=>{if(project)go(n==='*'||team().includes(n)?n:'list')};
+async function enableNotif(){if(!MN)return false;let ok=false;try{ok=(await MN.requestPermission()).granted}catch(e){}try{localStorage.setItem('mk-notif',ok?'1':'0')}catch(e){}if(ok)syncNotif();return ok}
+// تذكيرات مجدولة على الجوال (المناسبات ومواعيد النشر) + تسجيل الجهاز لإشعارات السيرفر
+async function syncNotif(){if(!MN||!notifOn()||!project)return;const t=team(),hi=nick||'مولاي',now_=Date.now(),items=[];
+ const d0=new Date();for(let k=0;k<2;k++){const m=new Date(d0.getFullYear(),d0.getMonth()+k,1);events(m.getFullYear(),m.getMonth()).forEach(([date,name],i)=>{const at=new Date(date+'T18:00:00');at.setDate(at.getDate()-1);const who=t[(at.getDate()+i)%t.length];
+  if(at>now_&&at-now_<30*864e5)items.push({id:'ev'+date+i,title:who,body:'ترا يا '+hi+'، بكرا '+name+'. جهّز منشورك من الحين، وإذا تبي أكتبه لك تعال.',at:+at,agent:who})})}
+ posts.filter(p=>p.st<2).forEach(p=>{const at=+new Date(p.date+'T'+p.time+':00');if(at>now_)items.push({id:'p'+p.id,title:t[0],body:'يا '+hi+'، حان وقت النشر: '+p.text.slice(0,100),at,agent:t[0]})});
+ try{await MN.schedule({items:items.sort((a,b)=>a.at-b.at).slice(0,48)})}catch(e){}
+ try{const {token}=await MN.register();if(token)await fetch('/api/device.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,type,nick,agents:t})})}catch(e){}}
+async function syncDaily(){if(!LIVE||!project||dailySeen===today())return;
+ try{const j=await (await fetch('/api/daily.php?type='+encodeURIComponent(type||'other'))).json();if(!j.text)return;const t=team(),who=t[new Date().getDate()%t.length];
+  dailySeen=today();chats[who]=chats[who]||[];chats[who].push([who,j.text.replace(/\{name\}/g,nick||'مولاي'),now()]);save();
+  const open_=document.querySelector('.screen[data-chat="'+who+'"]');if(open_)show(who);else alert_(who,who,chats[who][chats[who].length-1][1])}catch(e){}}
+async function wake(){syncDaily();syncNotif();
+ if(MN)try{const {jws}=await MN.entitlements();if(jws.length)await sendJws(jws)}catch(e){}}
 
 function show(v,b){if(v==='start'||!project)start(b);else if(v==='list')list(b);else if(v==='me')me();else if(v==='done')kept();else if(v==='cal')cal();else if(v==='studio')studio();else if(v==='brief')brief(b);else if(v==='crew')crew();else chat(v,b)}
 function go(v){history.pushState(v,'');show(v)}
@@ -476,4 +528,5 @@ const vv=window.visualViewport;if(vv){const fit=()=>{app.style.height=vv.height+
 let sx=0,sy=0;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{const t=e.changedTouches[0];if(sx>innerWidth-28&&sx-t.clientX>70&&Math.abs(t.clientY-sy)<60&&document.querySelector('.top'))history.back()},{passive:true});
 const first=project?'list':'start';history.replaceState(first,'');show(first);
+wake();document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
 </script></body></html>

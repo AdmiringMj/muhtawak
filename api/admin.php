@@ -11,5 +11,5 @@ if(($_SERVER['REQUEST_METHOD']??'GET')==='GET'){
 same_origin();$b=body();
 if(($b['a']??'')==='set_plan'){$p=(string)($b['plan']??'');if($p!=='pro'&&!isset(PLANS[$p]))$p='none';
   // كل تفعيل يبدأ ٣٠ يوم جديدة برصيد كامل
-  db()->prepare("UPDATE accounts SET plan=?,plan_since=?,plan_used=0,plan_agents='[]',sub_requested=CASE WHEN ?='none' THEN sub_requested ELSE 0 END WHERE id=?")->execute([$p,time(),$p,(int)($b['id']??0)]);out(200,['ok'=>true]);}
+  db()->prepare("UPDATE accounts SET plan=?,plan_end=0,plan_since=?,plan_used=0,plan_agents='[]',sub_requested=CASE WHEN ?='none' THEN sub_requested ELSE 0 END WHERE id=?")->execute([$p,time(),$p,(int)($b['id']??0)]);out(200,['ok'=>true]);}
 out(400,['error'=>'action']);

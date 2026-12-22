@@ -20,12 +20,16 @@ function db(){
    CREATE TABLE IF NOT EXISTS tokens(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,kind TEXT NOT NULL,hash TEXT UNIQUE NOT NULL,expires INTEGER NOT NULL,used INTEGER NOT NULL DEFAULT 0);
    CREATE TABLE IF NOT EXISTS trials(ip TEXT PRIMARY KEY,agent TEXT NOT NULL,used INTEGER NOT NULL DEFAULT 0,created INTEGER NOT NULL);
    CREATE TABLE IF NOT EXISTS lessons(id INTEGER PRIMARY KEY,account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,agent TEXT NOT NULL,lesson TEXT NOT NULL,created INTEGER NOT NULL,UNIQUE(account_id,agent,lesson));
-   CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY,account_id INTEGER REFERENCES accounts(id) ON DELETE CASCADE,kind TEXT NOT NULL,email TEXT,agent TEXT,text TEXT NOT NULL,created INTEGER NOT NULL);");
+   CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY,account_id INTEGER REFERENCES accounts(id) ON DELETE CASCADE,kind TEXT NOT NULL,email TEXT,agent TEXT,text TEXT NOT NULL,created INTEGER NOT NULL);
+   CREATE TABLE IF NOT EXISTS daily(day TEXT PRIMARY KEY,data TEXT NOT NULL,created INTEGER NOT NULL);
+   CREATE TABLE IF NOT EXISTS devices(token TEXT PRIMARY KEY,account_id INTEGER REFERENCES accounts(id) ON DELETE CASCADE,type TEXT,nick TEXT,agents TEXT,sent TEXT NOT NULL DEFAULT '',updated INTEGER NOT NULL);
+   CREATE TABLE IF NOT EXISTS iap(orig TEXT PRIMARY KEY,account_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,tx TEXT NOT NULL,product TEXT,env TEXT,expires INTEGER NOT NULL,updated INTEGER NOT NULL);");
   $cols=array_column($pdo->query('PRAGMA table_info(accounts)')->fetchAll(),'name');
   if(!in_array('verified',$cols,true))$pdo->exec('ALTER TABLE accounts ADD COLUMN verified INTEGER NOT NULL DEFAULT 0');
   if(!in_array('plan',$cols,true))$pdo->exec("ALTER TABLE accounts ADD COLUMN plan TEXT NOT NULL DEFAULT 'none'");
   if(!in_array('sub_requested',$cols,true))$pdo->exec('ALTER TABLE accounts ADD COLUMN sub_requested INTEGER NOT NULL DEFAULT 0');
   foreach(['plan_since'=>'INTEGER NOT NULL DEFAULT 0','plan_used'=>'INTEGER NOT NULL DEFAULT 0','plan_agents'=>"TEXT NOT NULL DEFAULT '[]'",'sub_plan'=>"TEXT NOT NULL DEFAULT ''"] as $c=>$def)if(!in_array($c,$cols,true))$pdo->exec("ALTER TABLE accounts ADD COLUMN $c $def");
+  if(!in_array('plan_end',$cols,true))$pdo->exec('ALTER TABLE accounts ADD COLUMN plan_end INTEGER NOT NULL DEFAULT 0'); // نهاية اشتراك آبل
   return $pdo;
 }
 // رموز التأكيد واستعادة كلمة المرور: نحفظ بصمتها بس
@@ -69,10 +73,10 @@ const PLAN_DAYS=30;
 // 'pro' = مفتوح بدون حدود (لصاحب الموقع)
 function plan_info($id){
   $none=['plan'=>'none','used'=>0,'limit'=>0,'agents'=>[],'ends'=>0];if(!$id)return $none;
-  $s=db()->prepare('SELECT plan,plan_since,plan_used,plan_agents FROM accounts WHERE id=?');$s->execute([$id]);$r=$s->fetch();if(!$r)return $none;
+  $s=db()->prepare('SELECT plan,plan_since,plan_used,plan_agents,plan_end FROM accounts WHERE id=?');$s->execute([$id]);$r=$s->fetch();if(!$r)return $none;
   if($r['plan']==='pro')return ['plan'=>'pro']+$none;
   if(!isset(PLANS[$r['plan']]))return $none;
-  return ['plan'=>$r['plan'],'used'=>(int)$r['plan_used'],'limit'=>PLANS[$r['plan']]['replies'],'agents'=>json_decode($r['plan_agents'],true)?:[],'ends'=>(int)$r['plan_since']+PLAN_DAYS*86400];
+  return ['plan'=>$r['plan'],'used'=>(int)$r['plan_used'],'limit'=>PLANS[$r['plan']]['replies'],'agents'=>json_decode($r['plan_agents'],true)?:[],'ends'=>(int)$r['plan_end']?:(int)$r['plan_since']+PLAN_DAYS*86400];
 }
 // يحجز رد قبل ما نصرف على Claude، ويرجّع null أو كود المنع
 function plan_take($id,$agent){
