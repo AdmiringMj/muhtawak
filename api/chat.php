@@ -2,6 +2,10 @@
 require_once __DIR__.'/db.php';
 require_once __DIR__.'/guard.php';
 require_once __DIR__.'/kb.php';
+// تصحيح إملائي ثابت: «يخذ» ← «ياخذ» (وكذلك تاخذ وناخذ مع السوابق واللواحق)
+function fix_spelling($t){
+  return preg_replace('/(?<![\p{Arabic}])((?:[وف])?(?:[بهح])?[يتن])خذ(?=(?:ها|هم|ه|ك|كم|ني|نا|ون|ين|وا|ي)?(?![\p{Arabic}]))/u','$1اخذ',$t)??$t;
+}
 if(($_SERVER['REQUEST_METHOD']??'')==='GET'){ // حالة التجربة والاشتراك
   $id=uid();$plan=account_plan($id);out(200,['plan'=>$plan,'signed_in'=>(bool)$id,'trial'=>$plan==='pro'?null:trial_status(),'per_trial'=>TRIAL_MESSAGES]);
 }
@@ -28,6 +32,7 @@ $lastTxt=$clean[count($clean)-1]['content'];if(is_array($lastTxt))$lastTxt=end($
 $kb=$sys!==''?kb_context($agentName,$lastTxt.' '.mb_substr($clean[0]['content']??'',0,400),$sys):'';
 $r=claude($sys,$clean,!empty($b['webSearch']),8000,$kb);
 if(!isset($r['error']))$r=guard_club_reply($sys,$clean,$r);
+if(!isset($r['error']))$r['text']=fix_spelling($r['text']);
 // حفظ الشغل في حساب البراند لو مسجّل
 if(!isset($r['error'])&&($id=uid())){
   try{
