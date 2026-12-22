@@ -48,7 +48,7 @@ button,input,select,textarea{font:inherit}
  <section class="hero" aria-labelledby="hi">
   <div>
    <h1 id="hi">هلا</h1>
-   <p id="sub">فريقك جاهز ٢٤ ساعة. اطلب، ناقش، واعتمد.</p>
+   <p>فريقك جاهز ٢٤ ساعة. اطلب، ناقش، واعتمد.</p>
    <a class="go" id="go" href="/">اطلب شغل جديد</a>
   </div>
   <div class="stats">
@@ -164,6 +164,7 @@ button,input,select,textarea{font:inherit}
 .subc p{margin:0;color:var(--mute);max-width:640px;line-height:1.7}
 .subc button,.subc a{background:var(--pink);color:#fff;border:none;border-radius:999px;min-height:52px;padding:0 26px;font-size:18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .subc button:disabled{opacity:.6}
+#sub-act{flex-basis:100%}.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.pcard{background:#fff;border-radius:22px;padding:20px;border:2px solid transparent}.pcard.pick{border-color:var(--pink)}.pcard h3{margin:0;font-weight:400;font-size:22px}.pcard b{font-size:30px;font-weight:400;color:var(--pink)}.pcard p{margin:6px 0 12px}
 </style>
 <div class="w">
  <section class="subc" id="sub" aria-labelledby="t-sub"><div><h2 id="t-sub">اشتراكك</h2><p id="sub-p">يحمّل…</p></div><div id="sub-act"></div></section>
@@ -235,12 +236,20 @@ function drawLessons(list){const g=$('les');g.textContent='';
 
 function drawHead(){const p=ME.profile||{};$('hi').textContent='هلا، '+(p.name||ME.account.brand);$('s1').textContent=ar(ME.usage.month);$('s2').textContent=ar(ME.usage.agents);$('s3').textContent=ar(ME.lessons.length);document.title=(p.name||ME.account.brand)+' — محتواك';}
 
-function drawSub(){const a=ME.account,box=$('sub'),p=$('sub-p'),act=$('sub-act');act.textContent='';
+const PLAN_TXT={start:'موظف واحد تختاره',team:'فريقك كامل والاستوديو',agency:'الموظفين الـ٣٦ كلهم'};
+function drawSub(){const a=ME.account,u=ME.subscription||{},P=ME.plans||{},box=$('sub'),p=$('sub-p'),act=$('sub-act');act.textContent='';box.classList.remove('on');
  if(a.plan==='pro'){box.classList.add('on');p.textContent='اشتراكك مفعّل ✓ كل الفريق شغّال لك بدون حدود التجربة.';return;}
- box.classList.remove('on');
- if(a.sub_requested){p.textContent='وصلنا طلب اشتراكك، وبنتواصل معك على '+a.email+' عشان نفعّله.';return;}
- p.textContent='التجربة المجانية موظف واحد بس. اشترك وتشتغل مع كل الفريق: كل الموظفين، وشغل محفوظ، وملاحظات يتعلمها الفريق.';
- const b=el('button',{type:'button',text:'اطلب الاشتراك'});b.onclick=async()=>{b.disabled=true;const r=await post({a:'request_sub'});if(r.ok){ME.account.sub_requested=1;drawSub();}else{b.disabled=false;b.textContent='جرّب مرة ثانية';}};act.appendChild(b);}
+ const active=P[a.plan]&&u.ends*1000>Date.now();let msg='';
+ if(active){box.classList.add('on');msg='باقة '+P[a.plan].name+' مفعّلة ✓ استخدمت '+ar(u.used)+' من '+ar(u.limit)+' رد، وتنتهي '+new Date(u.ends*1000).toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long'})+'.';}
+ else msg=P[a.plan]?'انتهت باقتك. اختر باقة عشان تكمّل.':'التجربة المجانية موظف واحد بس. اختر باقتك:';
+ if(a.sub_requested){p.textContent=(active?msg+' ':'')+'وصلنا طلبك'+(P[a.sub_plan]?' لباقة '+P[a.sub_plan].name:'')+'، وبنتواصل معك على '+a.email+' عشان نفعّله.';return;}
+ p.textContent=msg;if(active&&u.used<u.limit)return;
+ let want='';try{want=localStorage.getItem('mk-plan')||'';}catch(e){}
+ const w=el('div',{'class':'plist'});
+ Object.keys(P).forEach(k=>{const x=P[k],b=el('button',{type:'button',text:'اطلب'});
+  b.onclick=async()=>{b.disabled=true;const r=await post({a:'request_sub',plan:k});if(r.ok){ME.account.sub_requested=1;ME.account.sub_plan=k;try{localStorage.removeItem('mk-plan')}catch(e){}drawSub();}else{b.disabled=false;b.textContent='جرّب مرة ثانية';}};
+  w.appendChild(el('div',{'class':'pcard'+(k===want?' pick':'')},[el('h3',{text:x.name}),el('b',{text:ar(x.price)+' ريال'}),el('span',{text:' بالشهر'}),el('p',{text:PLAN_TXT[k]+'، '+ar(x.replies)+' رد'}),b]));});
+ act.appendChild(w);}
 $('vresend').onclick=async()=>{const b=$('vresend');b.disabled=true;const r=await post({a:'resend_verify'});b.textContent=r.ok?'انرسل ✓ شيّك على الإيميل والـ Spam':'جرّب بعد شوي';};
 $('out').onclick=async()=>{await post({a:'logout'});location.href='/';};
 $('del').addEventListener('submit',async e=>{e.preventDefault();const pw=e.target.password.value;const m=$('del-msg');if(!pw){m.textContent='اكتب كلمة المرور.';return;}const r=await post({a:'delete_account',password:pw});if(r.ok){try{localStorage.removeItem('mk-project');localStorage.removeItem('mk-lessons');}catch(x){}location.href='/';}else m.textContent=r.j.error==='wrong'?'كلمة المرور غلط.':'ما انحذف، جرّب مرة ثانية.';});

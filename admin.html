@@ -7,7 +7,7 @@
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 24px}.stats div{background:#FFF0F5;border-radius:18px;padding:14px 18px}.stats b{font-size:28px;font-weight:400;display:block}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:10px 8px;border-bottom:1px solid #FFE0EC;white-space:nowrap}th{color:#7A3D57;font-weight:400}
 .req{background:#FFD24A33}button{border:none;border-radius:999px;min-height:40px;padding:0 14px;font:inherit;cursor:pointer;background:#C2004E;color:#fff}button.off{background:#FFE0EC;color:#99003A}
-a{color:#C2004E}
+a{color:#C2004E}select{font:inherit;min-height:40px;border:1px solid #FFE0EC;border-radius:999px;padding:0 10px;background:#fff}
 .lab{margin-top:48px}.lab h2{font-size:30px;font-weight:400;margin:0 0 4px}.muted{color:#7A3D57;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button{background:#FFF0F5;color:#99003A}.chips button.on{background:#C2004E;color:#fff}
 .it{border:1px solid #FFE0EC;border-radius:16px;padding:12px 14px;margin:10px 0}.it p{margin:4px 0;white-space:pre-wrap}.it .why{color:#7A3D57}.it button{min-height:32px;font-size:13px;background:#FFE0EC;color:#99003A}
@@ -30,13 +30,17 @@ a{color:#C2004E}
 const $=i=>document.getElementById(i);
 const d=ts=>ts?new Date(ts*1000).toLocaleDateString('ar-SA-u-ca-gregory'):'—';
 async function load(){const r=await fetch('/api/admin.php',{credentials:'same-origin',cache:'no-store'});if(r.status===401){location.href='/#login';return;}if(r.status===403){document.querySelector('.w').textContent='هذي الصفحة للأدمن بس. ادخل بالإيميل المكتوب في ADMIN_EMAILS.';return;}const j=await r.json();
- $('n').textContent=j.accounts.length;$('r').textContent=j.accounts.filter(a=>a.sub_requested&&a.plan!=='pro').length;$('p').textContent=j.accounts.filter(a=>a.plan==='pro').length;$('t').textContent=j.trials;$('s').textContent=j.spent+' / '+j.budget;
+ const P=j.plans,live=a=>a.plan==='pro'||(!!P[a.plan]&&(+a.plan_since+j.days*86400)*1000>Date.now());
+ $('n').textContent=j.accounts.length;$('r').textContent=j.accounts.filter(a=>+a.sub_requested).length;$('p').textContent=j.accounts.filter(live).length;$('t').textContent=j.trials;$('s').textContent=j.spent+' / '+j.budget;
  const tb=$('rows');tb.textContent='';
- j.accounts.forEach(a=>{const tr=document.createElement('tr');if(a.sub_requested&&a.plan!=='pro')tr.className='req';
-  [a.brand,a.email,a.phone||'—',d(a.created),a.sub_requested?d(a.sub_requested):'—',String(a.works)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
-  const td=document.createElement('td');const b=document.createElement('button');const on=a.plan==='pro';b.textContent=on?'مفعّل — أوقف':'فعّل الاشتراك';if(on)b.className='off';
-  b.onclick=async()=>{b.disabled=true;await fetch('/api/admin.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_plan',id:a.id,plan:on?'none':'pro'})});load();};
-  td.appendChild(b);tr.appendChild(td);tb.appendChild(tr);});}
+ j.accounts.forEach(a=>{const tr=document.createElement('tr');if(+a.sub_requested)tr.className='req';
+  [a.brand,a.email,a.phone||'—',d(a.created),+a.sub_requested?d(a.sub_requested)+(P[a.sub_plan]?' · '+P[a.sub_plan].name:''):'—',String(a.works)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+  const td=document.createElement('td'),sel=document.createElement('select'),btn=document.createElement('button'),info=document.createElement('div');info.className='muted';
+  [['none','غير مشترك']].concat(Object.keys(P).map(k=>[k,P[k].name+' '+P[k].price+' ﷼']),[['pro','مفتوح بدون حدود']]).forEach(([k,n])=>{const o=document.createElement('option');o.value=k;o.textContent=n;sel.appendChild(o);});
+  sel.value=+a.sub_requested&&P[a.sub_plan]?a.sub_plan:a.plan;btn.textContent='فعّل';
+  if(P[a.plan])info.textContent=live(a)?a.plan_used+' من '+P[a.plan].replies+' رد · ينتهي '+d(+a.plan_since+j.days*86400):'انتهت الباقة';
+  btn.onclick=async()=>{if(a.plan!=='none'&&!confirm('التفعيل يبدأ ٣٠ يوم جديدة برصيد كامل. متأكد؟'))return;btn.disabled=true;await fetch('/api/admin.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'set_plan',id:a.id,plan:sel.value})});load();};
+  td.append(sel,' ',btn,info);tr.appendChild(td);tb.appendChild(tr);});}
 load();
 let LAG='';
 async function lab(){const r=await fetch('/api/kb.php'+(LAG?'?agent='+encodeURIComponent(LAG):''),{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;const j=await r.json();

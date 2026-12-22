@@ -270,7 +270,7 @@ function todayCard(){const c=el('div','card idea');
  const draw=()=>{c.textContent='';c.append(el('small','','فكرة اليوم من دانة'));
   if(thinking){const d=el('span','dots');d.append(el('i'),el('i'),el('i'));c.append(el('p','','دانة تشتغل على فكرتك…'),d);return}
   if(!LIVE){c.append(el('p','','الفكرة تنكتب لك من دانة في النسخة الحية.'));return}
-  if(ideaErr){const t=String(ideaErr).startsWith('trial'),b=el('button','pill',t?'دخول':'حاول مرة ثانية');b.onclick=()=>t?loginPane(()=>makeIdea(draw)):makeIdea(draw);c.append(el('p','',ERR[ideaErr]||'ما وصل الرد. جرّب مرة ثانية.'),b);return}
+  if(ideaErr){const [label,act]=gate(ideaErr,()=>makeIdea(draw)),b=el('button','pill',label);b.onclick=act;c.append(el('p','',ERR[ideaErr]||'ما وصل الرد. جرّب مرة ثانية.'),b);return}
   if(daily.date!==today()){const few=known()<3,b=el('button','pill','عطيني فكرة اليوم');b.onclick=()=>makeIdea(draw);c.append(el('p','',few?'كل ما عرفتك أكثر، طلعت الفكرة أعمق. جاوب على أسئلة التعارف أول.':'مبنية على مشروعك وجمهورك وهدفك.'),b);return}
   const body=el('p','',daily.text),row_=el('div','two'),go_=el('button','pill','نشتغل عليها'),re=el('button','link','ما أقنعتني');
   go_.onclick=()=>{(chats['*']=chats['*']||[]).push(['دانة',daily.text,now()]);save();go('*')};re.onclick=()=>makeIdea(draw);row_.append(go_,re);c.append(body,row_)};
@@ -282,7 +282,7 @@ const l=el('div','list');team().forEach(n=>l.append(row(av(n),n,last(n,'اضغط
 
 function me(){const s=screen(),sc=el('div','scroll');sc.append(hero(project,(TYPES.find(x=>x[0]===type)||[,,''])[2]));
 const a=el('div','card sheet');a.append(el('p','',LIVE?'محادثاتك محفوظة على جهازك، ورسائلك تُرسل إلى Claude من Anthropic عشان يرد عليك الفريق.':'هذي نسخة تجريبية: الردود مكتوبة مسبقًا. في النسخة الحقيقية تُرسل رسائلك لخدمة ذكاء اصطناعي خارجية (Claude من Anthropic)، ونطلب موافقتك قبلها.'));
-const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};done=[];learned=[];info={};by={};daily={};past=[];posts=[];box_={};history.replaceState('start','');start()};const lg=el('button','link','دخول حسابك');lg.onclick=()=>loginPane(()=>{lg.textContent='تم الدخول';lg.disabled=true});if(LIVE)l.append(lg);const br=el('button','link','عدّل معلوماتك');br.onclick=()=>{step=0;go('brief')};l.append(br,e,d);sc.append(a,l);if(learned.length){const c=el('div','card');c.append(el('small','','وش تعلّم فريقك عنك'),el('p','',learned.map(x=>'• '+x).join('\n')));c.lastChild.style.whiteSpace='pre-line';sc.append(c)}s.append(sc,tabs('me'))}
+const l=el('div','list');const e=el('button','link','تغيير المشروع');e.onclick=()=>go('start');const d=el('button','link','مسح كل بياناتي');d.onclick=()=>{if(!confirm('نمسح المشروع والمحادثات من هذا الجهاز؟'))return;try{localStorage.removeItem('mk-app')}catch(x){}project='';type='';chats={};done=[];learned=[];info={};by={};daily={};past=[];posts=[];box_={};history.replaceState('start','');start()};const lg=el('button','link','دخول حسابك');lg.onclick=()=>loginPane(()=>{lg.textContent='تم الدخول';lg.disabled=true});if(LIVE)l.append(lg);if(!NATIVE){const pk=el('button','link','الباقات');pk.onclick=plansPane;l.append(pk)}const br=el('button','link','عدّل معلوماتك');br.onclick=()=>{step=0;go('brief')};l.append(br,e,d);sc.append(a,l);if(learned.length){const c=el('div','card');c.append(el('small','','وش تعلّم فريقك عنك'),el('p','',learned.map(x=>'• '+x).join('\n')));c.lastChild.style.whiteSpace='pre-line';sc.append(c)}s.append(sc,tabs('me'))}
 function kept(){const s=screen(),sc=el('div','scroll');sc.append(hero('المعتمد','الشغل اللي وافقت عليه'));
 if(!done.length)sc.append(el('div','empty','ما اعتمدت شي للحين.\nإذا عجبك رد اضغط «اعتمدها».'));
 done.slice().reverse().forEach(([n,t])=>{const c=el('div','card'),btn=el('button','pill','انسخ');c.append(el('small','',n+' · '+ROLES[n]),el('p','',t),btn);btn.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>btn.textContent='انتسخ')};sc.append(c)});
@@ -309,7 +309,7 @@ const line=(n,push)=>()=>{const r=SAY[n]||['وصلني.','خلني أعيدها 
 let busy=false;
 async function real(n,img){if(busy)return;busy=true;st.textContent=n+' يكتب…';const w=el('div','line'),m=el('div','m'),dt=el('span','dots');dt.append(el('i'),el('i'),el('i'));m.append(dt);if(grp)w.append(av(n,true));w.append(m);box.append(w);down(true);
  try{const [text,got]=learn(await ask(n,grp,log,img),n);const r=[n,text,now(),'',got];log.push(r);save();w.remove();if(box.isConnected){bubble(r);actions()}}
- catch(e){w.remove();if(box.isConnected){const note=el('div','empty',ERR[e.code]||'ما وصل الرد. تأكد من النت وجرّب مرة ثانية.');const btn=el('button','pill',String(e.code).startsWith('trial')?'دخول':'حاول مرة ثانية');btn.onclick=()=>{note.remove();String(e.code).startsWith('trial')?loginPane(()=>real(n,img)):real(n,img)};note.append(el('br'),btn);box.append(note);down(true)}}
+ catch(e){w.remove();if(box.isConnected){const note=el('div','empty',ERR[e.code]||'ما وصل الرد. تأكد من النت وجرّب مرة ثانية.');const [label,act]=gate(e.code,()=>real(n,img)),btn=el('button','pill',label);btn.onclick=()=>{note.remove();act()};note.append(el('br'),btn);box.append(note);down(true)}}
  busy=false;st.textContent=sub}
 const lastAgent=()=>{for(let k=log.length-1;k>=0;k--)if(log[k][0])return log[k][0];return 'دانة'};
 async function post(msg,n,img){if(busy)return false;if(!await consent())return false;log.push(msg);save();box.querySelectorAll('.acts,.empty').forEach(x=>x.remove());bubble(msg);real(n,img);return true}
@@ -358,7 +358,7 @@ function loading(who){const w=el('div'),d=el('span','dots');d.append(el('i'),el(
 // طلب عند الحاجة فقط: ضغطة وحدة = رد واحد
 async function make(key,agent,prompt,redraw){if(working[key])return;if(!LIVE){failed[key]='not_live';return redraw()}if(!await consent())return;working[key]=true;delete failed[key];redraw();
  try{const [t]=learn(await ask(agent,false,[['',prompt]]),agent);box_[key]={text:t,date:today()};save()}catch(e){failed[key]=e.code||'error'}working[key]=false;redraw()}
-function errBox(key,retry){const c=failed[key],t=String(c).startsWith('trial'),w=el('div'),b=el('button','pill',t?'دخول':'حاول مرة ثانية');w.append(el('p','',c==='not_live'?'تشتغل في النسخة الحية بس.':ERR[c]||'ما وصل الرد. جرّب مرة ثانية.'),b);b.onclick=()=>t?loginPane(retry):retry();return w}
+function errBox(key,retry){const c=failed[key],[label,act]=gate(c,retry),w=el('div'),b=el('button','pill',label);w.append(el('p','',c==='not_live'?'تشتغل في النسخة الحية بس.':ERR[c]||'ما وصل الرد. جرّب مرة ثانية.'),b);b.onclick=act;return w}
 const copyBtn=t=>{const b=el('button','chip','انسخ');b.type='button';b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>b.textContent='انتسخ')};return b};
 // ملف تقويم يضيف تذكير في الجوال
 function ics(p){const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
@@ -423,6 +423,20 @@ function studio(){const s=screen(),sc=el('div','scroll');
    else{const b=el('button','pill','اشتغلوا عليها');b.onclick=run;c.append(b)}
    sc.append(c)});sc.scrollTop=top};
  draw();s.append(sc,tabs('studio'))}
+// ===== الباقات =====
+// داخل تطبيق المتجر ما نعرض شراء: قوانين آبل تمنع الدفع من خارجها
+const NATIVE=!!window.Capacitor;
+const PKGS=[['start','البداية','٩٩','موظف واحد تختاره، التقويم والجدولة، ١٥٠ رد'],['team','الفريق','٢٩٩','دانة وفريقك، استوديو ٣٦٠، خطة السنة، التعاون مع البراندات، ٦٠٠ رد'],['agency','الوكالة','٧٩٩','الموظفين الـ٣٦ كلهم، ٣ مشاريع قريبًا، ٢٠٠٠ رد']];
+Object.assign(ERR,{plan_limit:'خلص رصيد باقتك لهالشهر.',plan_agent:'وصلت عدد الموظفين في باقتك. رقّ الباقة عشان تكلم غيرهم.',plan_expired:'انتهت باقتك. جددها عشان تكمّل.'});
+function gate(code,retry){const c=String(code);if(c.startsWith('trial'))return ['دخول',()=>loginPane(retry)];if(c.startsWith('plan_')&&!NATIVE)return ['الباقات',plansPane];return ['حاول مرة ثانية',retry]}
+function plansPane(){const sh=el('div','shade'),p=el('div','pane tall');sh.onclick=e=>{if(e.target===sh)sh.remove()};p.append(el('h2','','الباقات'));
+ PKGS.forEach(([k,n,pr,txt])=>{const c=el('div','card'),b=el('button','pill','اطلبها'),msg=el('div','lbl','');
+  c.append(el('p','ttl',n+' · '+pr+' ريال بالشهر'),el('div','lbl',txt),b,msg);
+  const ask_=async()=>{b.disabled=true;msg.textContent='لحظة…';try{const r=await fetch('/api/account.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'request_sub',plan:k})});
+    if(r.ok){b.textContent='وصلنا طلبك';msg.textContent='بنتواصل معك على إيميلك عشان نفعّلها.';return}
+    b.disabled=false;msg.textContent='';if(r.status===401)loginPane(ask_);else msg.textContent='ما انرسل، جرّب مرة ثانية.'}catch(e){b.disabled=false;msg.textContent='ما قدرت أتصل.'}};
+  b.onclick=()=>LIVE?ask_():(msg.textContent='تشتغل في النسخة الحية بس.');p.append(c)});
+ const a=el('a','link','ما عندك حساب؟ سجّل من الموقع');a.href='/';p.append(a);sh.append(p);app.append(sh)}
 
 function show(v,b){if(v==='start'||!project)start(b);else if(v==='list')list(b);else if(v==='me')me();else if(v==='done')kept();else if(v==='cal')cal();else if(v==='studio')studio();else if(v==='brief')brief(b);else if(v==='crew')crew();else chat(v,b)}
 function go(v){history.pushState(v,'');show(v)}

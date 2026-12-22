@@ -24,6 +24,7 @@ function db(){
   if(!in_array('verified',$cols,true))$pdo->exec('ALTER TABLE accounts ADD COLUMN verified INTEGER NOT NULL DEFAULT 0');
   if(!in_array('plan',$cols,true))$pdo->exec("ALTER TABLE accounts ADD COLUMN plan TEXT NOT NULL DEFAULT 'none'");
   if(!in_array('sub_requested',$cols,true))$pdo->exec('ALTER TABLE accounts ADD COLUMN sub_requested INTEGER NOT NULL DEFAULT 0');
+  foreach(['plan_since'=>'INTEGER NOT NULL DEFAULT 0','plan_used'=>'INTEGER NOT NULL DEFAULT 0','plan_agents'=>"TEXT NOT NULL DEFAULT '[]'",'sub_plan'=>"TEXT NOT NULL DEFAULT ''"] as $c=>$def)if(!in_array($c,$cols,true))$pdo->exec("ALTER TABLE accounts ADD COLUMN $c $def");
   return $pdo;
 }
 // رموز التأكيد واستعادة كلمة المرور: نحفظ بصمتها بس
@@ -59,6 +60,31 @@ function clean_profile($p){$o=[];if(!is_array($p))return $o;foreach(PROFILE_KEYS
 function account_plan($id){if(!$id)return 'none';$s=db()->prepare('SELECT plan FROM accounts WHERE id=?');$s->execute([$id]);return (string)($s->fetchColumn()?:'none');}
 function is_admin($id){if(!$id||ADMIN_EMAILS==='')return false;$s=db()->prepare('SELECT email FROM accounts WHERE id=?');$s->execute([$id]);$e=mb_strtolower((string)$s->fetchColumn());return $e!==''&&in_array($e,array_map('trim',explode(',',mb_strtolower(ADMIN_EMAILS))),true);}
 function trial_status(){$s=db()->prepare('SELECT agent,used FROM trials WHERE ip=?');$s->execute([ip()]);$r=$s->fetch();return $r?['agent'=>$r['agent'],'left'=>max(0,TRIAL_MESSAGES-(int)$r['used'])]:['agent'=>null,'left'=>TRIAL_MESSAGES];}
+// ===== الباقات: السعر بالريال، الردود لكل ٣٠ يوم، وعدد الموظفين (0 = الكل) =====
+const PLANS=['start'=>['name'=>'البداية','price'=>99,'replies'=>150,'agents'=>1],
+  'team'=>['name'=>'الفريق','price'=>299,'replies'=>600,'agents'=>12], // ١٢ عشان فريقك وموظفين الاستوديو
+  'agency'=>['name'=>'الوكالة','price'=>799,'replies'=>2000,'agents'=>0]];
+const PLAN_DAYS=30;
+// 'pro' = مفتوح بدون حدود (لصاحب الموقع)
+function plan_info($id){
+  $none=['plan'=>'none','used'=>0,'limit'=>0,'agents'=>[],'ends'=>0];if(!$id)return $none;
+  $s=db()->prepare('SELECT plan,plan_since,plan_used,plan_agents FROM accounts WHERE id=?');$s->execute([$id]);$r=$s->fetch();if(!$r)return $none;
+  if($r['plan']==='pro')return ['plan'=>'pro']+$none;
+  if(!isset(PLANS[$r['plan']]))return $none;
+  return ['plan'=>$r['plan'],'used'=>(int)$r['plan_used'],'limit'=>PLANS[$r['plan']]['replies'],'agents'=>json_decode($r['plan_agents'],true)?:[],'ends'=>(int)$r['plan_since']+PLAN_DAYS*86400];
+}
+// يحجز رد قبل ما نصرف على Claude، ويرجّع null أو كود المنع
+function plan_take($id,$agent){
+  $db=db();$db->exec('BEGIN IMMEDIATE');
+  $i=plan_info($id);$err=null;$max=PLANS[$i['plan']]['agents']??0;
+  if($i['ends']<time())$err='plan_expired';
+  elseif($i['used']>=$i['limit'])$err='plan_limit';
+  elseif($max&&!in_array($agent,$i['agents'],true)&&count($i['agents'])>=$max)$err='plan_agent';
+  if(!$err){$a=$i['agents'];if(!in_array($agent,$a,true))$a[]=$agent;$db->prepare('UPDATE accounts SET plan_used=plan_used+1,plan_agents=? WHERE id=?')->execute([json_encode(array_slice($a,0,60),JSON_UNESCAPED_UNICODE),$id]);}
+  $db->exec('COMMIT');return $err;
+}
+// لو فشل الرد نرجّعه للرصيد
+function plan_refund($id){db()->prepare('UPDATE accounts SET plan_used=MAX(0,plan_used-1) WHERE id=?')->execute([$id]);}
 // يرجّع null إذا مسموح، أو كود المنع
 function trial_check($agent){
   $t=trial_status();

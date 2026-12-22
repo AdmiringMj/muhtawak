@@ -569,6 +569,27 @@ window.claude={use:async function(n){return n==='sample'?S:null;}};
   </div>
 </section>
 
+<section id="plans" aria-labelledby="t-plans">
+<style>
+#plans{max-width:1240px;margin:0 auto;padding:112px 32px 0;box-sizing:border-box}
+#plans h2{margin:0 0 8px;font-size:52px;font-weight:400}#plans>p{margin:0 0 32px;color:#7A3D57;font-size:18px}
+#plans .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+#plans article{background:#FFF0F5;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px}
+#plans article.top{background:#C2004E;color:#fff}
+#plans h3{margin:0;font-size:28px;font-weight:400}#plans .pr{font-size:48px;line-height:1.1}#plans .pr small{font-size:16px}
+#plans ul{margin:0;padding:0 18px 0 0;line-height:2;flex-grow:1}
+#plans button{font:inherit;font-size:18px;border:none;border-radius:999px;min-height:52px;cursor:pointer;background:#C2004E;color:#fff}
+#plans .top button{background:#FFD24A;color:#1F1414}
+@media(max-width:700px){#plans{padding:56px 16px 0}#plans h2{font-size:34px}}
+</style>
+<h2 id="t-plans">الباقات</h2><p>جرّب مجانًا مع موظف واحد، وبعدها اختر.</p>
+<div class="g">
+<article><h3>البداية</h3><div class="pr">٩٩ <small>ريال بالشهر</small></div><ul><li>موظف واحد تختاره</li><li>التقويم والجدولة</li><li>١٥٠ رد</li></ul><button type="button" data-plan="start">اشترك</button></article>
+<article class="top"><h3>الفريق</h3><div class="pr">٢٩٩ <small>ريال بالشهر</small></div><ul><li>دانة وفريقك حسب نشاطك</li><li>استوديو ٣٦٠ وخطة السنة</li><li>أفكار التعاون مع البراندات</li><li>٦٠٠ رد</li></ul><button type="button" data-plan="team">اشترك</button></article>
+<article><h3>الوكالة</h3><div class="pr">٧٩٩ <small>ريال بالشهر</small></div><ul><li>الموظفين الـ٣٦ كلهم</li><li>٣ مشاريع (قريبًا)</li><li>٢٠٠٠ رد</li></ul><button type="button" data-plan="agency">اشترك</button></article>
+</div>
+</section>
+
 <footer style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
   <div style="display: flex; align-items: center; gap: 10px">
     <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="7" rx="3.5" fill="#C2004E"></rect><rect x="12" y="17" width="24" height="7" rx="3.5" fill="#FFD24A"></rect><rect x="20" y="27" width="16" height="7" rx="3.5" fill="#1F1414"></rect></svg>
@@ -905,6 +926,7 @@ function note(){var dr=document.getElementById('mk-dr'),n=document.getElementByI
  if(t.agent&&t.agent!==window.MK_CUR)return;
  n=el('div',{id:'mk-trial','class':'mk-trial'},[el('span',{},['تجربتك المجانية: ',el('b',{text:(t.left)+' من '+PER+' رسائل'}),t.agent?'':' مع موظف واحد تختاره']),el('button',{type:'button',style:'background:none;border:none;color:#C2004E;font:inherit;text-decoration:underline;cursor:pointer;min-height:36px',text:'اشترك'})]);
  n.querySelector('button').onclick=sub;hd.parentNode.insertBefore(n,hd);}
+[].forEach.call(document.querySelectorAll('#plans [data-plan]'),function(b){b.onclick=function(){try{localStorage.setItem('mk-plan',b.getAttribute('data-plan'))}catch(e){}sub();};});
 window.MK_TRIALSET=function(t){if(!ST)ST={plan:'none'};ST.trial=t;note();};
 function lockMsg(code,t,name){return code==='trial_agent'?'تجربتك المجانية كانت مع '+t.agent+'. عشان تشتغل مع '+name+' وباقي الفريق، اشترك وتفتح لك كل الموظفين.':'خلصت تجربتك المجانية مع '+(t.agent||name)+'. اشترك وكمّل مع كل الفريق بدون حدود.';}
 function lockUI(a,code,t){var ms=document.getElementById('mk-ms');var b=a||document.createElement('div');if(!a){b.className='mk-b a';ms.appendChild(b);}b.textContent=lockMsg(code,t,window.MK_CUR||'');var row=el('div',{'class':'mk-lock'});var s=el('button',{type:'button',text:'اشترك'});s.onclick=sub;row.appendChild(s);

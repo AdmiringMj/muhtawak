@@ -7,7 +7,7 @@ function fix_spelling($t){
   return preg_replace('/(?<![\p{Arabic}])((?:[وف])?(?:[بهح])?[يتن])خذ(?=(?:ها|هم|ه|ك|كم|ني|نا|ون|ين|وا|ي)?(?![\p{Arabic}]))/u','$1اخذ',$t)??$t;
 }
 if(($_SERVER['REQUEST_METHOD']??'')==='GET'){ // حالة التجربة والاشتراك
-  $id=uid();$plan=account_plan($id);out(200,['plan'=>$plan,'signed_in'=>(bool)$id,'trial'=>$plan==='pro'?null:trial_status(),'per_trial'=>TRIAL_MESSAGES]);
+  $id=uid();$i=plan_info($id);$plan=$i['plan'];if($plan!=='none'&&$plan!=='pro'&&$i['ends']<time())$plan='none';out(200,['plan'=>$plan,'signed_in'=>(bool)$id,'trial'=>$plan==='none'?trial_status():null,'per_trial'=>TRIAL_MESSAGES,'usage'=>$i]);
 }
 same_origin();
 if(ANTHROPIC_API_KEY==='')out(503,['error'=>'not_configured']);
@@ -15,7 +15,7 @@ if(!budget_ok())out(402,['error'=>'budget']);
 if(!counter('c'.ip(),CHAT_PER_HOUR,3600)||!counter('c_all',CHAT_PER_DAY_TOTAL,86400))out(429,['error'=>'rate_limited']);
 $b=body();$msgs=$b['messages']??null;
 $agentName=clean($b['agent']??'',30);
-$paid=account_plan(uid())==='pro';
+$me=uid();$plan=account_plan($me);$paid=$plan==='pro'||isset(PLANS[$plan]);
 if(!$paid){$block=trial_check($agentName);if($block){$t=trial_status();out(402,['error'=>$block,'trial'=>$t]);}}
 if(!is_array($msgs)||!$msgs||count($msgs)>40)out(400,['error'=>'bad_messages']);
 $clean=[];$total=0;
@@ -30,9 +30,13 @@ if($imgs){$last=count($clean)-1;$parts=[];foreach($imgs as $i){if(!is_string($i)
 // أمثلة المختبر: أقرب محتوى حقيقي مدروس لهالطلب
 $lastTxt=$clean[count($clean)-1]['content'];if(is_array($lastTxt))$lastTxt=end($lastTxt)['text']??'';
 $kb=$sys!==''?kb_context($agentName,$lastTxt.' '.mb_substr($clean[0]['content']??'',0,400),$sys):'';
+// الباقة المدفوعة: نحجز الرد بعد ما نتأكد إن الطلب سليم
+$took=false;
+if(isset(PLANS[$plan])){$block=plan_take($me,$agentName);if($block)out(402,['error'=>$block,'usage'=>plan_info($me)]);$took=true;
+  register_shutdown_function(function()use($me,&$took){if($took)plan_refund($me);});}
 $r=claude($sys,$clean,!empty($b['webSearch']),8000,$kb);
 if(!isset($r['error']))$r=guard_club_reply($sys,$clean,$r);
-if(!isset($r['error']))$r['text']=fix_spelling($r['text']);
+if(!isset($r['error'])){$r['text']=fix_spelling($r['text']);$took=false;}
 // حفظ الشغل في حساب البراند لو مسجّل
 if(!isset($r['error'])&&($id=uid())){
   try{
